@@ -58,7 +58,7 @@ export function Seitenleiste() {
           const an = !notizenAn && ansicht === a;
           return (
             <li key={a}>
-              <button type="button" className={`navi${an ? ' navi--an' : ''}`} aria-current={an ? 'page' : undefined} onClick={() => setAnsicht(a)}>
+              <button type="button" className={`navi${an ? ' navi--an' : ''}`} aria-current={an ? 'page' : undefined} title={name} onClick={() => setAnsicht(a)}>
                 <span className="navi__kachel" aria-hidden="true">
                   <Icon size={18} />
                 </span>
@@ -71,11 +71,14 @@ export function Seitenleiste() {
           );
         })}
         <li>
-          <button type="button" className={`navi${notizenAn ? ' navi--an' : ''}`} aria-current={notizenAn ? 'page' : undefined} onClick={zeigeNotizen}>
+          <button type="button" className={`navi${notizenAn ? ' navi--an' : ''}`} aria-current={notizenAn ? 'page' : undefined} title="Notizen" onClick={zeigeNotizen}>
             <span className="navi__kachel" aria-hidden="true">
               <NotebookPen size={18} />
             </span>
-            Notizen
+            <span className="navi__lang">Notizen</span>
+            <span className="navi__kurz" aria-hidden="true">
+              Notizen
+            </span>
           </button>
         </li>
       </ul>

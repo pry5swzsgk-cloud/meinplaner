@@ -3711,8 +3711,16 @@ input[type='time'] {
     margin-left: -8px;
   }
   .notizen__editor {
+    position: relative;
     padding: var(--a-4) var(--a-5);
     min-height: 60vh;
+  }
+  /* Löschen sitzt in der Zeile von „Alle Notizen“, sonst bekäme der Papierkorb eine eigene Zeile */
+  .notiz-editor__loeschen,
+  .notiz-editor__frage {
+    position: absolute;
+    top: var(--a-4);
+    right: var(--a-4);
   }
   .notiz-editor__titel {
     font-size: 1.7rem;
@@ -3831,6 +3839,19 @@ input[type='time'] {
   }
   .navi__kurz {
     display: inline;
+  }
+  /* Vier Bereiche passen auf dem Handy nicht mit Namen in eine Zeile: Nur der aktive zeigt seinen, die anderen
+     bleiben Kachel (der volle Name steht weiter für Screenreader und als Tooltip da). */
+  @media (max-width: 480px) {
+    .seitenleiste__planer {
+      flex-wrap: nowrap;
+    }
+    .seitenleiste__planer .navi:not(.navi--an) {
+      padding: 4px;
+    }
+    .seitenleiste__planer .navi:not(.navi--an) .navi__kurz {
+      display: none;
+    }
   }
   .navi--klein {
     font-size: 0;
