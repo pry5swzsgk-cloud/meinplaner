@@ -1,4 +1,4 @@
-Lauf: 49478928516 · Commit: 3c0a86d309ce318fb95aed39086105808b7a6508 · Ergebnis: success
+Lauf: 49480869633 · Commit: a753469020bccf85a7c666cec203a5e27105e588 · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,7 +7,6 @@ Lauf: 49478928516 · Commit: 3c0a86d309ce318fb95aed39086105808b7a6508 · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 31[2mms[22m[39m
 [90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mlegt eine Notiz erst an, wenn eine Überschrift dasteht
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
@@ -22,15 +21,26 @@ Lauf: 49478928516 · Commit: 3c0a86d309ce318fb95aed39086105808b7a6508 · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
- [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 113[2mms[22m[39m
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
- [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+[90mstderr[2m | src/lib/fristen.test.ts[2m > [22m[2mFristen im Speicher[2m > [22m[2mstuft beim Prüfen hoch und meldet das To-do
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
-[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
-[2m      Tests [22m [1m[32m70 passed[39m[22m[90m (70)[39m
-[2m   Start at [22m 06:24:19
-[2m   Duration [22m 6.23s[2m (import 95%, transform 4%, tests 1%)[22m
+[90mstderr[2m | src/lib/fristen.test.ts[2m > [22m[2mFristen im Speicher[2m > [22m[2meine neue Frist bekommt ihr eigenes Hochstufen, eine neue Priorität nicht
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+
+ [32m✓[39m src/lib/fristen.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m76 passed[39m[22m[90m (76)[39m
+[2m   Start at [22m 06:37:58
+[2m   Duration [22m 4.51s[2m (import 96%, transform 3%, tests 1%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -38,9 +48,9 @@ Lauf: 49478928516 · Commit: 3c0a86d309ce318fb95aed39086105808b7a6508 · Ergebni
 
 [36mvite v8.4.3 [32mbuilding client environment for datei...[36m[39m
 transforming...
-✓ 4521 modules transformed.
+✓ 4522 modules transformed.
 rendering chunks...
 computing gzip size...
-fertig/meinplaner.html  2,032.79 kB │ gzip: 803.41 kB
+fertig/meinplaner.html  2,036.45 kB │ gzip: 804.47 kB
 
-[32m✓ built in 705ms[39m
+[32m✓ built in 502ms[39m
