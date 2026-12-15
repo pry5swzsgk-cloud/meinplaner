@@ -1,4 +1,4 @@
-import { Archive, BellRing, Calendar, CalendarDays, CalendarRange, Languages, NotebookPen, Settings2, Tags, type LucideIcon } from 'lucide-react';
+import { Archive, BellRing, Calendar, CalendarArrowDown, CalendarDays, CalendarRange, Languages, NotebookPen, Settings2, Tags, type LucideIcon } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
 import { useHeute } from '../hooks/zeit';
 import { SPRACHEN, useSprache, useT, type Sprache } from '../i18n';
@@ -150,6 +150,12 @@ export function Seitenleiste() {
             <Archive size={16} />
           </span>
           {tx.navi.backup}
+        </button>
+        <button type="button" className="navi navi--klein" onClick={() => setOffen('kalender', true)}>
+          <span className="navi__kachel" aria-hidden="true">
+            <CalendarArrowDown size={16} />
+          </span>
+          {tx.navi.kalenderImport}
         </button>
         {erlaubnis === 'default' && (
           <button

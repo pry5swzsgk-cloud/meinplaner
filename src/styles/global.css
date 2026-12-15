@@ -2618,6 +2618,224 @@ input[type='time'] {
   margin: 0 0 var(--a-2);
 }
 
+/* Fußleiste eines Dialogs: bleibt sichtbar, während der Inhalt scrollt */
+.modal__fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-2);
+  padding: var(--a-3) var(--a-6) var(--a-5);
+  border-top: 1px solid var(--linie);
+}
+
+/* Kalender übernehmen */
+
+.kal-text {
+  font-family: var(--schrift-mono);
+  font-size: 0.8rem;
+  resize: vertical;
+}
+
+.kal-vorschau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-3);
+}
+
+.kal-stand {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.kal-kalender {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-2);
+}
+
+.kal-kalender button {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tinte-2);
+  background: var(--flaeche-2);
+  box-shadow: inset 0 0 0 1px var(--linie-stark);
+  cursor: pointer;
+  transition:
+    background-color var(--t-schnell) var(--ease-out),
+    color var(--t-schnell) var(--ease-out);
+}
+.kal-kalender button:hover {
+  background: var(--flaeche-3);
+}
+.kal-kalender button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--tinte-dunkel);
+  box-shadow: none;
+}
+.kal-kalender__zahl {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.kal-zaehler {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kal-alle {
+  align-self: flex-start;
+  font-size: 0.88rem;
+}
+
+.kal-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kal-zeile {
+  display: grid;
+  grid-template-columns: auto 8.5rem minmax(0, 1fr) auto;
+  grid-template-areas: 'wahl zeit text art';
+  gap: var(--a-3);
+  align-items: center;
+  padding: var(--a-2) 0;
+  border-top: 1px solid var(--linie);
+}
+.kal-zeile:first-child {
+  border-top: 0;
+}
+.kal-zeile > input {
+  grid-area: wahl;
+}
+.kal-zeile__zeit {
+  grid-area: zeit;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--tinte-2);
+  font-variant-numeric: tabular-nums;
+}
+.kal-zeile__text {
+  grid-area: text;
+  min-width: 0;
+}
+.kal-zeile__titel {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.kal-zeile__neben {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--tinte-3);
+}
+.kal-zeile__wahl {
+  grid-area: art;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kal-zeile__wahl select {
+  border: 1px solid var(--linie-stark);
+  background: rgb(255 255 255 / 0.1);
+  color: var(--tinte);
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 5px 12px;
+  min-width: 8.5rem;
+}
+.kal-zeile__wahl select:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+.kal-zeile--aus .kal-zeile__zeit,
+.kal-zeile--aus .kal-zeile__text,
+.kal-zeile--aus .kal-zeile__wahl {
+  opacity: 0.5;
+}
+
+.kal-punkt {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.7);
+}
+
+.kal-mehr {
+  align-self: center;
+}
+
+.kal-entfallen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-2);
+  padding: var(--a-3) var(--a-4);
+  border-radius: 20px;
+  background: var(--flaeche-2);
+}
+.kal-entfallen p {
+  margin: 0;
+}
+.kal-entfallen label {
+  display: flex;
+  align-items: center;
+  gap: var(--a-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kal-anleitung {
+  display: flex;
+  flex-direction: column;
+}
+.kal-schritte {
+  margin: 0 0 var(--a-3);
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--tinte-2);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.kal-vorlage-kopf {
+  margin-bottom: var(--a-2);
+}
+.kal-vorlage {
+  margin: 0 0 var(--a-2);
+  padding: var(--a-3) var(--a-4);
+  border-radius: 18px;
+  background: var(--flaeche-2);
+  font-family: var(--schrift-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+@media (max-width: 640px) {
+  .kal-zeile {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'wahl zeit'
+      'wahl text'
+      'wahl art';
+    row-gap: 4px;
+  }
+  .modal__fuss {
+    padding-inline: var(--a-5);
+  }
+}
+
 /* Tabs im Gym-Planer */
 
 .gym {

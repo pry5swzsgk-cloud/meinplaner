@@ -34,6 +34,8 @@ export interface PlanerSlice {
   eintragLoeschen: (id: string) => void;
   ganztagsSpeichern: (g: GanztagsEintrag) => void;
   ganztagsLoeschen: (id: string) => void;
+  /** Übernahme aus einem fremden Kalender: setzt beide Listen auf einmal. */
+  eintraegeErsetzen: (eintraege: Eintrag[], ganztags: GanztagsEintrag[]) => void;
   kategorieSpeichern: (k: Kategorie) => void;
   /** Löscht eine Kategorie; ihre Einträge wandern in die erste verbleibende. Die letzte bleibt. */
   kategorieLoeschen: (id: string) => boolean;
@@ -93,6 +95,7 @@ export const planerSlice: SliceCreator<PlanerSlice> = (set, get) => ({
 
   ganztagsSpeichern: (g) => set((s) => ({ ganztags: upsert(s.ganztags, g) })),
   ganztagsLoeschen: (id) => set((s) => ({ ganztags: s.ganztags.filter((g) => g.id !== id) })),
+  eintraegeErsetzen: (eintraege, ganztags) => set({ eintraege, ganztags }),
 
   kategorieSpeichern: (k) => set((s) => ({ kategorien: upsert(s.kategorien, k) })),
   kategorieLoeschen: (id) => {

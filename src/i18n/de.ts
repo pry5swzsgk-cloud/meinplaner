@@ -83,6 +83,7 @@ export const de = {
     lookHinweis: 'Auto: Tag-Look bis 18 Uhr, danach Abend-Look',
     kategorien: 'Kategorien',
     backup: 'Backup',
+    kalenderImport: 'Kalender übernehmen',
     benachrichtigungen: 'Benachrichtigungen',
     benachrichtigungenHinweis: 'Erinnerungen auch als Browser-Benachrichtigung zeigen',
     sprache: 'Sprache',
@@ -226,6 +227,59 @@ export const de = {
     fehlerFremd: 'Das ist kein Backup von meinplaner.',
     fehlerLeer: 'Im Backup fehlen die Daten.',
     fehlerFormat: (k: string) => `„${k}“ hat im Backup das falsche Format.`,
+  },
+
+  uebernahme: {
+    hinweis:
+      'Hol deine Termine aus dem iPhone-Kalender oder aus einer .ics-Datei. meinplaner erkennt Termine, Aufgaben, Erinnerungen und ganztägige Einträge und ordnet sie Kategorien zu. Vor dem Übernehmen siehst du alles und kannst auswählen.',
+    einfuegen: 'Aus Zwischenablage',
+    datei: 'Datei wählen',
+    feld: 'Oder hier einfügen',
+    platzhalter: 'Text vom Kurzbefehl oder Inhalt einer .ics-Datei',
+    zwischenablageFehlt: 'Die Zwischenablage ließ sich nicht lesen. Füge den Text unten ins Feld ein (lange tippen, dann „Einsetzen“).',
+    nichtsErkannt: 'Darin sind keine Termine zu finden. Text vom Kurzbefehl beginnt mit „@@meinplaner“, eine .ics-Datei mit „BEGIN:VCALENDAR“.',
+    uebersprungen: (n: number): string =>
+      n === 1 ? '1 Termin ohne lesbares Datum wurde übersprungen.' : `${n} Termine ohne lesbares Datum wurden übersprungen.`,
+    stand: (n: { neu: number; geaendert: number; vorhanden: number }): string =>
+      [`${n.neu} neu`, n.geaendert ? `${n.geaendert} geändert` : '', n.vorhanden ? `${n.vorhanden} schon im Planer` : '']
+        .filter(Boolean)
+        .join(' · '),
+    kalender: 'Kalender',
+    ohneKalender: 'Ohne Kalender',
+    ohneTitel: 'Ohne Titel',
+    ganztags: 'Ganztägig',
+    art: (titel: string): string => `Art von „${titel}“`,
+    kategorieVon: (titel: string): string => `Kategorie von „${titel}“`,
+    auswaehlen: (titel: string): string => `„${titel}“ übernehmen`,
+    alle: 'Alle auswählen',
+    keine: 'Keine auswählen',
+    geaendert: 'geändert',
+    mehr: (n: number): string => `Alle ${n} zeigen`,
+    entfallen: (n: number): string =>
+      n === 1
+        ? '1 früher übernommener Eintrag steht nicht mehr in seinem Kalender.'
+        : `${n} früher übernommene Einträge stehen nicht mehr in ihrem Kalender.`,
+    entfernen: 'Auch aus meinplaner entfernen',
+    los: (n: number): string => (n === 1 ? '1 Eintrag übernehmen' : `${n} Einträge übernehmen`),
+    nichtsNeues: 'Alles ist schon im Planer.',
+    fertig: (n: { neu: number; geaendert: number; entfernt: number }): string =>
+      `Übernommen: ${[`${n.neu} neu`, n.geaendert ? `${n.geaendert} aktualisiert` : '', n.entfernt ? `${n.entfernt} entfernt` : '']
+        .filter(Boolean)
+        .join(', ')}.`,
+    anleitung: 'So richtest du den Kurzbefehl ein (einmalig)',
+    schritte: [
+      'Öffne auf dem iPhone die App „Kurzbefehle“, tippe auf „+“ und nenne den Kurzbefehl „meinplaner“.',
+      'Füge „Kalenderereignisse suchen“ hinzu. Stell den Filter auf „Startdatum“ „liegt zwischen“ zwei Daten, zum Beispiel 1. 1. 2026 und 31. 12. 2027. Sortiere nach Startdatum und lass „Limit“ aus.',
+      'Füge darunter „Mit jedem wiederholen“ hinzu.',
+      'Leg in die Wiederholung eine Aktion „Text“ und setze dort die Vorlage ein. Tippe hinter jeden Doppelpunkt, wähle „Wiederholungsobjekt“ und darin der Reihe nach Titel, Startdatum, Enddatum, Ist ganztägig, Kalender, Ort und Notizen.',
+      'Tippe auf die Variablen Startdatum und Enddatum und stell „Datumsformat“ auf „ISO 8601“ mit Uhrzeit. Meist klappt es auch ohne.',
+      'Füge unter dem Ende der Wiederholung „Text kombinieren“ hinzu (Wiederholungsergebnisse, mit „Neue Zeile“) und danach „In Zwischenablage kopieren“.',
+      'Starte den Kurzbefehl, öffne meinplaner und tippe hier auf „Aus Zwischenablage“.',
+    ],
+    namen: 'Die Namen der Aktionen können je nach iOS-Version etwas anders lauten. Vom Mac, aus Google oder Outlook geht es auch ohne Kurzbefehl: Kalender als .ics-Datei exportieren und oben mit „Datei wählen“ öffnen.',
+    vorlage: '@@meinplaner\ntitel: \nstart: \nende: \nganztags: \nkalender: \nort: \nnotiz: ',
+    vorlageKopieren: 'Vorlage kopieren',
+    vorlageKopiert: 'Vorlage kopiert',
   },
 
   speicher: {

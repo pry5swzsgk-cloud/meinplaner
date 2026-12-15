@@ -79,6 +79,7 @@ export const en: Texte = {
     lookHinweis: 'Auto: day look until 6 pm, evening look after that',
     kategorien: 'Categories',
     backup: 'Backup',
+    kalenderImport: 'Import calendar',
     benachrichtigungen: 'Notifications',
     benachrichtigungenHinweis: 'Also show reminders as browser notifications',
     sprache: 'Language',
@@ -222,6 +223,59 @@ export const en: Texte = {
     fehlerFremd: 'This isn’t a meinplaner backup.',
     fehlerLeer: 'The backup has no data.',
     fehlerFormat: (k: string) => `“${k}” has the wrong format in the backup.`,
+  },
+
+  uebernahme: {
+    hinweis:
+      'Bring in your events from the iPhone calendar or from an .ics file. meinplaner recognises appointments, tasks, reminders and all-day entries and sorts them into categories. You see everything first and choose what to import.',
+    einfuegen: 'From clipboard',
+    datei: 'Choose file',
+    feld: 'Or paste here',
+    platzhalter: 'Text from the shortcut or the contents of an .ics file',
+    zwischenablageFehlt: 'The clipboard could not be read. Paste the text into the field below (long-press, then “Paste”).',
+    nichtsErkannt: 'No events found in this. Text from the shortcut starts with “@@meinplaner”, an .ics file with “BEGIN:VCALENDAR”.',
+    uebersprungen: (n: number): string =>
+      n === 1 ? '1 event without a readable date was skipped.' : `${n} events without a readable date were skipped.`,
+    stand: (n: { neu: number; geaendert: number; vorhanden: number }): string =>
+      [`${n.neu} new`, n.geaendert ? `${n.geaendert} changed` : '', n.vorhanden ? `${n.vorhanden} already in the planner` : '']
+        .filter(Boolean)
+        .join(' · '),
+    kalender: 'Calendars',
+    ohneKalender: 'No calendar',
+    ohneTitel: 'Untitled',
+    ganztags: 'All day',
+    art: (titel: string): string => `Type of “${titel}”`,
+    kategorieVon: (titel: string): string => `Category of “${titel}”`,
+    auswaehlen: (titel: string): string => `Import “${titel}”`,
+    alle: 'Select all',
+    keine: 'Select none',
+    geaendert: 'changed',
+    mehr: (n: number): string => `Show all ${n}`,
+    entfallen: (n: number): string =>
+      n === 1
+        ? '1 previously imported entry is no longer in its calendar.'
+        : `${n} previously imported entries are no longer in their calendar.`,
+    entfernen: 'Remove them from meinplaner too',
+    los: (n: number): string => (n === 1 ? 'Import 1 entry' : `Import ${n} entries`),
+    nichtsNeues: 'Everything is already in the planner.',
+    fertig: (n: { neu: number; geaendert: number; entfernt: number }): string =>
+      `Imported: ${[`${n.neu} new`, n.geaendert ? `${n.geaendert} updated` : '', n.entfernt ? `${n.entfernt} removed` : '']
+        .filter(Boolean)
+        .join(', ')}.`,
+    anleitung: 'How to set up the shortcut (once)',
+    schritte: [
+      'On your iPhone, open the Shortcuts app, tap “+” and name the shortcut “meinplaner”.',
+      'Add “Find Calendar Events”. Set the filter to “Start Date” “is between” two dates, for example 1 Jan 2026 and 31 Dec 2027. Sort by Start Date and leave “Limit” off.',
+      'Add “Repeat with Each” below it.',
+      'Inside the repeat, add a “Text” action and paste the template. Tap after each colon, choose “Repeat Item” and pick, in order, Title, Start Date, End Date, Is All Day, Calendar, Location and Notes.',
+      'Tap the Start Date and End Date variables and set “Date Format” to “ISO 8601” including the time. It usually works without this too.',
+      'Below the end of the repeat, add “Combine Text” (Repeat Results, with “New Lines”), then “Copy to Clipboard”.',
+      'Run the shortcut, open meinplaner and tap “From clipboard” here.',
+    ],
+    namen: 'Action names may differ slightly depending on your iOS version. From a Mac, Google or Outlook you don’t need the shortcut: export the calendar as an .ics file and open it above with “Choose file”.',
+    vorlage: '@@meinplaner\ntitle: \nstart: \nend: \nall day: \ncalendar: \nlocation: \nnotes: ',
+    vorlageKopieren: 'Copy template',
+    vorlageKopiert: 'Template copied',
   },
 
   speicher: {

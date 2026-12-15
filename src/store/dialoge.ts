@@ -11,7 +11,7 @@ export type GanztagsDialogZustand =
   | { modus: 'bearbeiten'; id: string }
   | null;
 
-type Schalter = 'kategorien' | 'backup' | 'buch' | 'gym' | 'workout';
+type Schalter = 'kategorien' | 'backup' | 'kalender' | 'buch' | 'gym' | 'workout';
 
 interface Dialoge {
   eintrag: EintragDialogZustand;
@@ -31,8 +31,8 @@ interface Dialoge {
 export const useDialoge = create<Dialoge>()((set) => ({
   eintrag: null,
   ganztags: null,
-  offen: { kategorien: false, backup: false, buch: false, gym: false, workout: false },
-  nr: { eintrag: 0, ganztags: 0, kategorien: 0, backup: 0, buch: 0, gym: 0, workout: 0 },
+  offen: { kategorien: false, backup: false, kalender: false, buch: false, gym: false, workout: false },
+  nr: { eintrag: 0, ganztags: 0, kategorien: 0, backup: 0, kalender: 0, buch: 0, gym: 0, workout: 0 },
   oeffneEintrag: (eintrag) => set((s) => ({ eintrag, nr: eintrag ? { ...s.nr, eintrag: s.nr.eintrag + 1 } : s.nr })),
   oeffneGanztags: (ganztags) => set((s) => ({ ganztags, nr: ganztags ? { ...s.nr, ganztags: s.nr.ganztags + 1 } : s.nr })),
   setOffen: (name, offen) => set((s) => ({ offen: { ...s.offen, [name]: offen }, nr: offen ? { ...s.nr, [name]: s.nr[name] + 1 } : s.nr })),

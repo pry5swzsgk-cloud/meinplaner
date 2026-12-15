@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react';
 import { BackupDialog } from './components/BackupDialog';
+import { KalenderDialog } from './components/KalenderDialog';
 import { BuchDialog } from './components/widgets/BuchDialog';
 import { GymDialog } from './components/gym/GymDialog';
 import { WorkoutDialog } from './components/gym/WorkoutDialog';
@@ -43,6 +44,7 @@ export default function App() {
       <GymDialog />
       <WorkoutDialog />
       <BackupDialog />
+      <KalenderDialog />
       <Planny />
       <Toasts />
     </MotionConfig>

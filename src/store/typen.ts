@@ -24,6 +24,8 @@ export interface Eintrag {
   prioritaet: Prioritaet;
   erledigt: boolean;
   notiz?: string;
+  /** Herkunft, wenn der Eintrag aus einem fremden Kalender übernommen wurde. Erkennt ihn beim nächsten Import wieder. */
+  quelle?: string;
 }
 
 export interface GanztagsEintrag {
@@ -32,6 +34,8 @@ export interface GanztagsEintrag {
   von: Datum;
   bis: Datum;
   kategorieId: string;
+  /** Herkunft wie bei Eintrag. */
+  quelle?: string;
 }
 
 export interface Kategorie {

@@ -79,6 +79,7 @@ export const es: Texte = {
     lookHinweis: 'Auto: aspecto de día hasta las 18:00, después aspecto de noche',
     kategorien: 'Categorías',
     backup: 'Copia de seguridad',
+    kalenderImport: 'Importar calendario',
     benachrichtigungen: 'Notificaciones',
     benachrichtigungenHinweis: 'Mostrar también los recordatorios como notificaciones del navegador',
     sprache: 'Idioma',
@@ -222,6 +223,59 @@ export const es: Texte = {
     fehlerFremd: 'Esto no es una copia de seguridad de meinplaner.',
     fehlerLeer: 'A la copia de seguridad le faltan los datos.',
     fehlerFormat: (k: string) => `«${k}» tiene un formato incorrecto en la copia.`,
+  },
+
+  uebernahme: {
+    hinweis:
+      'Trae tus eventos del calendario del iPhone o de un archivo .ics. meinplaner reconoce citas, tareas, recordatorios y entradas de todo el día y los ordena por categorías. Antes de importar lo ves todo y eliges.',
+    einfuegen: 'Del portapapeles',
+    datei: 'Elegir archivo',
+    feld: 'O pégalo aquí',
+    platzhalter: 'Texto del atajo o contenido de un archivo .ics',
+    zwischenablageFehlt: 'No se pudo leer el portapapeles. Pega el texto en el campo de abajo (mantén pulsado y luego «Pegar»).',
+    nichtsErkannt: 'Aquí no hay eventos. El texto del atajo empieza por «@@meinplaner» y un archivo .ics por «BEGIN:VCALENDAR».',
+    uebersprungen: (n: number): string =>
+      n === 1 ? 'Se omitió 1 evento sin fecha legible.' : `Se omitieron ${n} eventos sin fecha legible.`,
+    stand: (n: { neu: number; geaendert: number; vorhanden: number }): string =>
+      [`${n.neu} ${n.neu === 1 ? 'nuevo' : 'nuevos'}`, n.geaendert ? `${n.geaendert} ${n.geaendert === 1 ? 'cambiado' : 'cambiados'}` : '', n.vorhanden ? `${n.vorhanden} ya en el plan` : '']
+        .filter(Boolean)
+        .join(' · '),
+    kalender: 'Calendarios',
+    ohneKalender: 'Sin calendario',
+    ohneTitel: 'Sin título',
+    ganztags: 'Todo el día',
+    art: (titel: string): string => `Tipo de «${titel}»`,
+    kategorieVon: (titel: string): string => `Categoría de «${titel}»`,
+    auswaehlen: (titel: string): string => `Importar «${titel}»`,
+    alle: 'Seleccionar todo',
+    keine: 'No seleccionar nada',
+    geaendert: 'cambiado',
+    mehr: (n: number): string => `Mostrar los ${n}`,
+    entfallen: (n: number): string =>
+      n === 1
+        ? '1 entrada importada antes ya no está en su calendario.'
+        : `${n} entradas importadas antes ya no están en su calendario.`,
+    entfernen: 'Quitarlas también de meinplaner',
+    los: (n: number): string => (n === 1 ? 'Importar 1 entrada' : `Importar ${n} entradas`),
+    nichtsNeues: 'Todo está ya en el plan.',
+    fertig: (n: { neu: number; geaendert: number; entfernt: number }): string =>
+      `Importado: ${[`${n.neu} ${n.neu === 1 ? 'nueva' : 'nuevas'}`, n.geaendert ? `${n.geaendert} ${n.geaendert === 1 ? 'actualizada' : 'actualizadas'}` : '', n.entfernt ? `${n.entfernt} ${n.entfernt === 1 ? 'quitada' : 'quitadas'}` : '']
+        .filter(Boolean)
+        .join(', ')}.`,
+    anleitung: 'Cómo configurar el atajo (una vez)',
+    schritte: [
+      'En el iPhone, abre la app «Atajos», toca «+» y llama al atajo «meinplaner».',
+      'Añade «Buscar eventos del calendario». Pon el filtro en «Fecha de inicio» «está entre» dos fechas, por ejemplo el 1/1/2026 y el 31/12/2027. Ordena por fecha de inicio y deja «Límite» desactivado.',
+      'Añade debajo «Repetir con cada».',
+      'Dentro de la repetición, añade una acción «Texto» y pega la plantilla. Toca detrás de cada dos puntos, elige «Elemento repetido» y, por orden, Título, Fecha de inicio, Fecha de finalización, Todo el día, Calendario, Ubicación y Notas.',
+      'Toca las variables de fecha de inicio y de finalización y pon «Formato de fecha» en «ISO 8601» con hora. Normalmente también funciona sin esto.',
+      'Debajo del final de la repetición, añade «Combinar texto» (Resultados de repetición, con «Saltos de línea») y después «Copiar al portapapeles».',
+      'Ejecuta el atajo, abre meinplaner y toca aquí «Del portapapeles».',
+    ],
+    namen: 'Los nombres de las acciones pueden variar un poco según la versión de iOS. Desde un Mac, Google u Outlook no hace falta el atajo: exporta el calendario como archivo .ics y ábrelo arriba con «Elegir archivo».',
+    vorlage: '@@meinplaner\ntítulo: \ninicio: \nfin: \ntodo el día: \ncalendario: \nubicación: \nnotas: ',
+    vorlageKopieren: 'Copiar plantilla',
+    vorlageKopiert: 'Plantilla copiada',
   },
 
   speicher: {
