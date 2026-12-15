@@ -2795,10 +2795,17 @@ input[type='time'] {
   align-items: center;
 }
 
+/* Die Ringe liegen auf einer dunklen Scheibe: Auf dem Himbeer-Glas des Tag-Looks
+   wäre der Magenta-Ring sonst kaum zu sehen (unter 3:1). Auf #2b1631 besteht die Palette alle Prüfungen. */
 .ringe__bild {
   display: block;
   width: 128px;
   height: 128px;
+  border-radius: 50%;
+  background: #2b1631;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 8px 20px -10px rgb(20 0 15 / 0.7);
 }
 
 .ringe__punkt {
@@ -3046,6 +3053,16 @@ input[type='time'] {
 @media (max-width: 640px) {
   h1 {
     font-size: 1.6rem;
+  }
+  /* Titel über die volle Breite, Blättern und „Eintrag“ darunter in einer Zeile */
+  .kopf {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .kopf__titel {
+    grid-column: 1 / -1;
+  }
+  .kopf__aktionen {
+    grid-column: auto;
   }
   .navi--klein {
     font-size: 0;
