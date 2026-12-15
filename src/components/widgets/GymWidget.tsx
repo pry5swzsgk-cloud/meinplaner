@@ -6,6 +6,7 @@ import { usePlaner } from '../../store';
 import { useDialoge } from '../../store/dialoge';
 import { WOCHENTAGE, type Datum } from '../../store/typen';
 import { erfolg } from '../ui/bewegung';
+import { WidgetKopf } from './WidgetKopf';
 
 export function GymWidget({ heute }: { heute: Datum }) {
   const vorlagen = usePlaner((s) => s.vorlagen);
@@ -23,12 +24,11 @@ export function GymWidget({ heute }: { heute: Datum }) {
 
   return (
     <article className="widget widget--gym karte" aria-labelledby="w-gym">
-      <header className="widget__kopf">
-        <h2 id="w-gym">Gym</h2>
-        <button type="button" className="knopf knopf--leise knopf--klein" onClick={() => setOffen('gym', true)}>
+      <WidgetKopf id="w-gym" titel="Gym" Icon={Dumbbell} farbe="gym">
+        <button type="button" className="textknopf" onClick={() => setOffen('gym', true)}>
           Gym-Planer öffnen
         </button>
-      </header>
+      </WidgetKopf>
 
       <div className="gym-heute">
         <span className="gym-heute__tag">Heute · {tagName}</span>

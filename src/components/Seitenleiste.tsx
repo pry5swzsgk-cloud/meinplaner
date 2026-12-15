@@ -25,11 +25,17 @@ export function Seitenleiste() {
   return (
     <nav className="seitenleiste" aria-label="Planer">
       <div className="seitenleiste__marke">
-        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-          <rect x="3" y="5" width="26" height="24" rx="5" fill="currentColor" opacity=".9" />
-          <rect x="8" y="16" width="6" height="5" rx="1.5" fill="var(--seite)" />
-        </svg>
-        meinplaner
+        <span className="seitenleiste__logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <rect x="4" y="6" width="24" height="22" rx="6" fill="none" stroke="currentColor" strokeWidth="2.6" />
+            <path d="M4 13 H28" stroke="currentColor" strokeWidth="2.6" />
+            <rect x="9.5" y="17.5" width="6" height="5" rx="1.6" fill="currentColor" />
+          </svg>
+        </span>
+        <span className="seitenleiste__name">
+          <strong>mein</strong>
+          <span>planer</span>
+        </span>
       </div>
 
       <ul className="seitenleiste__planer">
@@ -41,7 +47,9 @@ export function Seitenleiste() {
               aria-current={ansicht === a ? 'page' : undefined}
               onClick={() => setAnsicht(a)}
             >
-              <Icon size={18} aria-hidden="true" />
+              <span className="navi__kachel" aria-hidden="true">
+                <Icon size={18} />
+              </span>
               {name}
             </button>
           </li>
@@ -55,10 +63,16 @@ export function Seitenleiste() {
 
       <div className="seitenleiste__fuss">
         <button type="button" className="navi navi--klein" onClick={() => setOffen('kategorien', true)}>
-          <Tags size={16} aria-hidden="true" /> Kategorien
+          <span className="navi__kachel" aria-hidden="true">
+            <Tags size={16} />
+          </span>
+          Kategorien
         </button>
         <button type="button" className="navi navi--klein" onClick={() => setOffen('backup', true)}>
-          <Archive size={16} aria-hidden="true" /> Backup
+          <span className="navi__kachel" aria-hidden="true">
+            <Archive size={16} />
+          </span>
+          Backup
         </button>
         {erlaubnis === 'default' && (
           <button
@@ -67,7 +81,10 @@ export function Seitenleiste() {
             onClick={async () => setErlaubnis(await Notification.requestPermission())}
             title="Erinnerungen auch als Browser-Benachrichtigung zeigen"
           >
-            <BellRing size={16} aria-hidden="true" /> Benachrichtigungen
+            <span className="navi__kachel" aria-hidden="true">
+              <BellRing size={16} />
+            </span>
+            Benachrichtigungen
           </button>
         )}
       </div>

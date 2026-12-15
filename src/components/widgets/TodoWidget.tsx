@@ -1,4 +1,4 @@
-import { Plus, Star, Trash2 } from 'lucide-react';
+import { ListChecks, Plus, Star, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { fristText } from '../../lib/datum';
@@ -7,6 +7,7 @@ import { usePlaner } from '../../store';
 import { PRIORITAETEN, type Datum, type Prioritaet, type Todo } from '../../store/typen';
 import { PrioWahl } from '../ui/Auswahl';
 import { austreten, EASE_OUT } from '../ui/bewegung';
+import { WidgetKopf } from './WidgetKopf';
 
 export function TodoWidget({ heute }: { heute: Datum }) {
   const todos = usePlaner((s) => s.todos);
@@ -30,10 +31,9 @@ export function TodoWidget({ heute }: { heute: Datum }) {
 
   return (
     <article className="widget widget--todos karte" aria-labelledby="w-todos">
-      <header className="widget__kopf">
-        <h2 id="w-todos">To-Dos</h2>
+      <WidgetKopf id="w-todos" titel="To-Dos" Icon={ListChecks}>
         <span className="zaehler">{offen.length} offen</span>
-      </header>
+      </WidgetKopf>
 
       <form className="todo-form" onSubmit={absenden}>
         <input value={titel} onChange={(e) => setTitel(e.target.value)} placeholder="Neues To-Do" aria-label="Titel des To-Dos" maxLength={120} />
@@ -45,8 +45,8 @@ export function TodoWidget({ heute }: { heute: Datum }) {
             </option>
           ))}
         </select>
-        <button type="submit" className="knopf knopf--haupt" disabled={!titel.trim()} aria-label="To-Do hinzufügen">
-          <Plus size={16} aria-hidden="true" />
+        <button type="submit" className="icon-knopf icon-knopf--voll icon-knopf--feld" disabled={!titel.trim()} aria-label="To-Do hinzufügen">
+          <Plus size={18} aria-hidden="true" />
         </button>
       </form>
 

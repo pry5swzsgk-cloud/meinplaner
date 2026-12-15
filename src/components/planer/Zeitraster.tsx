@@ -41,7 +41,7 @@ export function Zeitraster({ tage, eintraege, heute }: Props) {
         <div className="raster__zeiten" aria-hidden="true">
           {STUNDEN.map((h) => (
             <div key={h} className="raster__zeit">
-              {h > 0 ? `${String(h).padStart(2, '0')}:00` : ''}
+              {h > 0 ? String(h).padStart(2, '0') : ''}
             </div>
           ))}
         </div>

@@ -76,13 +76,13 @@ export function Kalender() {
         </div>
 
         <div className="kopf__nav">
-          <button type="button" className="icon-knopf" aria-label={zurueck} title={zurueck} onClick={() => setDatum(verschiebe(datum, ansicht, -1))}>
+          <button type="button" className="icon-knopf icon-knopf--rund" aria-label={zurueck} title={zurueck} onClick={() => setDatum(verschiebe(datum, ansicht, -1))}>
             <ChevronLeft size={18} />
           </button>
-          <button type="button" className="knopf knopf--leise" onClick={() => setDatum(heute)} disabled={datum === heute}>
+          <button type="button" className="knopf knopf--zweit" onClick={() => setDatum(heute)} disabled={datum === heute}>
             Heute
           </button>
-          <button type="button" className="icon-knopf" aria-label={weiter} title={weiter} onClick={() => setDatum(verschiebe(datum, ansicht, 1))}>
+          <button type="button" className="icon-knopf icon-knopf--rund" aria-label={weiter} title={weiter} onClick={() => setDatum(verschiebe(datum, ansicht, 1))}>
             <ChevronRight size={18} />
           </button>
         </div>

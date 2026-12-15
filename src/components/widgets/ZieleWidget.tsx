@@ -1,10 +1,11 @@
-import { Flag, Plus, Trash2 } from 'lucide-react';
+import { Flag, Plus, Target, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { formatKurz, tageZwischen } from '../../lib/datum';
 import { usePlaner } from '../../store';
 import type { Datum, Ziel } from '../../store/typen';
 import { austreten, EASE_OUT } from '../ui/bewegung';
+import { WidgetKopf } from './WidgetKopf';
 
 const fristBeschreibung = (z: Ziel, heute: Datum) => {
   if (!z.frist) return 'ohne Frist';
@@ -36,15 +37,14 @@ export function ZieleWidget({ heute }: { heute: Datum }) {
 
   return (
     <article className="widget widget--ziele karte" aria-labelledby="w-ziele">
-      <header className="widget__kopf">
-        <h2 id="w-ziele">Ziele</h2>
+      <WidgetKopf id="w-ziele" titel="Ziele" Icon={Target} farbe="ziele">
         <span className="zaehler">{erreicht.length} erreicht</span>
-      </header>
+      </WidgetKopf>
       <form className="ziel-form" onSubmit={absenden}>
         <input value={titel} onChange={(e) => setTitel(e.target.value)} placeholder="Was willst du erreichen?" aria-label="Neues Ziel" maxLength={120} />
         <input type="date" value={frist} onChange={(e) => setFrist(e.target.value)} aria-label="Frist (optional)" title="Frist (optional, leer = ohne Frist)" />
-        <button type="submit" className="knopf knopf--haupt" disabled={!titel.trim()} aria-label="Ziel hinzufügen">
-          <Plus size={16} aria-hidden="true" />
+        <button type="submit" className="icon-knopf icon-knopf--voll icon-knopf--feld" disabled={!titel.trim()} aria-label="Ziel hinzufügen">
+          <Plus size={18} aria-hidden="true" />
         </button>
       </form>
       <p className="hinweis">Ziele mit Frist stehen auch im Kalender.</p>

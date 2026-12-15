@@ -193,8 +193,8 @@ function GewichtsDiagramm({ verlauf, name }: { verlauf: Messpunkt[]; name: strin
             strokeLinejoin="round"
             strokeLinecap="round"
             isAnimationActive={false}
-            dot={{ r: 4, fill: 'var(--anker)', stroke: 'var(--flaeche)', strokeWidth: 2 }}
-            activeDot={{ r: 6, fill: 'var(--anker)', stroke: 'var(--flaeche)', strokeWidth: 2 }}
+            dot={{ r: 4, fill: 'var(--anker)', stroke: 'var(--ring)', strokeWidth: 2 }}
+            activeDot={{ r: 6, fill: 'var(--anker)', stroke: 'var(--ring)', strokeWidth: 2 }}
             label={(props: { x?: number | string; y?: number | string; index?: number }) =>
               props.index === letzter ? (
                 <text key="ende" x={Number(props.x) + 10} y={Number(props.y) + 4} className="diagramm__endwert">
