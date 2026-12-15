@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
-import { useEffect } from 'react';
-import { useHeute } from '../../hooks/zeit';
+import { useEffect, useMemo } from 'react';
+import { useHeute, useJetztMinuten } from '../../hooks/zeit';
 import { bereichFuer, formatTagMonatLang, formatWoche, imBereich, jahrVon, kalenderwoche, minutenZuZeit, verschiebe } from '../../lib/datum';
+import { gruss, tagesplanStand, tagesplanText } from '../../lib/tag';
 import { usePlaner } from '../../store';
 import { useDialoge } from '../../store/dialoge';
 import { JahresAnsicht } from './JahresAnsicht';
@@ -17,6 +18,13 @@ export function Kalender() {
   const oeffne = usePlaner((s) => s.oeffne);
   const oeffneEintrag = useDialoge((s) => s.oeffneEintrag);
   const oeffneGanztags = useDialoge((s) => s.oeffneGanztags);
+  const eintraege = usePlaner((s) => s.eintraege);
+  const jetzt = useJetztMinuten();
+  const istHeute = ansicht === 'tag' && datum === heute;
+  const planText = useMemo(
+    () => (istHeute ? tagesplanText(tagesplanStand(eintraege.filter((e) => e.datum === heute), jetzt)) : ''),
+    [istHeute, eintraege, heute, jetzt],
+  );
 
   // Wer aus Woche oder Jahr in einen Tag springt, landet oben beim Kalender. Ohne Animation: passiert oft.
   useEffect(() => {
@@ -40,11 +48,29 @@ export function Kalender() {
     <section className="kalender" aria-label="Kalender">
       <header className="kopf">
         <div className="kopf__titel">
-          {ansicht === 'tag' && (
+          {istHeute && (
+            <>
+              <p className="kopf__datum">{formatTagMonatLang(datum)}</p>
+              <h1>{gruss(jetzt)}</h1>
+              <p className="kopf__unter">
+                <span className="kopf__plan">
+                  <strong>Dein Tag</strong> · {planText}
+                </span>
+                <span aria-hidden="true">·</span>
+                <button type="button" className="textknopf" onClick={() => oeffne('woche', datum)}>
+                  KW {kalenderwoche(datum)}
+                </button>
+                <span aria-hidden="true">·</span>
+                <button type="button" className="textknopf" onClick={() => oeffne('jahr', datum)}>
+                  {jahr}
+                </button>
+              </p>
+            </>
+          )}
+          {ansicht === 'tag' && !istHeute && (
             <>
               <h1>{formatTagMonatLang(datum)}</h1>
               <p className="kopf__unter">
-                {datum === heute && <span className="marke-heute">Heute</span>}
                 <button type="button" className="textknopf" onClick={() => oeffne('woche', datum)}>
                   KW {kalenderwoche(datum)}
                 </button>

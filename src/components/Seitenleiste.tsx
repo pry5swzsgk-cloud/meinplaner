@@ -2,9 +2,18 @@ import { Archive, BellRing, Calendar, CalendarDays, CalendarRange, Tags, type Lu
 import { useState } from 'react';
 import { useHeute } from '../hooks/zeit';
 import { formatTagMonatLang } from '../lib/datum';
+import type { ThemaWahl } from '../lib/thema';
 import { usePlaner } from '../store';
 import { useDialoge } from '../store/dialoge';
+import { useThemaWahl } from '../store/thema';
 import type { Ansicht } from '../store/typen';
+import { Segment } from './ui/Auswahl';
+
+const THEMEN: { wert: ThemaWahl; name: string }[] = [
+  { wert: 'auto', name: 'Auto' },
+  { wert: 'tag', name: 'Tag' },
+  { wert: 'abend', name: 'Abend' },
+];
 
 const PLANER: { ansicht: Ansicht; name: string; Icon: LucideIcon }[] = [
   { ansicht: 'tag', name: 'Tagesplaner', Icon: CalendarDays },
@@ -21,6 +30,8 @@ export function Seitenleiste() {
   const oeffne = usePlaner((s) => s.oeffne);
   const setOffen = useDialoge((s) => s.setOffen);
   const [erlaubnis, setErlaubnis] = useState(benachrichtigungStatus);
+  const themaWahl = useThemaWahl((s) => s.wahl);
+  const setThemaWahl = useThemaWahl((s) => s.setWahl);
 
   return (
     <nav className="seitenleiste" aria-label="Planer">
@@ -62,6 +73,9 @@ export function Seitenleiste() {
       </button>
 
       <div className="seitenleiste__fuss">
+        <div className="thema-wahl" title="Auto: Tag-Look bis 18 Uhr, danach Abend-Look">
+          <Segment name="Look" wert={themaWahl} optionen={THEMEN} onChange={setThemaWahl} klein />
+        </div>
         <button type="button" className="navi navi--klein" onClick={() => setOffen('kategorien', true)}>
           <span className="navi__kachel" aria-hidden="true">
             <Tags size={16} />

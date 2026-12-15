@@ -1,4 +1,4 @@
-import { Check, Dumbbell } from 'lucide-react';
+import { Check, ChevronsRight, Dumbbell } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { wochentag, zahl } from '../../lib/datum';
 import { workoutStatistik } from '../../lib/gym';
@@ -12,13 +12,15 @@ export function GymWidget({ heute }: { heute: Datum }) {
   const vorlagen = usePlaner((s) => s.vorlagen);
   const split = usePlaner((s) => s.split);
   const workouts = usePlaner((s) => s.workouts);
+  const loeschen = usePlaner((s) => s.workoutLoeschen);
   const setOffen = useDialoge((s) => s.setOffen);
 
   const tag = wochentag(heute);
   const tagName = WOCHENTAGE.find((w) => w.wert === tag)?.lang;
   const vorlageId = split[tag];
   const vorlage = vorlagen.find((v) => v.id === vorlageId);
-  const heuteErledigt = workouts.some((w) => w.datum === heute);
+  const heutige = workouts.filter((w) => w.datum === heute);
+  const heuteErledigt = heutige.length > 0;
   const stat = workoutStatistik(workouts, heute);
   const splitLeer = Object.values(split).every((v) => v === null);
 
@@ -33,7 +35,7 @@ export function GymWidget({ heute }: { heute: Datum }) {
       <div className="gym-heute">
         <span className="gym-heute__tag">Heute · {tagName}</span>
         {vorlage ? (
-          <h3 className="gym-heute__name">{vorlage.name}</h3>
+          <h3 className="gym-heute__name gym-heute__name--punkte punktzahl">{vorlage.name}</h3>
         ) : (
           <h3 className="gym-heute__name gym-heute__name--ruhe">{splitLeer ? 'Noch kein Split' : 'Ruhetag'}</h3>
         )}
@@ -55,21 +57,34 @@ export function GymWidget({ heute }: { heute: Datum }) {
       )}
 
       <div className="gym-aktion">
+        {heuteErledigt && (
+          <button
+            type="button"
+            className="textknopf gym-aktion__zurueck"
+            title="Löscht das heute eingetragene Workout wieder"
+            onClick={() => loeschen(heutige[heutige.length - 1].id)}
+          >
+            Rückgängig
+          </button>
+        )}
         <AnimatePresence mode="wait" initial={false}>
           {heuteErledigt ? (
-            <motion.span key="fertig" className="erfolg" initial={erfolg.initial} animate={erfolg.animate} transition={erfolg.transition}>
-              <Check size={16} aria-hidden="true" /> Heute erledigt
+            <motion.span key="fertig" className="gym-fertig" initial={erfolg.initial} animate={erfolg.animate} transition={erfolg.transition}>
+              <Check size={18} aria-hidden="true" /> Heute erledigt, stark!
             </motion.span>
           ) : (
             <motion.button
               key="los"
               type="button"
-              className="knopf knopf--haupt"
+              className="schieber"
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               onClick={() => setOffen('workout', true)}
               disabled={vorlagen.length === 0}
             >
-              <Dumbbell size={16} aria-hidden="true" /> Workout erledigen
+              <span className="schieber__knopf" aria-hidden="true">
+                <ChevronsRight size={20} />
+              </span>
+              <span className="schieber__text">Workout erledigen</span>
             </motion.button>
           )}
         </AnimatePresence>

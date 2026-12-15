@@ -12,9 +12,11 @@ import { SpeicherHinweis } from './components/SpeicherHinweis';
 import { Toasts } from './components/Toasts';
 import { WidgetRaster } from './components/widgets/WidgetRaster';
 import { useErinnerungen } from './hooks/useErinnerungen';
+import { useThemaAnwenden } from './hooks/thema';
 
 export default function App() {
   useErinnerungen();
+  useThemaAnwenden();
   return (
     // reducedMotion="user": Bei „Bewegung reduzieren“ fallen Bewegung und Skalierung weg, Ein- und Ausblenden bleibt.
     <MotionConfig reducedMotion="user">

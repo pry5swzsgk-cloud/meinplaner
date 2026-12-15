@@ -83,6 +83,11 @@
   --schatten-dialog: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 0 0 1px var(--glas-rand), 0 30px 70px -20px rgb(30 0 15 / 0.7);
   --leuchten: 0 0 18px rgb(255 255 255 / 0.45);
 
+  /* Tagesringe: Magenta, Blau, Gold aus der dunklen Referenzpalette (dataviz-Validator: alle Paare bestanden) */
+  --ring-1: #e24d8b;
+  --ring-2: #338ced;
+  --ring-3: #d28e05;
+
   color-scheme: dark;
 }
 
@@ -580,14 +585,17 @@ textarea {
   color: var(--tinte-2);
 }
 
-.marke-heute {
-  background: #fff;
-  color: var(--tinte-dunkel);
+/* Heute: Datum klein darüber, die Begrüßung als Titel, darunter der Stand des Tages */
+.kopf__datum {
+  margin: 0 0 2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--tinte-2);
+}
+
+.kopf__plan strong {
+  color: var(--tinte);
   font-weight: 600;
-  font-size: 0.8rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  box-shadow: 0 0 12px rgb(255 255 255 / 0.35);
 }
 
 .kopf__nav,
@@ -1927,26 +1935,96 @@ input[type='time'] {
   color: var(--tinte-2);
 }
 
-.gym-aktion {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--a-3);
-  margin-top: var(--a-1);
-  min-height: 38px;
+.gym-heute__name--punkte {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-top: 6px;
 }
 
-.erfolg {
-  display: inline-flex;
+.gym-aktion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-2);
+  margin-top: var(--a-1);
+}
+
+.gym-aktion__zurueck {
+  align-self: flex-end;
+  font-size: 0.85rem;
+}
+
+/* Rosa Pill mit weißem Knopf: sieht aus wie ein Schieber, ist ein Knopf (Klick, Enter oder Leertaste) */
+.schieber {
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: 6px;
+  width: 100%;
+  height: 54px;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--tinte-dunkel);
+  background: linear-gradient(90deg, #f8b9d8, #f29ec8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 10px 22px -12px rgb(40 0 25 / 0.8);
+}
+
+.schieber__knopf {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
   background: #fff;
-  padding: 9px 16px;
-  border-radius: var(--r-knopf);
-  box-shadow: var(--leuchten);
+  color: var(--tinte-dunkel);
+  box-shadow: 0 3px 10px rgb(90 0 50 / 0.3);
+  transition: transform 220ms var(--ease-out);
+}
+
+.schieber__text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.schieber:hover:not(:disabled) .schieber__knopf {
+  transform: translateX(12px);
+}
+
+.schieber:active:not(:disabled) .schieber__knopf {
+  transform: translateX(22px) scale(0.96);
+}
+
+.schieber:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gym-fertig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 54px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--tinte-dunkel);
+  background: linear-gradient(90deg, #f8b9d8, #f29ec8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 0 22px -6px rgb(248 185 216 / 0.8);
 }
 
 .gym-stat {
@@ -2530,6 +2608,353 @@ input[type='time'] {
   color: #fff;
 }
 
+/* ---------- Tagesansicht: Wochenleiste, „Als Nächstes“, Tagesringe ---------- */
+
+.tag__kopf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-3);
+  padding: var(--a-4) var(--a-4) var(--a-4);
+  border-bottom: 1px solid var(--linie);
+}
+
+.tag__seite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-5);
+  min-width: 0;
+}
+
+.wochenleiste {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* Jeder Tag eine schmale Kapsel; der gewählte ist weiß und leuchtet */
+.wochenleiste__tag {
+  justify-self: center;
+  width: min(100%, 50px);
+  border: 0;
+  background: transparent;
+  color: var(--tinte-2);
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 0 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color var(--t-schnell) var(--ease-out),
+    color var(--t-schnell) var(--ease-out),
+    box-shadow var(--t-schnell) var(--ease-out);
+}
+
+.wochenleiste__tag span:first-child {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.wochenleiste__tag strong {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--tinte);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.wochenleiste__tag:hover:not(.wochenleiste__tag--an) {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.wochenleiste__tag--an {
+  background: #fff;
+  color: var(--tinte-dunkel);
+  box-shadow: 0 0 16px rgb(255 255 255 / 0.45);
+}
+
+.wochenleiste__tag--an strong {
+  color: var(--tinte-dunkel);
+}
+
+.wochenleiste__tag--heute:not(.wochenleiste__tag--an) strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.wochenleiste__punkt {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.wochenleiste__punkt--an {
+  background: currentColor;
+}
+
+/* „Als Nächstes“: Glas-Pill mit rosa Pfeilkugel rechts */
+.fokus {
+  display: flex;
+  align-items: center;
+  gap: var(--a-3);
+  width: 100%;
+  border: 0;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--tinte);
+  padding: 7px 7px 7px 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.1));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  cursor: pointer;
+  transition: box-shadow var(--t-schnell) var(--ease-out);
+}
+
+.fokus:not(.fokus--leer):hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    0 0 20px -6px rgb(255 255 255 / 0.5);
+}
+
+.fokus--leer {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 10px 20px;
+  cursor: default;
+}
+
+.fokus__inhalt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fokus__label {
+  font-size: 0.75rem;
+  color: var(--tinte-2);
+}
+
+.fokus__text {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.fokus__pfeil {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 32% 26%, #ffd6ec 0%, #ec7fb4 55%, #a8489f 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 4px 12px -4px rgb(40 0 30 / 0.6);
+  transition: transform 160ms var(--ease-out);
+}
+
+.fokus:hover .fokus__pfeil {
+  transform: translateX(3px);
+}
+
+/* Tagesringe: drei Ringe aus Punkten, daneben Name, Stand und Prozent (Werte stehen nie nur in der Farbe) */
+.ringe {
+  padding: var(--a-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-3);
+}
+
+.ringe__titel {
+  font-family: var(--schrift-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinte-2);
+}
+
+.ringe__inhalt {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: var(--a-4);
+  align-items: center;
+}
+
+.ringe__bild {
+  display: block;
+  width: 128px;
+  height: 128px;
+}
+
+.ringe__punkt {
+  fill: rgb(255 255 255 / 0.16);
+  transition: fill var(--t-normal) var(--ease-out);
+}
+
+.ringe__punkt--voll {
+  fill: var(--farbe);
+}
+
+.ringe__legende {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-3);
+}
+
+.ringe__legende li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: var(--a-2);
+  align-items: center;
+}
+
+.ringe__farbe {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ringe__name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.ringe__name strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.ringe__name span {
+  font-size: 0.78rem;
+  color: var(--tinte-2);
+}
+
+.ringe__prozent {
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Look-Umschalter unten in der Seitenleiste */
+.thema-wahl {
+  margin-bottom: var(--a-2);
+}
+
+.thema-wahl .segment {
+  display: flex;
+  width: 100%;
+}
+
+.thema-wahl .segment__teil {
+  flex: 1;
+  text-align: center;
+  padding-inline: 6px;
+}
+
+/* ---------- Abend-Look (nach dem zweiten Video): Pflaumen-Glas, violettes Leuchten unten in der Seitenleiste ---------- */
+
+:root[data-thema='abend'] {
+  --grund: #24152a;
+  --glas: linear-gradient(160deg, rgb(255 236 250 / 0.13), rgb(255 255 255 / 0.06) 55%, rgb(255 255 255 / 0.04));
+  --glas-dicht: linear-gradient(160deg, #3f2846, #2e1d34 60%, #24172a);
+  --glas-rand: rgb(255 255 255 / 0.18);
+  --linie: rgb(255 255 255 / 0.11);
+  --tinte-dunkel: #3b1f4a;
+  --ring: #2e1d34;
+  --naechstes-rand: #f3d58a;
+
+  background-color: #1c1020;
+  background-image:
+    radial-gradient(ellipse 45% 38% at 70% 0%, rgb(232 168 214 / 0.42), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 96% 32%, rgb(184 120 200 / 0.25), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 8% 100%, rgb(120 64 196 / 0.35), transparent 70%),
+    linear-gradient(170deg, #3a2440 0%, #261729 45%, #170d1b 100%);
+}
+
+:root[data-thema='abend'] .seitenleiste {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.09) 0%,
+    rgb(255 255 255 / 0.05) 45%,
+    rgb(122 70 214 / 0.45) 80%,
+    rgb(152 98 242 / 0.72) 100%
+  );
+}
+
+/* Icons in dünnen Ringen statt Kacheln; der aktive Eintrag leuchtet lavendel mit goldenem Icon */
+:root[data-thema='abend'] .navi__kachel {
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+}
+
+:root[data-thema='abend'] .navi--an,
+:root[data-thema='abend'] .navi--an:hover {
+  background: linear-gradient(90deg, rgb(214 190 255 / 0.55), rgb(214 190 255 / 0.26));
+  color: #fff;
+  box-shadow:
+    0 0 20px rgb(190 150 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45);
+}
+
+:root[data-thema='abend'] .navi--an .navi__kachel {
+  background: radial-gradient(circle at 35% 30%, #fff4c9, #f2c45c 72%);
+  color: #5b3a00;
+  box-shadow: 0 0 12px rgb(242 196 92 / 0.6);
+}
+
+:root[data-thema='abend'] .fokus:not(.fokus--leer) {
+  background: linear-gradient(90deg, rgb(214 190 255 / 0.32), rgb(214 190 255 / 0.14));
+}
+
+/* Abgehakt: rosa gefüllter Kreis mit weißem Haken */
+:root[data-thema='abend'] input[type='checkbox']:checked {
+  background-color: #f29ec8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  box-shadow: 0 0 10px rgb(242 158 200 / 0.55);
+}
+
+/* Punktziffern in Farbe: Wasser hellblau, Lesen und Gym gold */
+:root[data-thema='abend'] .wasser__zahl {
+  color: #a6d8f7;
+  text-shadow: 0 0 14px rgb(166 216 247 / 0.45);
+}
+
+:root[data-thema='abend'] .buch__zahl,
+:root[data-thema='abend'] .gym-heute__name--punkte {
+  color: #f3df8a;
+  text-shadow: 0 0 14px rgb(243 223 138 / 0.4);
+}
+
+:root[data-thema='abend'] .segmente .segmente__voll {
+  background: #a6d8f7;
+  box-shadow: 0 0 8px rgb(166 216 247 / 0.6);
+}
+
+:root[data-thema='abend'] .modal-hintergrund {
+  background: rgb(12 4 16 / 0.55);
+}
+
 /* ---------- Kleinere Bildschirme ---------- */
 
 @media (max-width: 1180px) {
@@ -2582,6 +3007,20 @@ input[type='time'] {
     margin-top: 0;
     margin-left: auto;
     flex-direction: row;
+    align-items: center;
+  }
+  .thema-wahl {
+    margin-bottom: 0;
+  }
+  :root[data-thema='abend'] .seitenleiste {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.08), rgb(122 70 214 / 0.5));
+  }
+  .ringe__inhalt {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .ringe__bild {
+    width: 112px;
+    height: 112px;
   }
   .navi {
     padding: 5px 12px 5px 5px;
