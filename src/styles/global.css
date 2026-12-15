@@ -1626,13 +1626,13 @@ input[type='time'] {
       display 140ms allow-discrete;
   }
 
-  ::picker(select):popover-open {
+  select:open::picker(select) {
     opacity: 1;
     translate: 0 0;
   }
 
   @starting-style {
-    ::picker(select):popover-open {
+    select:open::picker(select) {
       opacity: 0;
       translate: 0 -4px;
     }
