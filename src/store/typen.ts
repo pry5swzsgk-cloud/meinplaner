@@ -4,6 +4,8 @@ export type Datum = string;
 export type Uhrzeit = string;
 
 export type Ansicht = 'tag' | 'woche' | 'jahr';
+/** Was im Hauptbereich steht: einer der Planer oder die Notizen. */
+export type Bereich = 'planer' | 'notizen';
 export type Prioritaet = 1 | 2 | 3;
 export type EintragTyp = 'termin' | 'aufgabe' | 'erinnerung';
 export type Sortierung = 'zeit' | 'prioritaet';
@@ -94,6 +96,20 @@ export interface WorkoutLog {
   uebungen: Uebung[];
 }
 
+/** Schriften für Notizen, siehe lib/notizen.ts. */
+export type SchriftId = 'outfit' | 'unbounded' | 'fraunces' | 'caveat' | 'doto' | 'nunito' | 'mono';
+
+export interface Notiz {
+  id: string;
+  titel: string;
+  text: string;
+  titelSchrift: SchriftId;
+  textSchrift: SchriftId;
+  /** Zeitstempel in Millisekunden. */
+  erstellt: number;
+  geaendert: number;
+}
+
 export interface Daten {
   eintraege: Eintrag[];
   ganztags: GanztagsEintrag[];
@@ -107,6 +123,7 @@ export interface Daten {
   split: Split;
   workouts: WorkoutLog[];
   listenSortierung: Sortierung;
+  notizen: Notiz[];
 }
 
 export const PRIORITAETEN: { wert: Prioritaet; name: string }[] = [

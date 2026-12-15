@@ -1,4 +1,4 @@
-import { Archive, BellRing, Calendar, CalendarDays, CalendarRange, Tags, type LucideIcon } from 'lucide-react';
+import { Archive, BellRing, Calendar, CalendarDays, CalendarRange, NotebookPen, Tags, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useHeute } from '../hooks/zeit';
 import { formatTagMonatLang } from '../lib/datum';
@@ -27,7 +27,10 @@ const benachrichtigungStatus = () => ('Notification' in window ? Notification.pe
 export function Seitenleiste() {
   const heute = useHeute();
   const ansicht = usePlaner((s) => s.ansicht);
+  const bereich = usePlaner((s) => s.bereich);
   const setAnsicht = usePlaner((s) => s.setAnsicht);
+  const zeigeNotizen = usePlaner((s) => s.zeigeNotizen);
+  const notizenAn = bereich === 'notizen';
   const oeffne = usePlaner((s) => s.oeffne);
   const setOffen = useDialoge((s) => s.setOffen);
   const [erlaubnis, setErlaubnis] = useState(benachrichtigungStatus);
@@ -51,24 +54,30 @@ export function Seitenleiste() {
       </div>
 
       <ul className="seitenleiste__planer">
-        {PLANER.map(({ ansicht: a, name, kurz, Icon }) => (
-          <li key={a}>
-            <button
-              type="button"
-              className={`navi${ansicht === a ? ' navi--an' : ''}`}
-              aria-current={ansicht === a ? 'page' : undefined}
-              onClick={() => setAnsicht(a)}
-            >
-              <span className="navi__kachel" aria-hidden="true">
-                <Icon size={18} />
-              </span>
-              <span className="navi__lang">{name}</span>
-              <span className="navi__kurz" aria-hidden="true">
-                {kurz}
-              </span>
-            </button>
-          </li>
-        ))}
+        {PLANER.map(({ ansicht: a, name, kurz, Icon }) => {
+          const an = !notizenAn && ansicht === a;
+          return (
+            <li key={a}>
+              <button type="button" className={`navi${an ? ' navi--an' : ''}`} aria-current={an ? 'page' : undefined} onClick={() => setAnsicht(a)}>
+                <span className="navi__kachel" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                <span className="navi__lang">{name}</span>
+                <span className="navi__kurz" aria-hidden="true">
+                  {kurz}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+        <li>
+          <button type="button" className={`navi${notizenAn ? ' navi--an' : ''}`} aria-current={notizenAn ? 'page' : undefined} onClick={zeigeNotizen}>
+            <span className="navi__kachel" aria-hidden="true">
+              <NotebookPen size={18} />
+            </span>
+            Notizen
+          </button>
+        </li>
       </ul>
 
       <button type="button" className="seitenleiste__heute" onClick={() => oeffne('tag', heute)}>

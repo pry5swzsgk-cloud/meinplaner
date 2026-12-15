@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
 import { heuteDatum } from '../lib/datum';
 import type { PlanerStore } from './index';
-import type { Ansicht, Datum, Eintrag, GanztagsEintrag, Kategorie, Sortierung } from './typen';
+import type { Ansicht, Bereich, Datum, Eintrag, GanztagsEintrag, Kategorie, Sortierung } from './typen';
 
 export type SliceCreator<T> = StateCreator<PlanerStore, [['zustand/persist', unknown]], [], T>;
 
@@ -16,6 +16,8 @@ export const STANDARD_KATEGORIEN: Kategorie[] = [
 ];
 
 export interface PlanerSlice {
+  /** Planer oder Notizen. Jeder Sprung in einen Planer (auch aus Planny oder einem Ziel) stellt auf „planer“. */
+  bereich: Bereich;
   ansicht: Ansicht;
   datum: Datum;
   eintraege: Eintrag[];
@@ -23,6 +25,7 @@ export interface PlanerSlice {
   kategorien: Kategorie[];
   listenSortierung: Sortierung;
   setAnsicht: (a: Ansicht) => void;
+  zeigeNotizen: () => void;
   setDatum: (d: Datum) => void;
   oeffne: (a: Ansicht, d: Datum) => void;
   eintragSpeichern: (e: Eintrag) => void;
@@ -37,6 +40,7 @@ export interface PlanerSlice {
 }
 
 export const planerSlice: SliceCreator<PlanerSlice> = (set, get) => ({
+  bereich: 'planer',
   ansicht: 'tag',
   datum: heuteDatum(),
   eintraege: [],
@@ -44,9 +48,10 @@ export const planerSlice: SliceCreator<PlanerSlice> = (set, get) => ({
   kategorien: STANDARD_KATEGORIEN,
   listenSortierung: 'zeit',
 
-  setAnsicht: (ansicht) => set({ ansicht }),
+  setAnsicht: (ansicht) => set({ ansicht, bereich: 'planer' }),
+  zeigeNotizen: () => set({ bereich: 'notizen' }),
   setDatum: (datum) => set({ datum }),
-  oeffne: (ansicht, datum) => set({ ansicht, datum }),
+  oeffne: (ansicht, datum) => set({ ansicht, datum, bereich: 'planer' }),
 
   eintragSpeichern: (e) => set((s) => ({ eintraege: upsert(s.eintraege, e) })),
   eintragAendern: (id, patch) =>

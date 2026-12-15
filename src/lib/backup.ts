@@ -25,7 +25,7 @@ export function backupLesen(text: string): { daten: Daten } | { fehler: string }
   const daten = (roh as { daten?: unknown }).daten;
   if (!daten || typeof daten !== 'object') return { fehler: 'Im Backup fehlen die Daten.' };
   const d = daten as Record<string, unknown>;
-  for (const k of ['eintraege', 'ganztags', 'kategorien', 'todos', 'ziele', 'vorlagen', 'workouts']) {
+  for (const k of ['eintraege', 'ganztags', 'kategorien', 'todos', 'ziele', 'vorlagen', 'workouts', 'notizen']) {
     if (k in d && !Array.isArray(d[k])) return { fehler: `„${k}“ hat im Backup das falsche Format.` };
   }
   const ergebnis = { ...LEERE_DATEN } as Record<keyof Daten, unknown>;

@@ -7,6 +7,7 @@ import { EintragDialog } from './components/planer/EintragDialog';
 import { GanztagsDialog } from './components/planer/GanztagsDialog';
 import { Kalender } from './components/planer/Kalender';
 import { KategorienDialog } from './components/planer/KategorienDialog';
+import { Notizen } from './components/notizen/Notizen';
 import { Planny } from './components/planny/Planny';
 import { Seitenleiste } from './components/Seitenleiste';
 import { SpeicherHinweis } from './components/SpeicherHinweis';
@@ -14,10 +15,12 @@ import { Toasts } from './components/Toasts';
 import { WidgetRaster } from './components/widgets/WidgetRaster';
 import { useErinnerungen } from './hooks/useErinnerungen';
 import { useThemaAnwenden } from './hooks/thema';
+import { usePlaner } from './store';
 
 export default function App() {
   useErinnerungen();
   useThemaAnwenden();
+  const bereich = usePlaner((s) => s.bereich);
   return (
     // reducedMotion="user": Bei „Bewegung reduzieren“ fallen Bewegung und Skalierung weg, Ein- und Ausblenden bleibt.
     <MotionConfig reducedMotion="user">
@@ -25,7 +28,7 @@ export default function App() {
         <Seitenleiste />
         <main className="haupt">
           <SpeicherHinweis />
-          <Kalender />
+          {bereich === 'notizen' ? <Notizen /> : <Kalender />}
           <WidgetRaster />
         </main>
       </div>

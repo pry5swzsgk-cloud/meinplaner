@@ -54,6 +54,12 @@
   --schrift-display: 'Outfit Variable', 'Segoe UI', system-ui, sans-serif;
   --schrift-text: 'Outfit Variable', 'Segoe UI', system-ui, sans-serif;
   --schrift-punkte: 'Doto Variable', 'Outfit Variable', monospace;
+  /* Nur für Notizen wählbar (lib/notizen.ts) */
+  --schrift-breit: 'Unbounded Variable', 'Outfit Variable', sans-serif;
+  --schrift-serif: 'Fraunces Variable', Georgia, serif;
+  --schrift-hand: 'Caveat Variable', 'Segoe Print', cursive;
+  --schrift-rund: 'Nunito Variable', 'Outfit Variable', sans-serif;
+  --schrift-mono: 'JetBrains Mono Variable', Consolas, monospace;
 
   /* Radien nach Rolle: groß und weich wie in der Vorlage */
   --r-feld: 14px;
@@ -3375,6 +3381,295 @@ input[type='time'] {
 
 /* ---------- Kleinere Bildschirme ---------- */
 
+/* ---------- Notizen: eigener Bereich neben den Planern, links Liste, rechts Editor (5 : 7) ---------- */
+
+/* Wählbare Schriften, als Klassen statt Inline-Stil. Caveat läuft klein, deshalb etwas größer. */
+.schrift-outfit {
+  font-family: var(--schrift-text);
+}
+.schrift-unbounded {
+  font-family: var(--schrift-breit);
+}
+.schrift-fraunces {
+  font-family: var(--schrift-serif);
+  font-variation-settings: 'SOFT' 100;
+}
+.schrift-caveat {
+  font-family: var(--schrift-hand);
+  font-size: 1.22em;
+}
+.schrift-doto {
+  font-family: var(--schrift-punkte);
+  font-variation-settings: 'ROND' 100;
+}
+.schrift-nunito {
+  font-family: var(--schrift-rund);
+}
+.schrift-mono {
+  font-family: var(--schrift-mono);
+  font-size: 0.9em;
+}
+
+.notizen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-5);
+}
+
+.notizen__raster {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--a-5);
+  align-items: start;
+}
+
+.widget__icon--notizen {
+  background: linear-gradient(150deg, #a9cdff 0%, #5b86e0 55%, #2d4b9c 100%);
+}
+
+/* Liste: Karten mit Überschrift und Textanfang, jeweils in der Schrift der Notiz */
+.notizen__liste {
+  padding: var(--a-3);
+  max-height: min(72vh, 760px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+
+.notizen__liste .leer {
+  padding: var(--a-3);
+}
+
+.notizen__liste ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notiz-karte {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--a-3) var(--a-4);
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--tinte);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-schnell) var(--ease-out);
+}
+
+.notiz-karte:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.notiz-karte--an,
+.notiz-karte--an:hover {
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px var(--linie-stark);
+}
+
+.notiz-karte__titel {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.notiz-karte__titel.schrift-doto {
+  font-weight: 800;
+}
+
+.notiz-karte__text {
+  color: var(--tinte-2);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notiz-karte__zeit {
+  color: var(--tinte-3);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editor: Schriftwahl oben, große Überschrift, Text ohne Feldrahmen wie auf einem Blatt Glas */
+.notizen__editor {
+  padding: var(--a-5) var(--a-6) var(--a-5);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.notiz-leer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a-4);
+  text-align: center;
+  color: var(--tinte-2);
+}
+
+.notiz-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-3);
+}
+
+.notiz-editor__leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-2) var(--a-3);
+  padding-bottom: var(--a-4);
+  border-bottom: 1px solid var(--linie);
+}
+
+.notiz-editor__zurueck {
+  display: none;
+}
+
+.notiz-schrift {
+  display: flex;
+  align-items: center;
+  gap: var(--a-2);
+  font-size: 0.85rem;
+  color: var(--tinte-2);
+}
+
+.notiz-schrift select {
+  border: 1px solid var(--linie-stark);
+  background: rgb(255 255 255 / 0.1);
+  color: var(--tinte);
+  border-radius: var(--r-knopf);
+  padding: 6px 12px 6px 14px;
+  min-width: 0;
+  font-size: 0.9rem;
+  transition:
+    border-color var(--t-schnell) var(--ease-out),
+    background-color var(--t-schnell) var(--ease-out);
+}
+
+.notiz-schrift select:hover {
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+.notiz-schrift select:focus-visible {
+  background: rgb(255 255 255 / 0.16);
+}
+
+/* Caveat und Mono haben eigene Größen; in der Auswahl sollen alle Einträge gleich hoch wirken */
+.notiz-schrift select.schrift-caveat,
+.notiz-schrift option.schrift-caveat {
+  font-size: 1.08rem;
+}
+.notiz-schrift select.schrift-mono,
+.notiz-schrift option.schrift-mono {
+  font-size: 0.84rem;
+}
+
+.notiz-editor__loeschen,
+.notiz-editor__frage {
+  margin-left: auto;
+}
+
+.notiz-editor__frage {
+  display: flex;
+  gap: var(--a-1);
+}
+
+/* Kein Feldrahmen, deshalb zeigt ein weißer Strich links, wo die Tastatur gerade schreibt */
+.notiz-editor__titel,
+.notiz-editor__text {
+  width: calc(100% + 14px);
+  margin-left: -14px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--tinte);
+  padding: 0 0 0 12px;
+  outline: none;
+  transition: border-color var(--t-schnell) var(--ease-out);
+}
+
+.notiz-editor__titel:focus-visible,
+.notiz-editor__text:focus-visible {
+  border-left-color: rgb(255 255 255 / 0.75);
+}
+
+.notiz-editor__titel {
+  margin-top: var(--a-3);
+  font-size: 2.1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.notiz-editor__titel.schrift-unbounded {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.notiz-editor__titel.schrift-caveat {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.notiz-editor__titel.schrift-doto {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 14px rgb(255 255 255 / 0.35);
+}
+
+.notiz-editor__text {
+  flex: 1;
+  min-height: 320px;
+  field-sizing: content;
+  resize: none;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--tinte);
+}
+
+.notiz-editor__text.schrift-caveat {
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.notiz-editor__text.schrift-mono {
+  font-size: 0.92rem;
+}
+
+.notiz-editor__text:disabled {
+  cursor: not-allowed;
+}
+
+.notiz-editor__titel::placeholder,
+.notiz-editor__text::placeholder {
+  color: var(--tinte-3);
+}
+
+.notiz-editor__status {
+  padding-top: var(--a-3);
+  border-top: 1px solid var(--linie);
+  color: var(--tinte-3);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1180px) {
   .tag {
     grid-template-columns: minmax(0, 1fr);
@@ -3398,6 +3693,38 @@ input[type='time'] {
 @media (max-width: 900px) {
   .app {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* Notizen: Liste oder Editor, nicht beides. „Alle Notizen“ führt zurück zur Liste. */
+  .notizen__raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notizen:not(.notizen--offen) .notizen__editor,
+  .notizen--offen .notizen__liste {
+    display: none;
+  }
+  .notizen__liste {
+    max-height: none;
+  }
+  .notiz-editor__zurueck {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-left: -8px;
+  }
+  .notizen__editor {
+    padding: var(--a-4) var(--a-5);
+    min-height: 60vh;
+  }
+  .notiz-editor__titel {
+    font-size: 1.7rem;
+  }
+  .notiz-editor__titel.schrift-unbounded {
+    font-size: 1.45rem;
+  }
+  .notiz-editor__titel.schrift-caveat {
+    font-size: 2.1rem;
+  }
+  .notiz-editor__titel.schrift-doto {
+    font-size: 1.9rem;
   }
   .seitenleiste {
     position: sticky;
