@@ -1,4 +1,4 @@
-Lauf: 49446274031 · Commit: e0a6511a3891537754d512f01f155af9cb8f46c6 · Ergebnis: success
+Lauf: 49470343490 · Commit: 2c116a19a064f52fa58e73637946e6c44ba29959 · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,14 +7,15 @@ Lauf: 49446274031 · Commit: e0a6511a3891537754d512f01f155af9cb8f46c6 · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
 
-[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
-[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
-[2m   Start at [22m 02:23:17
-[2m   Duration [22m 3.13s[2m (import 96%, transform 3%)[22m
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m63 passed[39m[22m[90m (63)[39m
+[2m   Start at [22m 05:21:48
+[2m   Duration [22m 4.02s[2m (import 93%, transform 5%, tests 1%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -25,6 +26,6 @@ transforming...
 ✓ 4151 modules transformed.
 rendering chunks...
 computing gzip size...
-fertig/meinplaner.html  1,063.74 kB │ gzip: 355.38 kB
+fertig/meinplaner.html  1,064.02 kB │ gzip: 355.43 kB
 
-[32m✓ built in 594ms[39m
+[32m✓ built in 502ms[39m
