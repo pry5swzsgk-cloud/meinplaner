@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useJetztMinuten } from '../../hooks/zeit';
 import { buchStand, type BuchStand } from '../../lib/buch';
+import { t, useT } from '../../i18n';
 import { tagesplanStand } from '../../lib/tag';
 import { GLAS_ML, wasserStand } from '../../lib/wasser';
 import { usePlaner } from '../../store';
@@ -23,16 +24,18 @@ const GEOMETRIE = [
 ];
 
 function leseRing(b: BuchStand | null): Pick<Ring, 'anteil' | 'text'> {
-  if (!b) return { anteil: null, text: 'kein Buch festgelegt' };
-  if (b.fertig) return { anteil: 1, text: 'Buch ausgelesen' };
-  if (b.seitenHeute === 0) return { anteil: 1, text: 'heute frei' };
-  return { anteil: Math.min(1, b.gelesenHeute / b.seitenHeute), text: `${b.gelesenHeute} von ${b.seitenHeute} Seiten` };
+  const r = t().ringe;
+  if (!b) return { anteil: null, text: r.keinBuch };
+  if (b.fertig) return { anteil: 1, text: r.ausgelesen };
+  if (b.seitenHeute === 0) return { anteil: 1, text: r.frei };
+  return { anteil: Math.min(1, b.gelesenHeute / b.seitenHeute), text: r.seiten(b.gelesenHeute, b.seitenHeute) };
 }
 
-const prozent = (r: Ring) => (r.anteil === null ? 'keine Angabe' : `${Math.round(r.anteil * 100)} %`);
+const prozent = (r: Ring) => (r.anteil === null ? t().ringe.keineAngabe : `${Math.round(r.anteil * 100)} %`);
 
 /** Drei Punkt-Ringe für heute: Tagesplan, Wasser und Lesen. Die Farben sind mit dem dataviz-Validator geprüft. */
 export function TagesRinge({ eintraege, heute }: { eintraege: Eintrag[]; heute: Datum }) {
+  const r = useT().ringe;
   const jetzt = useJetztMinuten();
   const wasser = usePlaner((s) => s.wasser);
   const buch = usePlaner((s) => s.buch);
@@ -43,25 +46,25 @@ export function TagesRinge({ eintraege, heute }: { eintraege: Eintrag[]; heute: 
   const ringe: Ring[] = [
     {
       id: 'plan',
-      name: 'Tagesplan',
+      name: r.tagesplan,
       farbe: 'var(--ring-1)',
       anteil: plan.gesamt ? plan.erledigt / plan.gesamt : null,
-      text: plan.gesamt ? `${plan.erledigt} von ${plan.gesamt} erledigt` : 'nichts geplant',
+      text: plan.gesamt ? r.erledigt(plan.erledigt, plan.gesamt) : r.nichtsGeplant,
     },
     {
       id: 'wasser',
-      name: 'Wasser',
+      name: r.wasser,
       farbe: 'var(--ring-2)',
       anteil: w ? w.getrunkenMl / w.bedarfMl : null,
-      text: w ? `${Math.ceil(w.getrunkenMl / GLAS_ML)} von ${Math.ceil(w.bedarfMl / GLAS_ML)} Gläsern` : 'Bedarf noch nicht festgelegt',
+      text: w ? r.glaeser(Math.ceil(w.getrunkenMl / GLAS_ML), Math.ceil(w.bedarfMl / GLAS_ML)) : r.bedarfFehlt,
     },
-    { id: 'lesen', name: 'Lesen', farbe: 'var(--ring-3)', ...leseRing(buch ? buchStand(buch, heute) : null) },
+    { id: 'lesen', name: r.lesen, farbe: 'var(--ring-3)', ...leseRing(buch ? buchStand(buch, heute) : null) },
   ];
 
   return (
     <section className="ringe karte" aria-labelledby="ringe-titel">
       <h2 id="ringe-titel" className="ringe__titel">
-        Tagesringe
+        {r.titel}
       </h2>
       <div className="ringe__inhalt">
         <svg viewBox="0 0 120 120" className="ringe__bild" role="img" aria-label={ringe.map((r) => `${r.name} ${prozent(r)}`).join(', ')}>

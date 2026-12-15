@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useT } from '../../i18n';
 import { imBereich } from '../../lib/datum';
 import { usePlaner } from '../../store';
 import type { Datum } from '../../store/typen';
@@ -10,6 +11,7 @@ import { Wochenleiste } from './Wochenleiste';
 import { Zeitraster } from './Zeitraster';
 
 export function TagAnsicht({ heute }: { heute: Datum }) {
+  const tx = useT();
   const datum = usePlaner((s) => s.datum);
   const alleEintraege = usePlaner((s) => s.eintraege);
   const ganztags = usePlaner((s) => s.ganztags);
@@ -32,7 +34,7 @@ export function TagAnsicht({ heute }: { heute: Datum }) {
           {istHeute && <AlsNaechstes eintraege={eintraege} />}
         </div>
         {(ganztagsHeute.length > 0 || zieleHeute.length > 0) && (
-          <div className="ganztags-leiste" aria-label="Ganztägig">
+          <div className="ganztags-leiste" aria-label={tx.kalender.ganztaegig}>
             {ganztagsHeute.map((g) => (
               <GanztagsChip key={g.id} eintrag={g} kategorien={kategorien} mitZeitraum />
             ))}
@@ -46,10 +48,10 @@ export function TagAnsicht({ heute }: { heute: Datum }) {
       <div className="tag__seite">
         {istHeute && <TagesRinge eintraege={eintraege} heute={heute} />}
         <EintragsListe
-          titel="Tagesliste"
+          titel={tx.liste.tagesliste}
           eintraege={eintraege}
           todos={todos}
-          leerText="Für diesen Tag ist noch nichts geplant. Klick im Raster auf eine Uhrzeit oder oben auf „Eintrag“."
+          leerText={tx.liste.leerTag}
         />
       </div>
     </div>

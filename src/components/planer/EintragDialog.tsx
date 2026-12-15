@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { Trash2 } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { heuteDatum } from '../../lib/datum';
@@ -10,6 +11,7 @@ import { Modal } from '../ui/Modal';
 
 /** Ein Dialog für alle drei Ansichten: Termin, Aufgabe oder Erinnerung anlegen und bearbeiten. */
 export function EintragDialog() {
+  const tx = useT();
   const zustand = useDialoge((s) => s.eintrag);
   const oeffneEintrag = useDialoge((s) => s.oeffneEintrag);
   const eintraege = usePlaner((s) => s.eintraege);
@@ -22,13 +24,15 @@ export function EintragDialog() {
   const schliessen = () => oeffneEintrag(null);
 
   return (
-    <Modal offen={zustand !== null} onClose={schliessen} titel={vorhanden ? 'Eintrag bearbeiten' : 'Neuer Eintrag'}>
+    <Modal offen={zustand !== null} onClose={schliessen} titel={vorhanden ? tx.eintrag.bearbeiten : tx.eintrag.neu}>
       {z && <EintragFormular key={nr} vorhanden={vorhanden} vorgabe={z.modus === 'neu' ? z.vorgabe : {}} onFertig={schliessen} />}
     </Modal>
   );
 }
 
 function EintragFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Eintrag; vorgabe: Partial<Eintrag>; onFertig: () => void }) {
+  const tx = useT();
+  const te = tx.eintrag;
   const eintragSpeichern = usePlaner((s) => s.eintragSpeichern);
   const eintragLoeschen = usePlaner((s) => s.eintragLoeschen);
   const [basis] = useState<Eintrag>(
@@ -55,10 +59,10 @@ function EintragFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Eintrag
 
   const speichern = (e: FormEvent) => {
     e.preventDefault();
-    if (!titel.trim()) return setFehler('Bitte gib einen Titel ein.');
-    if (!datum || !start) return setFehler('Bitte gib Datum und Uhrzeit an.');
+    if (!titel.trim()) return setFehler(te.fehlerTitel);
+    if (!datum || !start) return setFehler(te.fehlerDatumZeit);
     const mitEnde = typ !== 'erinnerung' && ende;
-    if (mitEnde && ende <= start) return setFehler('Das Ende muss nach dem Start liegen.');
+    if (mitEnde && ende <= start) return setFehler(te.fehlerEnde);
     eintragSpeichern({
       ...basis,
       typ,
@@ -74,24 +78,24 @@ function EintragFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Eintrag
 
   return (
     <form className="formular" onSubmit={speichern} noValidate>
-      <Segment name="Art des Eintrags" wert={typ} optionen={EINTRAG_TYPEN} onChange={setTyp} />
+      <Segment name={te.art} wert={typ} optionen={EINTRAG_TYPEN} onChange={setTyp} />
       <label className="feld">
-        <span className="feld__name">Titel</span>
-        <input data-autofocus value={titel} onChange={(e) => setTitel(e.target.value)} placeholder="z. B. Zahnarzt" maxLength={120} />
+        <span className="feld__name">{tx.allgemein.titel}</span>
+        <input data-autofocus value={titel} onChange={(e) => setTitel(e.target.value)} placeholder={te.titelBeispiel} maxLength={120} />
       </label>
       <div className="feld-reihe">
         <label className="feld">
-          <span className="feld__name">Datum</span>
+          <span className="feld__name">{tx.allgemein.datum}</span>
           <input type="date" value={datum} onChange={(e) => setDatum(e.target.value)} />
         </label>
         <label className="feld">
-          <span className="feld__name">{typ === 'erinnerung' ? 'Uhrzeit' : 'Start'}</span>
+          <span className="feld__name">{typ === 'erinnerung' ? te.uhrzeit : te.start}</span>
           <input type="time" value={start} onChange={(e) => setStart(e.target.value)} />
         </label>
         {typ !== 'erinnerung' && (
           <label className="feld">
             <span className="feld__name">
-              Ende <span className="feld__hinweis">optional</span>
+              {te.ende} <span className="feld__hinweis">{tx.allgemein.optional}</span>
             </span>
             <input type="time" value={ende} onChange={(e) => setEnde(e.target.value)} />
           </label>
@@ -99,18 +103,18 @@ function EintragFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Eintrag
       </div>
       <div className="feld">
         <span className="feld__name" id="prio-label">
-          Priorität
+          {te.prioritaet}
         </span>
-        <Segment name="Priorität" wert={prioritaet} optionen={PRIORITAETEN} onChange={setPrioritaet} />
+        <Segment name={te.prioritaet} wert={prioritaet} optionen={PRIORITAETEN} onChange={setPrioritaet} />
       </div>
       <label className="feld">
         <span className="feld__name">
-          Notiz <span className="feld__hinweis">optional</span>
+          {te.notiz} <span className="feld__hinweis">{tx.allgemein.optional}</span>
         </span>
         <textarea value={notiz} onChange={(e) => setNotiz(e.target.value)} rows={2} />
       </label>
       {typ === 'erinnerung' && (
-        <p className="hinweis">Zur eingestellten Uhrzeit erscheint ein Hinweis, solange meinplaner geöffnet ist.</p>
+        <p className="hinweis">{te.erinnerungHinweis}</p>
       )}
       {fehler && (
         <p className="fehler" role="alert">
@@ -127,15 +131,15 @@ function EintragFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Eintrag
               onFertig();
             }}
           >
-            <Trash2 size={16} aria-hidden="true" /> Löschen
+            <Trash2 size={16} aria-hidden="true" /> {tx.allgemein.loeschen}
           </button>
         )}
         <span className="abstand" />
         <button type="button" className="knopf knopf--leise" onClick={onFertig}>
-          Abbrechen
+          {tx.allgemein.abbrechen}
         </button>
         <button type="submit" className="knopf knopf--haupt">
-          Speichern
+          {tx.allgemein.speichern}
         </button>
       </div>
     </form>

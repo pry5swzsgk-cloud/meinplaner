@@ -1,8 +1,10 @@
+import { useT } from '../../i18n';
 import { usePlaner } from '../../store';
 import { WOCHENTAGE } from '../../store/typen';
 
 /** Welches Workout an welchem Wochentag dran ist. */
 export function SplitTab({ onZuVorlagen }: { onZuVorlagen: () => void }) {
+  const tg = useT().gymDialog;
   const vorlagen = usePlaner((s) => s.vorlagen);
   const split = usePlaner((s) => s.split);
   const setSplit = usePlaner((s) => s.setSplit);
@@ -10,9 +12,9 @@ export function SplitTab({ onZuVorlagen }: { onZuVorlagen: () => void }) {
   if (vorlagen.length === 0) {
     return (
       <div className="leer-block">
-        <p className="leer">Für den Split brauchst du zuerst mindestens ein Workout, z. B. „Push“, „Pull“ und „Beine“.</p>
+        <p className="leer">{tg.splitLeer}</p>
         <button type="button" className="knopf knopf--haupt" onClick={onZuVorlagen}>
-          Workout anlegen
+          {tg.workoutAnlegen}
         </button>
       </div>
     );
@@ -23,14 +25,14 @@ export function SplitTab({ onZuVorlagen }: { onZuVorlagen: () => void }) {
   return (
     <div className="split">
       <p className="hinweis">
-        {trainingstage === 0 ? 'Noch kein Trainingstag festgelegt.' : `${trainingstage} Trainingstage pro Woche.`} Tage ohne Workout sind Ruhetage.
+        {tg.trainingstage(trainingstage)}
       </p>
       <ul className="split-liste">
         {WOCHENTAGE.map((w) => (
           <li key={w.wert} className={`split-tag${split[w.wert] ? ' split-tag--training' : ''}`}>
             <label htmlFor={`split-${w.wert}`}>{w.lang}</label>
             <select id={`split-${w.wert}`} value={split[w.wert] ?? ''} onChange={(e) => setSplit(w.wert, e.target.value || null)}>
-              <option value="">Ruhetag</option>
+              <option value="">{tg.ruhetag}</option>
               {vorlagen.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.name}

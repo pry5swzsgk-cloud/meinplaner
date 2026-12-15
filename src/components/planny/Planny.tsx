@@ -7,7 +7,8 @@ import { heuteDatum } from '../../lib/datum';
 import { neueId } from '../../lib/id';
 import { aendern, anlegen, loeschen, type Ergebnis, type Ref } from '../../lib/planny/ausfuehren';
 import { claudeClient, fehlerText, fragClaude, kontextText, MAX_RUNDEN, type ClaudeRunde } from '../../lib/planny/claude';
-import { BEISPIELE, START, verarbeite, type Aktion, type Knopf, type Zustand } from '../../lib/planny/gespraech';
+import { beispiele, START, verarbeite, type Aktion, type Knopf, type Zustand } from '../../lib/planny/gespraech';
+import { t, useT } from '../../i18n';
 import type { Datum } from '../../store/typen';
 import { usePlaner } from '../../store';
 import { usePlannyEinstellungen } from '../../store/planny';
@@ -22,12 +23,12 @@ interface Nachricht {
   aktion?: { rueckgaengig: () => void; tag?: Datum; zurueck?: boolean };
 }
 
-const BEGRUESSUNG: Nachricht = {
+const begruessung = (): Nachricht => ({
   id: 'hallo',
   von: 'planny',
-  text: 'Hallo, ich bin Planny. Sag mir, was ich eintragen oder ändern soll. Fehlt mir etwas, frage ich nach.',
-  knoepfe: BEISPIELE,
-};
+  text: t().planny.ui.hallo,
+  knoepfe: beispiele(),
+});
 
 function fuehreAus(a: Aktion, heute: Datum): Ergebnis {
   const s = usePlaner.getState();
@@ -42,7 +43,8 @@ const istSchmal = () => typeof window !== 'undefined' && window.matchMedia('(max
 export function Planny() {
   const [offen, setOffen] = useState(false);
   const [einstellungenOffen, setEinstellungenOffen] = useState(false);
-  const [nachrichten, setNachrichten] = useState<Nachricht[]>([BEGRUESSUNG]);
+  const tu = useT().planny.ui;
+  const [nachrichten, setNachrichten] = useState<Nachricht[]>(() => [begruessung()]);
   const [eingabe, setEingabe] = useState('');
   const [denkt, setDenkt] = useState(false);
   const [entwurfText, setEntwurfText] = useState('');
@@ -151,13 +153,13 @@ export function Planny() {
       const neu: Omit<Nachricht, 'id'>[] = runde.ergebnisse.map(ergebnisNachricht);
       for (const r of runde.ergebnisse) merkeZuletzt(r.ref);
       if (runde.text) neu.push({ von: 'planny', text: runde.text });
-      if (runde.fehler) neu.push({ von: 'hinweis', text: `${fehlerText(runde.fehler)} Die Aktionen oben gelten trotzdem.` });
-      if (!neu.length) neu.push({ von: 'planny', text: 'Erledigt.' });
+      if (runde.fehler) neu.push({ von: 'hinweis', text: tu.trotzdem(fehlerText(runde.fehler)) });
+      if (!neu.length) neu.push({ von: 'planny', text: tu.erledigt });
       anhaengen(...neu);
       return true;
     } catch (fehler) {
       if (ctrl.signal.aborted) return true;
-      anhaengen({ von: 'hinweis', text: `${fehlerText(fehler)} Ich antworte ohne KI.` });
+      anhaengen({ von: 'hinweis', text: tu.ohneKiWeiter(fehlerText(fehler)) });
       return false;
     } finally {
       if (abbruch.current === ctrl) abbruch.current = null;
@@ -200,7 +202,7 @@ export function Planny() {
     zustand.current = START;
     verlauf.current = [];
     runden.current = 0;
-    setNachrichten([{ ...BEGRUESSUNG, id: neueId() }]);
+    setNachrichten([{ ...begruessung(), id: neueId() }]);
     setEingabe('');
     feld.current?.focus();
   }
@@ -223,7 +225,7 @@ export function Planny() {
             ref={startKnopf}
             type="button"
             className="planny-knopf"
-            aria-label="Planny öffnen"
+            aria-label={tu.oeffnen}
             onClick={() => setOffen(true)}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1, transition: { duration: 0.16, ease: EASE_OUT } }}
@@ -248,25 +250,25 @@ export function Planny() {
           >
             <header className="planny__kopf">
               {einstellungenOffen && (
-                <button ref={zurueckKnopf} type="button" className="icon-knopf" aria-label="Zurück zum Chat" onClick={() => setEinstellungenOffen(false)}>
+                <button ref={zurueckKnopf} type="button" className="icon-knopf" aria-label={tu.zurueck} onClick={() => setEinstellungenOffen(false)}>
                   <ChevronLeft size={18} />
                 </button>
               )}
               <div className="planny__name">
-                <strong>{einstellungenOffen ? 'Einstellungen' : 'Planny'}</strong>
-                {!einstellungenOffen && <span>{mitClaude ? 'mit Claude' : 'ohne KI, kostenlos'}</span>}
+                <strong>{einstellungenOffen ? tu.einstellungen : 'Planny'}</strong>
+                {!einstellungenOffen && <span>{mitClaude ? tu.mitClaude : tu.ohneKi}</span>}
               </div>
               {!einstellungenOffen && (
                 <>
-                  <button type="button" className="icon-knopf" aria-label="Neues Gespräch" title="Neues Gespräch" onClick={neuesGespraech}>
+                  <button type="button" className="icon-knopf" aria-label={tu.neuesGespraech} title={tu.neuesGespraech} onClick={neuesGespraech}>
                     <SquarePen size={17} />
                   </button>
-                  <button type="button" className="icon-knopf" aria-label="Einstellungen" title="Einstellungen" onClick={() => setEinstellungenOffen(true)}>
+                  <button type="button" className="icon-knopf" aria-label={tu.einstellungen} title={tu.einstellungen} onClick={() => setEinstellungenOffen(true)}>
                     <Settings size={17} />
                   </button>
                 </>
               )}
-              <button type="button" className="icon-knopf" aria-label="Planny schließen" onClick={schliessen}>
+              <button type="button" className="icon-knopf" aria-label={tu.schliessen} onClick={schliessen}>
                 <X size={18} />
               </button>
             </header>
@@ -275,7 +277,7 @@ export function Planny() {
               <PlannyEinstellungen onFertig={() => setEinstellungenOffen(false)} />
             ) : (
               <>
-                <div className="planny__verlauf" role="log" aria-live="polite" aria-label="Gespräch mit Planny">
+                <div className="planny__verlauf" role="log" aria-live="polite" aria-label={tu.verlauf}>
                   {nachrichten.map((n) => (
                     <div key={n.id} className={`planny__nachricht planny__nachricht--${n.von}`}>
                       {n.aktion ? (
@@ -285,17 +287,17 @@ export function Planny() {
                             <p className={n.aktion.zurueck ? 'planny__zurueck' : undefined}>{n.text}</p>
                           </div>
                           {n.aktion.zurueck ? (
-                            <p className="planny__klein">Rückgängig gemacht.</p>
+                            <p className="planny__klein">{tu.rueckgaengigGemacht}</p>
                           ) : (
                             <div className="planny__aktionen">
                               <button type="button" className="knopf knopf--leise knopf--klein" onClick={() => rueckgaengig(n.id)}>
                                 <Undo2 size={14} aria-hidden="true" />
-                                Rückgängig
+                                {tu.rueckgaengig}
                               </button>
                               {n.aktion.tag && (
                                 <button type="button" className="knopf knopf--leise knopf--klein" onClick={() => zeigen(n.aktion!.tag!)}>
                                   <CalendarDays size={14} aria-hidden="true" />
-                                  Zeigen
+                                  {tu.zeigen}
                                 </button>
                               )}
                             </div>
@@ -308,11 +310,11 @@ export function Planny() {
                   ))}
                   {denkt && (
                     <div className="planny__nachricht planny__nachricht--planny">
-                      <p className={entwurfText ? undefined : 'planny__klein'}>{entwurfText || 'Planny denkt nach …'}</p>
+                      <p className={entwurfText ? undefined : 'planny__klein'}>{entwurfText || tu.denkt}</p>
                     </div>
                   )}
                   {!denkt && letzte?.knoepfe && letzte.knoepfe.length > 0 && (
-                    <div className="planny__knoepfe" aria-label="Antwortvorschläge">
+                    <div className="planny__knoepfe" aria-label={tu.vorschlaege}>
                       {letzte.knoepfe.map((k) => (
                         <button key={k.text + (k.wert ?? '')} type="button" className="knopf knopf--zweit knopf--klein" onClick={() => void senden(k.text, k.wert)}>
                           {k.text}
@@ -329,13 +331,13 @@ export function Planny() {
                     type="text"
                     value={eingabe}
                     onChange={(e) => setEingabe(e.target.value)}
-                    placeholder="Was soll ich eintragen?"
-                    aria-label="Nachricht an Planny"
+                    placeholder={tu.platzhalter}
+                    aria-label={tu.nachricht}
                     autoComplete="off"
                     enterKeyHint="send"
                     maxLength={500}
                   />
-                  <button type="submit" className="icon-knopf icon-knopf--voll icon-knopf--feld" aria-label="Senden" disabled={!eingabe.trim() || denkt}>
+                  <button type="submit" className="icon-knopf icon-knopf--voll icon-knopf--feld" aria-label={tu.senden} disabled={!eingabe.trim() || denkt}>
                     <ArrowUp size={18} />
                   </button>
                 </form>
@@ -353,6 +355,8 @@ function PlannyEinstellungen({ onFertig }: { onFertig: () => void }) {
   const { schluessel, claudeAn, speichern } = usePlannyEinstellungen();
   const [wert, setWert] = useState(schluessel);
   const [an, setAn] = useState(claudeAn || !schluessel);
+  const tx = useT();
+  const tu = tx.planny.ui;
 
   return (
     <form
@@ -363,21 +367,11 @@ function PlannyEinstellungen({ onFertig }: { onFertig: () => void }) {
         onFertig();
       }}
     >
-      <p>
-        Planny versteht dich auch ohne KI: kostenlos, ohne Konto und ohne Internet. Das bleibt immer so.
-      </p>
-      <p>
-        Wenn du möchtest, kann Planny zusätzlich Claude von Anthropic nutzen. Dann versteht Planny auch frei formulierte Sätze und
-        Fragen zu deinem Plan. Dafür brauchst du einen eigenen API-Schlüssel (console.anthropic.com). Die Nutzung rechnet Anthropic über
-        dein Konto ab, meist etwa ein Cent pro Nachricht.
-      </p>
-      <p>
-        Mit Claude gehen deine Nachricht und ein Auszug aus deinem Plan (Termine der nächsten 60 Tage, offene To-dos und Ziele) direkt an
-        Anthropic. Der Schlüssel bleibt nur in diesem Browser und kommt nicht ins Backup. Ist Claude nicht erreichbar, antwortet Planny
-        ohne KI weiter.
-      </p>
+      <p>{tu.infoOhneKi}</p>
+      <p>{tu.infoClaude}</p>
+      <p>{tu.infoDaten}</p>
       <label className="feld">
-        <span className="feld__name">Claude-API-Schlüssel</span>
+        <span className="feld__name">{tu.schluessel}</span>
         <input
           type="password"
           value={wert}
@@ -389,7 +383,7 @@ function PlannyEinstellungen({ onFertig }: { onFertig: () => void }) {
       </label>
       <label className="planny__schalter">
         <input type="checkbox" checked={an} onChange={(e) => setAn(e.target.checked)} disabled={!wert.trim()} />
-        <span>Claude verwenden</span>
+        <span>{tu.claudeVerwenden}</span>
       </label>
       <div className="planny__fuss">
         {schluessel && (
@@ -402,11 +396,11 @@ function PlannyEinstellungen({ onFertig }: { onFertig: () => void }) {
               setAn(false);
             }}
           >
-            Schlüssel entfernen
+            {tu.schluesselEntfernen}
           </button>
         )}
         <button type="submit" className="knopf knopf--haupt">
-          Speichern
+          {tx.allgemein.speichern}
         </button>
       </div>
     </form>

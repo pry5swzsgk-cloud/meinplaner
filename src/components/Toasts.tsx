@@ -1,3 +1,4 @@
+import { t as texte } from '../i18n';
 import { Bell, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useToasts } from '../store/toasts';
@@ -17,7 +18,7 @@ export function Toasts() {
               <strong>{t.titel}</strong>
               {t.text && <span>{t.text}</span>}
             </div>
-            <button type="button" className="icon-knopf" aria-label="Hinweis schließen" onClick={() => schliesse(t.id)}>
+            <button type="button" className="icon-knopf" aria-label={texte().toast.schliessen} onClick={() => schliesse(t.id)}>
               <X size={16} />
             </button>
           </motion.div>

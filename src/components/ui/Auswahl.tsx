@@ -1,5 +1,6 @@
 import type { Prioritaet } from '../../store/typen';
 import { PRIORITAETEN } from '../../store/typen';
+import { t } from '../../i18n';
 
 interface SegmentProps<T extends string | number> {
   name: string;
@@ -31,7 +32,7 @@ export function PrioWahl({ wert, onChange, titel }: { wert: Prioritaet; onChange
     <select
       className={`prio-wahl prio-wahl--${wert}`}
       value={wert}
-      aria-label={`Priorität von „${titel}“`}
+      aria-label={t().auswahl.prioVon(titel)}
       onChange={(e) => onChange(Number(e.target.value) as Prioritaet)}
     >
       <PrioOptionen />
@@ -49,5 +50,5 @@ export function PrioOptionen() {
 }
 
 export function PrioPunkt({ wert }: { wert: Prioritaet }) {
-  return <span className={`prio-punkt prio-punkt--${wert}`} title={`Priorität ${prioName(wert)}`} aria-label={`Priorität ${prioName(wert)}`} role="img" />;
+  return <span className={`prio-punkt prio-punkt--${wert}`} title={t().auswahl.prio(prioName(wert))} aria-label={t().auswahl.prio(prioName(wert))} role="img" />;
 }

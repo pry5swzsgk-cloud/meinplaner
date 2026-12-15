@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import { useHeute, useJetztMinuten } from '../../hooks/zeit';
 import { bereichFuer, formatTagMonatLang, formatWoche, imBereich, jahrVon, kalenderwoche, minutenZuZeit, verschiebe } from '../../lib/datum';
+import { useT } from '../../i18n';
 import { gruss, tagesplanStand, tagesplanText } from '../../lib/tag';
 import { usePlaner } from '../../store';
 import { useDialoge } from '../../store/dialoge';
@@ -11,6 +12,8 @@ import { WochenAnsicht } from './WochenAnsicht';
 
 /** Kopfzeile mit Blättern und Anlegen, darunter die gewählte Ansicht. */
 export function Kalender() {
+  const tx = useT();
+  const k = tx.kalender;
   const heute = useHeute();
   const ansicht = usePlaner((s) => s.ansicht);
   const datum = usePlaner((s) => s.datum);
@@ -41,11 +44,11 @@ export function Kalender() {
   };
 
   const jahr = jahrVon(datum);
-  const zurueck = ansicht === 'tag' ? 'Vorheriger Tag' : ansicht === 'woche' ? 'Vorherige Woche' : 'Vorheriges Jahr';
-  const weiter = ansicht === 'tag' ? 'Nächster Tag' : ansicht === 'woche' ? 'Nächste Woche' : 'Nächstes Jahr';
+  const zurueck = ansicht === 'tag' ? k.vorherigerTag : ansicht === 'woche' ? k.vorherigeWoche : k.vorherigesJahr;
+  const weiter = ansicht === 'tag' ? k.naechsterTag : ansicht === 'woche' ? k.naechsteWoche : k.naechstesJahr;
 
   return (
-    <section className="kalender" aria-label="Kalender">
+    <section className="kalender" aria-label={k.kalender}>
       <header className="kopf">
         <div className="kopf__titel">
           {istHeute && (
@@ -54,11 +57,11 @@ export function Kalender() {
               <h1>{gruss(jetzt)}</h1>
               <p className="kopf__unter">
                 <span className="kopf__plan">
-                  <strong>Dein Tag</strong> · {planText}
+                  <strong>{k.deinTag}</strong> · {planText}
                 </span>
                 <span aria-hidden="true">·</span>
                 <button type="button" className="textknopf" onClick={() => oeffne('woche', datum)}>
-                  KW {kalenderwoche(datum)}
+                  {tx.datum.kw} {kalenderwoche(datum)}
                 </button>
                 <span aria-hidden="true">·</span>
                 <button type="button" className="textknopf" onClick={() => oeffne('jahr', datum)}>
@@ -72,7 +75,7 @@ export function Kalender() {
               <h1>{formatTagMonatLang(datum)}</h1>
               <p className="kopf__unter">
                 <button type="button" className="textknopf" onClick={() => oeffne('woche', datum)}>
-                  KW {kalenderwoche(datum)}
+                  {tx.datum.kw} {kalenderwoche(datum)}
                 </button>
                 <span aria-hidden="true">·</span>
                 <button type="button" className="textknopf" onClick={() => oeffne('jahr', datum)}>
@@ -83,12 +86,12 @@ export function Kalender() {
           )}
           {ansicht === 'woche' && (
             <>
-              <h1>KW {kalenderwoche(datum)}</h1>
+              <h1>{tx.datum.kw} {kalenderwoche(datum)}</h1>
               <p className="kopf__unter">
                 {formatWoche(datum)}
                 <span aria-hidden="true">·</span>
                 <button type="button" className="textknopf" onClick={() => oeffne('jahr', datum)}>
-                  Jahr {jahr}
+                  {k.jahr(jahr)}
                 </button>
               </p>
             </>
@@ -96,7 +99,7 @@ export function Kalender() {
           {ansicht === 'jahr' && (
             <>
               <h1>{jahr}</h1>
-              <p className="kopf__unter">Ein Klick auf einen Tag öffnet ihn, ein Klick auf die KW öffnet die Woche.</p>
+              <p className="kopf__unter">{k.jahrHinweis}</p>
             </>
           )}
         </div>
@@ -106,7 +109,7 @@ export function Kalender() {
             <ChevronLeft size={18} />
           </button>
           <button type="button" className="knopf knopf--zweit" onClick={() => setDatum(heute)} disabled={datum === heute}>
-            Heute
+            {tx.allgemein.heute}
           </button>
           <button type="button" className="icon-knopf icon-knopf--rund" aria-label={weiter} title={weiter} onClick={() => setDatum(verschiebe(datum, ansicht, 1))}>
             <ChevronRight size={18} />
@@ -120,11 +123,11 @@ export function Kalender() {
               className="knopf knopf--zweit"
               onClick={() => oeffneGanztags({ modus: 'neu', vorgabe: { von: datum, bis: datum } })}
             >
-              <Plus size={16} aria-hidden="true" /> Ganztägig
+              <Plus size={16} aria-hidden="true" /> {k.ganztaegig}
             </button>
           )}
           <button type="button" className="knopf knopf--haupt" onClick={neuerEintrag}>
-            <Plus size={16} aria-hidden="true" /> Eintrag
+            <Plus size={16} aria-hidden="true" /> {k.eintrag}
           </button>
         </div>
       </header>

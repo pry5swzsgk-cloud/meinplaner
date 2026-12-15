@@ -270,7 +270,7 @@ export function verstehe(eingabe: string, heute: Datum, jetzt?: number): Erkannt
     return true;
   });
   // „Meeting“, „Treffen“ … bleiben im Titel stehen, zeigen aber einen Termin an.
-  if (!e.art && new RegExp(`${A}(meeting|besprechung|treffen|verabredung|arzt|zahnarzt|friseur|date|\\p{L}+termin)${Z}`, 'iu').test(text)) {
+  if (!e.art && new RegExp(`${A}(meeting|besprechung|treffen|verabredung|arzt|zahnarzt|friseur|date|\\p{L}+termin|doctor|dentist|hairdresser|barber|reuni[oó]n|m[eé]dico|dentista|peluquer[ií]a)${Z}`, 'iu').test(text)) {
     e.art = 'termin';
   }
 

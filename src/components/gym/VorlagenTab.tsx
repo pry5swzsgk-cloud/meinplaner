@@ -1,3 +1,4 @@
+import { dezimal, useT } from '../../i18n';
 import { Plus, Trash2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { neueId } from '../../lib/id';
@@ -21,13 +22,14 @@ interface Entwurf {
 const zuEntwurf = (v: Vorlage): Entwurf => ({
   id: v.id,
   name: v.name,
-  uebungen: v.uebungen.map((u) => ({ id: u.id, name: u.name, saetze: String(u.saetze), wdh: String(u.wdh), gewicht: String(u.gewicht).replace('.', ',') })),
+  uebungen: v.uebungen.map((u) => ({ id: u.id, name: u.name, saetze: String(u.saetze), wdh: String(u.wdh), gewicht: String(u.gewicht).replace('.', dezimal()) })),
 });
 
 const leereUebung = (): UebungEntwurf => ({ id: neueId(), name: '', saetze: '3', wdh: '10', gewicht: '0' });
 
 /** Workout-Vorlagen mit Übungen anlegen und bearbeiten. */
 export function VorlagenTab() {
+  const tw = useT().workout;
   const vorlagen = usePlaner((s) => s.vorlagen);
   const [gewaehlt, setGewaehlt] = useState<string | null>(vorlagen[0]?.id ?? null);
   // Ohne Vorlagen gleich mit dem Editor starten: einen anderen Grund für diesen Reiter gibt es dann nicht.
@@ -52,13 +54,13 @@ export function VorlagenTab() {
                 }}
               >
                 {v.name}
-                <span className="hinweis">{v.uebungen.length} Übungen</span>
+                <span className="hinweis">{tw.uebungenZahl(v.uebungen.length)}</span>
               </button>
             </li>
           ))}
         </ul>
         <button type="button" className="knopf knopf--zweit" onClick={() => setNeu(true)}>
-          <Plus size={16} aria-hidden="true" /> Neues Workout
+          <Plus size={16} aria-hidden="true" /> {tw.neu}
         </button>
       </div>
       <div className="vorlagen__editor">
@@ -77,7 +79,7 @@ export function VorlagenTab() {
             }}
           />
         ) : (
-          <p className="leer">Leg dein erstes Workout an, z. B. „Push“ mit Bankdrücken, Schulterdrücken und Dips.</p>
+          <p className="leer">{tw.erstes}</p>
         )}
       </div>
     </div>
@@ -85,6 +87,8 @@ export function VorlagenTab() {
 }
 
 function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: Entwurf; istNeu: boolean; onGespeichert: (id: string) => void; onGeloescht: () => void }) {
+  const tx = useT();
+  const tw = tx.workout;
   const speichern = usePlaner((s) => s.vorlageSpeichern);
   const loeschen = usePlaner((s) => s.vorlageLoeschen);
   const [e, setE] = useState(start);
@@ -98,7 +102,7 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
 
   const absenden = (ev: FormEvent) => {
     ev.preventDefault();
-    if (!e.name.trim()) return setFehler('Bitte gib dem Workout einen Namen.');
+    if (!e.name.trim()) return setFehler(tw.fehlerName);
     const uebungen = [];
     for (const u of e.uebungen) {
       if (!u.name.trim()) continue;
@@ -106,7 +110,7 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
       const wdh = Number(u.wdh);
       const gewicht = Number(u.gewicht.replace(',', '.'));
       if (!Number.isInteger(saetze) || saetze < 1 || !Number.isInteger(wdh) || wdh < 1 || !Number.isFinite(gewicht) || gewicht < 0) {
-        return setFehler(`Bitte prüf die Zahlen bei „${u.name}“: Sätze und Wiederholungen ab 1, Gewicht ab 0.`);
+        return setFehler(tw.fehlerZahlenLang(u.name));
       }
       uebungen.push({ id: u.id, name: u.name.trim(), saetze, wdh, gewicht });
     }
@@ -119,7 +123,7 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
   return (
     <form className="formular" onSubmit={absenden} noValidate>
       <label className="feld">
-        <span className="feld__name">Name des Workouts</span>
+        <span className="feld__name">{tw.name}</span>
         <input
           data-autofocus={istNeu || undefined}
           value={e.name}
@@ -127,7 +131,7 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
             setGespeichert(false);
             setE({ ...e, name: x.target.value });
           }}
-          placeholder="z. B. Push"
+          placeholder={tw.nameBeispiel}
           maxLength={40}
         />
       </label>
@@ -135,12 +139,12 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
       <table className="uebungs-tabelle">
         <thead>
           <tr>
-            <th scope="col">Übung</th>
-            <th scope="col">Sätze</th>
-            <th scope="col">Wdh.</th>
-            <th scope="col">Gewicht (kg)</th>
+            <th scope="col">{tw.uebung}</th>
+            <th scope="col">{tw.saetze}</th>
+            <th scope="col">{tw.wdh}</th>
+            <th scope="col">{tw.gewichtKg}</th>
             <th scope="col">
-              <span className="sr-only">Entfernen</span>
+              <span className="sr-only">{tx.anpassen.entfernen}</span>
             </th>
           </tr>
         </thead>
@@ -148,22 +152,22 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
           {e.uebungen.map((u, i) => (
             <tr key={u.id}>
               <td>
-                <input value={u.name} onChange={(x) => aendernUebung(i, 'name', x.target.value)} placeholder="z. B. Bankdrücken" aria-label={`Name Übung ${i + 1}`} />
+                <input value={u.name} onChange={(x) => aendernUebung(i, 'name', x.target.value)} placeholder={tw.uebungBeispiel} aria-label={tw.nameNr(i + 1)} />
               </td>
               <td>
-                <input inputMode="numeric" value={u.saetze} onChange={(x) => aendernUebung(i, 'saetze', x.target.value)} aria-label={`Sätze Übung ${i + 1}`} />
+                <input inputMode="numeric" value={u.saetze} onChange={(x) => aendernUebung(i, 'saetze', x.target.value)} aria-label={tw.saetzeNr(i + 1)} />
               </td>
               <td>
-                <input inputMode="numeric" value={u.wdh} onChange={(x) => aendernUebung(i, 'wdh', x.target.value)} aria-label={`Wiederholungen Übung ${i + 1}`} />
+                <input inputMode="numeric" value={u.wdh} onChange={(x) => aendernUebung(i, 'wdh', x.target.value)} aria-label={tw.wdhNr(i + 1)} />
               </td>
               <td>
-                <input inputMode="decimal" value={u.gewicht} onChange={(x) => aendernUebung(i, 'gewicht', x.target.value)} aria-label={`Gewicht Übung ${i + 1}`} />
+                <input inputMode="decimal" value={u.gewicht} onChange={(x) => aendernUebung(i, 'gewicht', x.target.value)} aria-label={tw.gewichtNr(i + 1)} />
               </td>
               <td>
                 <button
                   type="button"
                   className="icon-knopf icon-knopf--leise"
-                  aria-label={`Übung ${u.name || i + 1} entfernen`}
+                  aria-label={tw.uebungEntfernen(u.name || String(i + 1))}
                   onClick={() => {
                     setGespeichert(false);
                     setE({ ...e, uebungen: e.uebungen.filter((_, j) => j !== i) });
@@ -184,7 +188,7 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
           setE({ ...e, uebungen: [...e.uebungen, leereUebung()] });
         }}
       >
-        <Plus size={14} aria-hidden="true" /> Übung hinzufügen
+        <Plus size={14} aria-hidden="true" /> {tw.uebungHinzufuegen}
       </button>
 
       {fehler && (
@@ -202,17 +206,17 @@ function VorlageEditor({ start, istNeu, onGespeichert, onGeloescht }: { start: E
               onGeloescht();
             }}
           >
-            <Trash2 size={16} aria-hidden="true" /> Workout löschen
+            <Trash2 size={16} aria-hidden="true" /> {tw.loeschen}
           </button>
         )}
         <span className="abstand" />
         {gespeichert && (
           <span className="hinweis" role="status">
-            Gespeichert
+            {tw.gespeichert}
           </span>
         )}
         <button type="submit" className="knopf knopf--haupt">
-          Speichern
+          {tx.allgemein.speichern}
         </button>
       </div>
     </form>

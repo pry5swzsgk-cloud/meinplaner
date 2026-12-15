@@ -1,3 +1,4 @@
+import { t } from '../../i18n';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
@@ -101,7 +102,7 @@ function ModalPanel({ titel, onClose, children, fuss, breite }: Omit<ModalProps,
     >
       <header className="modal__kopf">
         <h2 id={id}>{titel}</h2>
-        <button type="button" className="icon-knopf" aria-label="Schließen" onClick={onClose}>
+        <button type="button" className="icon-knopf" aria-label={t().allgemein.schliessen} onClick={onClose}>
           <X size={18} />
         </button>
       </header>

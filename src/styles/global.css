@@ -4068,6 +4068,70 @@ input[type='time'] {
   }
 }
 
+/* ---------- Sprachwahl in der Seitenleiste ---------- */
+
+/* Sieht aus wie die kleinen Navigationspunkte, rechts sitzt eine Glas-Pill mit der Sprache */
+.sprach-wahl {
+  display: flex;
+  align-items: center;
+  gap: var(--a-3);
+  padding: 5px 5px 5px 7px;
+  border-radius: var(--r-knopf);
+  color: var(--seite-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.sprach-wahl .navi__kachel {
+  width: 30px;
+  height: 30px;
+}
+
+.sprach-wahl__name {
+  flex: 1;
+}
+
+.sprach-wahl select {
+  border: 1px solid var(--linie-stark);
+  background: rgb(255 255 255 / 0.1);
+  color: var(--tinte);
+  font: inherit;
+  font-size: 0.86rem;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition:
+    border-color var(--t-schnell) var(--ease-out),
+    background-color var(--t-schnell) var(--ease-out);
+}
+
+.sprach-wahl select:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.sprach-wahl select:focus-visible {
+  background: rgb(255 255 255 / 0.16);
+}
+
+@media (max-width: 900px) {
+  .sprach-wahl {
+    padding: 0;
+    gap: var(--a-2);
+  }
+  .sprach-wahl__name {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sprach-wahl .navi__kachel {
+    display: none;
+  }
+  .sprach-wahl select {
+    padding: 6px 10px;
+  }
+}
+
 /* ---------- Zahnrad an den Planern in der Seitenleiste ---------- */
 
 /* Sitzt rechts im Feld des Planers. Steht hier am Ende, damit der Platz dafür die Abstände der Breakpoints schlägt. */

@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GripVertical, X } from 'lucide-react';
 import { useMemo, useState, type CSSProperties, type DragEvent, type ReactNode } from 'react';
 import { useHeute } from '../../hooks/zeit';
@@ -23,6 +24,8 @@ const KOMPONENTEN: Record<WidgetId, (p: { heute: Datum }) => ReactNode> = {
  * der Auswahl (lib/widgets.ts). Im Anpassen-Modus sind die Widgets selbst gesperrt und tragen eine Werkzeugleiste.
  */
 export function WidgetRaster() {
+  const tx = useT();
+  const ta = tx.anpassen;
   const heute = useHeute();
   const bereich = usePlaner((s) => s.bereich);
   const ansicht = usePlaner((s) => s.ansicht);
@@ -40,7 +43,7 @@ export function WidgetRaster() {
   const mittel = spalten(liste, 'mittel');
 
   if (liste.length === 0) {
-    return bearbeiten ? <p className="widgets-leer">Unter diesem Planer stehen keine Widgets. Hol oben welche dazu.</p> : null;
+    return bearbeiten ? <p className="widgets-leer">{ta.leer}</p> : null;
   }
 
   const ablegen = (id: WidgetId) => {
@@ -50,7 +53,7 @@ export function WidgetRaster() {
   };
 
   return (
-    <section className={`widgets${bearbeiten ? ' widgets--bearbeiten' : ''}`} aria-label="Widgets">
+    <section className={`widgets${bearbeiten ? ' widgets--bearbeiten' : ''}`} aria-label={ta.widgets}>
       {liste.map((id, i) => {
         const Widget = KOMPONENTEN[id];
         const name = WIDGET_NAMEN[id];
@@ -86,15 +89,15 @@ export function WidgetRaster() {
               <Widget heute={heute} />
             </div>
             {bearbeiten && (
-              <div className="widget-werkzeug" role="group" aria-label={`${name}: Platz und Sichtbarkeit`}>
-                <span className="widget-werkzeug__griff" title="Ziehen zum Verschieben" aria-hidden="true">
+              <div className="widget-werkzeug" role="group" aria-label={ta.werkzeug(name)}>
+                <span className="widget-werkzeug__griff" title={ta.ziehen} aria-hidden="true">
                   <GripVertical size={16} />
                 </span>
                 <button
                   type="button"
                   className="widget-werkzeug__knopf"
-                  aria-label={`${name} nach vorne`}
-                  title="Nach vorne"
+                  aria-label={ta.nachVorneLang(name)}
+                  title={ta.nachVorne}
                   disabled={i === 0}
                   onClick={() => verschieben(ansicht, id, i - 1)}
                 >
@@ -104,8 +107,8 @@ export function WidgetRaster() {
                 <button
                   type="button"
                   className="widget-werkzeug__knopf"
-                  aria-label={`${name} nach hinten`}
-                  title="Nach hinten"
+                  aria-label={ta.nachHintenLang(name)}
+                  title={ta.nachHinten}
                   disabled={i === liste.length - 1}
                   onClick={() => verschieben(ansicht, id, i + 1)}
                 >
@@ -115,8 +118,8 @@ export function WidgetRaster() {
                 <button
                   type="button"
                   className="widget-werkzeug__knopf widget-werkzeug__knopf--weg"
-                  aria-label={`${name} aus diesem Planer entfernen`}
-                  title="Entfernen"
+                  aria-label={ta.entfernenLang(name)}
+                  title={ta.entfernen}
                   onClick={() => entfernen(ansicht, id)}
                 >
                   <X size={16} />

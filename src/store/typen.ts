@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 /** Datum im Format JJJJ-MM-TT (lokale Zeit). */
 export type Datum = string;
 /** Uhrzeit im Format HH:mm. */
@@ -132,24 +133,27 @@ export interface Daten {
   widgetLayout: WidgetLayout;
 }
 
-export const PRIORITAETEN: { wert: Prioritaet; name: string }[] = [
-  { wert: 1, name: 'Hoch' },
-  { wert: 2, name: 'Mittel' },
-  { wert: 3, name: 'Niedrig' },
-];
+// Die Namen sind Getter: Sie lesen die aktuelle Sprache erst beim Anzeigen.
+export const PRIORITAETEN: { wert: Prioritaet; name: string }[] = ([1, 2, 3] as const).map((wert) => ({
+  wert,
+  get name() {
+    return t().prio[wert];
+  },
+}));
 
-export const EINTRAG_TYPEN: { wert: EintragTyp; name: string }[] = [
-  { wert: 'termin', name: 'Termin' },
-  { wert: 'aufgabe', name: 'Aufgabe' },
-  { wert: 'erinnerung', name: 'Erinnerung' },
-];
+export const EINTRAG_TYPEN: { wert: EintragTyp; name: string }[] = (['termin', 'aufgabe', 'erinnerung'] as const).map((wert) => ({
+  wert,
+  get name() {
+    return t().typ[wert];
+  },
+}));
 
-export const WOCHENTAGE: { wert: Wochentag; kurz: string; lang: string }[] = [
-  { wert: 1, kurz: 'Mo', lang: 'Montag' },
-  { wert: 2, kurz: 'Di', lang: 'Dienstag' },
-  { wert: 3, kurz: 'Mi', lang: 'Mittwoch' },
-  { wert: 4, kurz: 'Do', lang: 'Donnerstag' },
-  { wert: 5, kurz: 'Fr', lang: 'Freitag' },
-  { wert: 6, kurz: 'Sa', lang: 'Samstag' },
-  { wert: 7, kurz: 'So', lang: 'Sonntag' },
-];
+export const WOCHENTAGE: { wert: Wochentag; kurz: string; lang: string }[] = ([1, 2, 3, 4, 5, 6, 7] as const).map((wert) => ({
+  wert,
+  get kurz() {
+    return t().wochentag.kurz[wert - 1];
+  },
+  get lang() {
+    return t().wochentag.lang[wert - 1];
+  },
+}));

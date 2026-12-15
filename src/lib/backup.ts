@@ -1,5 +1,6 @@
 import { DATEN_SCHLUESSEL, LEERE_DATEN } from '../store';
 import type { Daten } from '../store/typen';
+import { t } from '../i18n';
 import { heuteDatum } from './datum';
 import { layoutBereinigen } from './widgets';
 
@@ -18,16 +19,16 @@ export function backupLesen(text: string): { daten: Daten } | { fehler: string }
   try {
     roh = JSON.parse(text);
   } catch {
-    return { fehler: 'Die Datei ist kein gültiges JSON.' };
+    return { fehler: t().backup.fehlerJson };
   }
   if (!roh || typeof roh !== 'object' || (roh as { app?: unknown }).app !== KENNUNG) {
-    return { fehler: 'Das ist kein Backup von meinplaner.' };
+    return { fehler: t().backup.fehlerFremd };
   }
   const daten = (roh as { daten?: unknown }).daten;
-  if (!daten || typeof daten !== 'object') return { fehler: 'Im Backup fehlen die Daten.' };
+  if (!daten || typeof daten !== 'object') return { fehler: t().backup.fehlerLeer };
   const d = daten as Record<string, unknown>;
   for (const k of ['eintraege', 'ganztags', 'kategorien', 'todos', 'ziele', 'vorlagen', 'workouts', 'notizen']) {
-    if (k in d && !Array.isArray(d[k])) return { fehler: `„${k}“ hat im Backup das falsche Format.` };
+    if (k in d && !Array.isArray(d[k])) return { fehler: t().backup.fehlerFormat(k) };
   }
   const ergebnis = { ...LEERE_DATEN } as Record<keyof Daten, unknown>;
   for (const k of DATEN_SCHLUESSEL) if (k in d) ergebnis[k] = d[k];

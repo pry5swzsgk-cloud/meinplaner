@@ -1,5 +1,7 @@
 import type { Datum, Prioritaet } from '../../store/typen';
+import { aktuelleSprache, t } from '../../i18n';
 import { plusTage, wochenStart, wochentag, zeitZuMinuten } from '../datum';
+import { aufDeutsch } from './sprachen';
 import { ART_NAME, KALENDER_ARTEN, kurzName, kurzTag, tagText, type Aenderung, type Anlage, type Ref, type RefArt, type Speicher } from './ausfuehren';
 import { aehnlichkeit, eindeutig, suche, type Treffer } from './suchen';
 import { verstehe, zeitText, type Art, type Erkannt, type Tageszeit, type Zeit } from './verstehen';
@@ -81,25 +83,20 @@ export interface Schritt {
   aktion?: Aktion;
 }
 
-export const BEISPIELE: Knopf[] = [
-  { text: 'Morgen um 15 Uhr Zahnarzt' },
-  { text: 'Erinnere mich Freitag um 9 an die Miete' },
-  { text: 'To-do: Steuer bis Sonntag' },
-  { text: 'Was steht morgen an?' },
-];
+/** Beispielsätze in der eingestellten Sprache. Planny übersetzt sie beim Verarbeiten wie jede andere Eingabe. */
+export const beispiele = (): Knopf[] => t().planny.g.beispiele.map((text) => ({ text }));
 
-export const HILFE =
-  'Ich trage Termine, Erinnerungen, To-dos und Ziele für dich ein und ändere sie. Schreib zum Beispiel „Morgen um 15 Uhr Zahnarzt“, ' +
-  '„Erinnere mich Freitag um 9 an die Miete“, „To-do: Steuer bis Sonntag“ oder „Verschieb Zahnarzt auf 16 Uhr“. Wenn etwas fehlt, frage ich nach.';
-
-const ART_KNOEPFE: Knopf[] = [{ text: 'Termin' }, { text: 'Erinnerung' }, { text: 'To-do' }, { text: 'Ziel' }];
+const g = () => t().planny.g;
+const hilfe = () => g().hilfe;
+const knopf = (k: keyof ReturnType<typeof g>['knopf']): Knopf => ({ text: g().knopf[k] });
+const artKnoepfe = (): Knopf[] => [knopf('termin'), knopf('erinnerung'), knopf('todo'), knopf('ziel')];
 
 const JA_ANFANG = /^(ja|jo|jap|jep|klar|genau|ok(?:ay)?|mach|gerne?|bitte|sicher|unbedingt)(?![\p{L}])/iu;
 const NEIN_ANFANG = /^(nein|nee|ne|nö|noe|lieber nicht|lass)(?![\p{L}])/iu;
 
 export function verarbeite(zustand: Zustand, eingabe: string, k: Kontext): Schritt {
   const ent = zustand.entwurf;
-  const roh = eingabe.trim();
+  const roh = aufDeutsch(eingabe.trim(), aktuelleSprache());
   // Knappe Antworten auf eine offene Frage ergänzen: „3“ heißt „um 3“, „18.12“ heißt „am 18.12.“.
   let text = roh.startsWith('@') ? '' : roh;
   if (ent && /^\d{1,2}(?:[:.]\d{2})?$/.test(roh) && ['zeit', 'stunde', 'wann'].includes(ent.frage) && !/^\d{1,2}\.\d{1,2}$/.test(roh)) {
@@ -109,7 +106,7 @@ export function verarbeite(zustand: Zustand, eingabe: string, k: Kontext): Schri
   }
   const e = verstehe(text, k.heute, k.jetzt);
 
-  if (e.absicht === 'abbruch') return { zustand: { ...zustand, entwurf: null }, antwort: { text: ent ? 'Okay, verworfen.' : 'Alles klar.' } };
+  if (e.absicht === 'abbruch') return { zustand: { ...zustand, entwurf: null }, antwort: { text: ent ? g().verworfen : g().allesKlar } };
 
   if (ent) {
     const schritt = ent.modus === 'anlegen' ? antwortAnlegen(zustand, ent, e, roh, k) : antwortAendern(zustand, ent, e, roh, k);
@@ -137,17 +134,17 @@ function neu(zustand: Zustand, e: Erkannt, eingabe: string, k: Kontext): Schritt
   }
   switch (e.absicht) {
     case 'gruss':
-      return { zustand: z, antwort: { text: 'Hallo! Was soll ich für dich eintragen oder ändern?', knoepfe: BEISPIELE } };
+      return { zustand: z, antwort: { text: g().gruss, knoepfe: beispiele() } };
     case 'dank':
-      return { zustand: z, antwort: { text: 'Gern geschehen!' } };
+      return { zustand: z, antwort: { text: g().dank } };
     case 'ja':
     case 'nein':
     case 'abbruch':
-      return { zustand: z, antwort: { text: 'Alles klar. Was soll ich als Nächstes eintragen?' } };
+      return { zustand: z, antwort: { text: g().weiter } };
     case 'hilfe':
-      return { zustand: z, antwort: { text: HILFE, knoepfe: BEISPIELE } };
+      return { zustand: z, antwort: { text: hilfe(), knoepfe: beispiele() } };
     case 'unklar':
-      return { zustand: z, antwort: { text: `Das habe ich nicht verstanden. ${HILFE}`, knoepfe: BEISPIELE } };
+      return { zustand: z, antwort: { text: g().nichtVerstanden(hilfe()), knoepfe: beispiele() } };
     case 'aendern':
     case 'loeschen':
       return weiterAendern(z, { modus: e.absicht, frage: 'ziel', ...zeitAus(e), art: e.art, alterDatum: e.alterDatum, neuerTitel: e.neuerTitel }, e, k);
@@ -220,7 +217,7 @@ function antwortAnlegen(zustand: Zustand, ent: AnlageEntwurf, e: Erkannt, eingab
   if (istNeuerBefehl(ent, e)) return null;
   if (e.absicht === 'gruss' || e.absicht === 'hilfe' || e.absicht === 'dank') {
     const frage = stelleFrage(ent, k);
-    return { zustand, antwort: { text: `${e.absicht === 'dank' ? 'Gern!' : HILFE} ${frage.text}`, knoepfe: frage.knoepfe } };
+    return { zustand, antwort: { text: `${e.absicht === 'dank' ? g().gern : hilfe()} ${frage.text}`, knoepfe: frage.knoepfe } };
   }
 
   const n: AnlageEntwurf = { ...ent, ...mischeZeit(ent, e, ent.frage) };
@@ -238,7 +235,7 @@ function antwortAnlegen(zustand: Zustand, ent: AnlageEntwurf, e: Erkannt, eingab
   const schritt = weiterAnlegen(zustand, n, k);
   // Nichts Brauchbares in der Antwort: freundlich dieselbe Frage noch einmal.
   if (JSON.stringify(n) === vorher && schritt.antwort && !schritt.aktion) {
-    schritt.antwort = { ...schritt.antwort, text: `Das habe ich nicht verstanden. ${schritt.antwort.text}` };
+    schritt.antwort = { ...schritt.antwort, text: g().nichtVerstanden(schritt.antwort.text) };
   }
   return schritt;
 }
@@ -306,7 +303,7 @@ function tagKnoepfe(ent: Zeitangaben, k: Kontext): Knopf[] {
       return { text: kurzTag(d), wert: `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` };
     });
   }
-  return [{ text: 'Heute' }, { text: 'Morgen' }, { text: 'Übermorgen' }];
+  return [knopf('heute'), knopf('morgen'), knopf('uebermorgen')];
 }
 
 function zeitKnoepfe(tz: Tageszeit | undefined): Knopf[] {
@@ -325,53 +322,51 @@ const zweiStunden = (start?: Zeit): Knopf[] =>
 
 function stelleFrage(ent: Entwurf, k: Kontext): Antwort {
   if (ent.modus !== 'anlegen') return frageAendern(ent, k);
-  const titel = ent.titel ? `„${ent.titel}“` : 'das';
+  const titel = ent.titel ? g().zitat(ent.titel) : g().das;
   const art = ent.art;
   switch (ent.frage) {
     case 'art':
-      return { text: `Soll ich ${titel} als Termin, Erinnerung, To-do oder Ziel anlegen?`, knoepfe: ART_KNOEPFE };
+      return { text: g().artFrage(titel), knoepfe: artKnoepfe() };
     case 'titel':
       return {
         text:
           art === 'erinnerung'
-            ? 'Woran soll ich dich erinnern?'
+            ? g().titelErinnerung
             : art === 'todo'
-              ? 'Wie heißt das To-do?'
+              ? g().titelTodo
               : art === 'ziel'
-                ? 'Was ist dein Ziel?'
+                ? g().titelZiel
                 : art === 'aufgabe'
-                  ? 'Wie heißt die Aufgabe?'
-                  : 'Wie soll der Termin heißen?',
+                  ? g().titelAufgabe
+                  : g().titelTermin,
       };
     case 'wann':
       return {
         text:
-          art === 'erinnerung'
-            ? `Wann soll ich dich an ${titel} erinnern? Zum Beispiel „morgen um 9 Uhr“.`
-            : `Wann ist ${titel}? Zum Beispiel „morgen um 15 Uhr“.`,
+          art === 'erinnerung' ? g().wannErinnerung(titel) : g().wann(titel),
         knoepfe: tagKnoepfe(ent, k),
       };
     case 'datum':
-      return { text: `An welchem Tag${ent.start ? ` (um ${zeitText(ent.start)})` : ''}?`, knoepfe: tagKnoepfe(ent, k) };
+      return { text: g().datum(ent.start ? zeitText(ent.start) : ''), knoepfe: tagKnoepfe(ent, k) };
     case 'zeit':
       return {
-        text: `Um wie viel Uhr${ent.datum ? ` am ${tagText(ent.datum, k.heute)}` : ''}? Zum Beispiel „15 Uhr“ oder „9:30“.`,
+        text: g().zeit(ent.datum ? tagText(ent.datum, k.heute) : ''),
         knoepfe: zeitKnoepfe(ent.tageszeit),
       };
     case 'stunde': {
       const [a, b] = zweiStunden(ent.start);
-      return { text: `Meinst du ${a?.text} oder ${b?.text} Uhr?`, knoepfe: zweiStunden(ent.start) };
+      return { text: g().stunde(a?.text ?? '', b?.text ?? ''), knoepfe: zweiStunden(ent.start) };
     }
     case 'frist':
       return {
-        text: art === 'ziel' ? `Bis wann willst du ${titel} erreichen?` : `Bis wann soll ${titel} erledigt sein?`,
+        text: art === 'ziel' ? g().fristZiel(titel) : g().frist(titel),
         knoepfe:
           art === 'ziel'
-            ? [{ text: 'Ende des Monats' }, { text: 'In 3 Monaten' }, { text: 'Ohne Frist' }]
-            : [{ text: 'Heute' }, { text: 'Morgen' }, { text: wochentag(k.heute) === 7 ? 'Nächsten Sonntag' : 'Sonntag' }, { text: 'Ohne Frist' }],
+            ? [knopf('monatsende'), knopf('dreiMonate'), knopf('ohneFrist')]
+            : [knopf('heute'), knopf('morgen'), knopf(wochentag(k.heute) === 7 ? 'naechsterSonntag' : 'sonntag'), knopf('ohneFrist')],
       };
     default:
-      return { text: HILFE };
+      return { text: hilfe() };
   }
 }
 
@@ -387,8 +382,8 @@ function antwortAendern(zustand: Zustand, ent: AenderungsEntwurf, e: Erkannt, ei
     const ja = e.absicht === 'ja' || JA_ANFANG.test(eingabe) || (e.absicht === 'loeschen' && e.bezug);
     const nein = e.absicht === 'nein' || NEIN_ANFANG.test(eingabe);
     if (ja && !nein && ent.ref) return { zustand: { ...zustand, entwurf: null }, aktion: { typ: 'loeschen', ref: ent.ref } };
-    if (nein) return { zustand: { ...zustand, entwurf: null }, antwort: { text: 'Okay, ich lasse es stehen.' } };
-    return { zustand, antwort: { text: `Bitte antworte mit Ja oder Nein. ${frageAendern(ent, k).text}`, knoepfe: [{ text: 'Ja' }, { text: 'Nein' }] } };
+    if (nein) return { zustand: { ...zustand, entwurf: null }, antwort: { text: g().stehenLassen } };
+    return { zustand, antwort: { text: g().jaNein(frageAendern(ent, k).text), knoepfe: [knopf('ja'), knopf('nein')] } };
   }
 
   let n: AenderungsEntwurf = { ...ent, ...mischeZeit(ent, e, ent.frage) };
@@ -406,7 +401,7 @@ function antwortAendern(zustand: Zustand, ent: AenderungsEntwurf, e: Erkannt, ei
     }
     if (!ref) {
       const f = frageAendern(ent, k);
-      return { zustand, antwort: { text: `Welchen meinst du? ${f.text}`, knoepfe: f.knoepfe } };
+      return { zustand, antwort: { text: g().welchen(f.text), knoepfe: f.knoepfe } };
     }
     n = { ...n, ref: { art: ref.art, id: ref.id }, kandidaten: undefined };
   } else if (ent.frage === 'ziel') {
@@ -428,7 +423,7 @@ function weiterAendern(zustand: Zustand, ent: AenderungsEntwurf, e: Erkannt | nu
       else {
         return {
           zustand: { ...zustand, entwurf: { ...n, frage: 'ziel' } },
-          antwort: { text: `Ich finde nichts zu „${e.suche}“. Wie heißt der Eintrag genau?` },
+          antwort: { text: g().nichtsGefunden(e.suche) },
         };
       }
     } else if (n.alterDatum) {
@@ -445,7 +440,7 @@ function weiterAendern(zustand: Zustand, ent: AenderungsEntwurf, e: Erkannt | nu
       else {
         return {
           zustand: { ...zustand, entwurf: { ...n, frage: 'ziel' } },
-          antwort: { text: `Am ${tagText(tag, k.heute)} finde ich keinen Eintrag. Wie heißt er?` },
+          antwort: { text: g().keinEintragAm(tagText(tag, k.heute)) },
         };
       }
     } else if (zustand.zuletzt && existiert(k, zustand.zuletzt)) {
@@ -499,22 +494,22 @@ function frageAendern(ent: AenderungsEntwurf, k: Kontext): Antwort {
   const name = ent.ref ? kurzName(k.speicher, ent.ref) : '';
   switch (ent.frage) {
     case 'ziel':
-      return { text: ent.modus === 'loeschen' ? 'Was soll ich löschen?' : 'Welchen Eintrag soll ich ändern?' };
+      return { text: ent.modus === 'loeschen' ? g().wasLoeschen : g().welchenAendern };
     case 'auswahl':
       return {
-        text: 'Ich habe mehrere gefunden. Welchen meinst du?',
-        knoepfe: (ent.kandidaten ?? []).map((t, i) => ({ text: kurzName(k.speicher, t), wert: `@wahl:${i}` })),
+        text: g().mehrere,
+        knoepfe: (ent.kandidaten ?? []).map((x, i) => ({ text: kurzName(k.speicher, x), wert: `@wahl:${i}` })),
       };
     case 'aenderung':
-      return { text: `Was soll ich an „${name}“ ändern? Zum Beispiel „auf 16 Uhr“, „auf Freitag“ oder „in … umbenennen“.` };
+      return { text: g().aenderung(name) };
     case 'stunde': {
       const [a, b] = zweiStunden(ent.start);
-      return { text: `Meinst du ${a?.text} oder ${b?.text} Uhr?`, knoepfe: zweiStunden(ent.start) };
+      return { text: g().stunde(a?.text ?? '', b?.text ?? ''), knoepfe: zweiStunden(ent.start) };
     }
     case 'bestaetigen':
-      return { text: `Soll ich „${name}“ wirklich löschen?`, knoepfe: [{ text: 'Ja' }, { text: 'Nein' }] };
+      return { text: g().wirklichLoeschen(name), knoepfe: [knopf('ja'), knopf('nein')] };
     default:
-      return { text: HILFE };
+      return { text: hilfe() };
   }
 }
 
@@ -543,8 +538,8 @@ function tagesListe(k: Kontext, tag: Datum): string[] {
   const zeilen = k.speicher.eintraege
     .filter((x) => x.datum === tag)
     .sort((a, b) => a.start.localeCompare(b.start))
-    .map((x) => `${spanne(x.start, x.ende)} ${x.titel}${x.erledigt ? ' (erledigt)' : ''}`);
-  const faellig = k.speicher.todos.filter((t) => t.frist === tag && !t.erledigt).map((t) => `To-do: ${t.titel}`);
+    .map((x) => `${spanne(x.start, x.ende)} ${x.titel}${x.erledigt ? g().erledigtKlammer : ''}`);
+  const faellig = k.speicher.todos.filter((x) => x.frist === tag && !x.erledigt).map((x) => g().todoZeile(x.titel));
   return [...zeilen, ...faellig];
 }
 
@@ -554,32 +549,32 @@ function beantworte(e: Erkannt, eingabe: string, k: Kontext): Antwort {
   const th = thema(e.titel);
 
   if (!th && e.art === 'todo') {
-    const offen = s.todos.filter((t) => !t.erledigt).sort((a, b) => (a.frist ?? '9999').localeCompare(b.frist ?? '9999'));
-    if (!offen.length) return { text: 'Du hast keine offenen To-dos.' };
-    return { text: `Offene To-dos:\n${offen.slice(0, 10).map((t) => `${t.titel}${t.frist ? ` (bis ${kurzTag(t.frist)})` : ''}`).join('\n')}` };
+    const offen = s.todos.filter((x) => !x.erledigt).sort((a, b) => (a.frist ?? '9999').localeCompare(b.frist ?? '9999'));
+    if (!offen.length) return { text: g().keineTodos };
+    return { text: `${g().offeneTodos}\n${offen.slice(0, 10).map((x) => `${x.titel}${x.frist ? g().bisKlammer(kurzTag(x.frist)) : ''}`).join('\n')}` };
   }
   if (!th && e.art === 'ziel') {
     const offen = s.ziele.filter((z) => !z.erreicht);
-    if (!offen.length) return { text: 'Du hast gerade keine offenen Ziele.' };
-    return { text: `Deine Ziele:\n${offen.slice(0, 10).map((z) => `${z.titel}${z.frist ? ` (bis ${kurzTag(z.frist)})` : ''}`).join('\n')}` };
+    if (!offen.length) return { text: g().keineZiele };
+    return { text: `${g().deineZiele}\n${offen.slice(0, 10).map((z) => `${z.titel}${z.frist ? g().bisKlammer(kurzTag(z.frist)) : ''}`).join('\n')}` };
   }
 
   if (th && !e.datum && !e.naechsteWoche) {
     const treffer = suche(s, th, { arten: REF_ARTEN(e.art), heute: k.heute });
-    const t = treffer[0];
-    if (!t) return { text: `Zu „${th}“ finde ich nichts in deinem Planer.` };
-    if (t.art === 'eintrag') {
-      const x = s.eintraege.find((y) => y.id === t.id);
-      if (x) return { text: `„${x.titel}“ ist am ${tagText(x.datum, k.heute)} um ${spanne(x.start, x.ende)}.` };
-    } else if (t.art === 'todo') {
-      const x = s.todos.find((y) => y.id === t.id);
-      if (x) {
-        const frist = x.frist ? `ist bis ${tagText(x.frist, k.heute)} fällig` : 'hat keine Frist';
-        return { text: `To-do „${x.titel}“ ${frist}${x.erledigt ? ' und ist schon erledigt' : ''}.` };
-      }
+    const tr = treffer[0];
+    if (!tr) return { text: g().nichtsZu(th) };
+    if (tr.art === 'eintrag') {
+      const x = s.eintraege.find((y) => y.id === tr.id);
+      if (x) return { text: g().eintragIst(x.titel, tagText(x.datum, k.heute), spanne(x.start, x.ende)) };
+    } else if (tr.art === 'todo') {
+      const x = s.todos.find((y) => y.id === tr.id);
+      if (x) return { text: g().todoInfo(x.titel, x.frist ? g().fristFaellig(tagText(x.frist, k.heute)) : g().keineFrist, x.erledigt) };
     } else {
-      const x = s.ziele.find((y) => y.id === t.id);
-      if (x) return { text: `Ziel „${x.titel}“ ${x.frist ? `bis ${tagText(x.frist, k.heute)}` : 'ohne Frist'}${x.erreicht ? ', schon erreicht' : ''}.` };
+      const x = s.ziele.find((y) => y.id === tr.id);
+      if (x) {
+        const frist = x.frist ? t().planny.a.bisOhneLeer(tagText(x.frist, k.heute)) : t().planny.a.ohneFristOhneLeer;
+        return { text: g().zielInfo(x.titel, frist, x.erreicht) };
+      }
     }
   }
 
@@ -592,14 +587,14 @@ function beantworte(e: Erkannt, eingabe: string, k: Kontext): Antwort {
       const liste = tagesListe(k, d);
       return liste.length ? [`${kurzTag(d)}: ${liste.join(', ')}`] : [];
     });
-    const name = naechste ? 'Nächste Woche' : 'Diese Woche';
-    return { text: zeilen.length ? `${name}:\n${zeilen.join('\n')}` : `${name} ist noch nichts eingetragen.` };
+    const name = naechste ? g().naechsteWoche : g().dieseWoche;
+    return { text: zeilen.length ? `${name}:\n${zeilen.join('\n')}` : g().wocheLeer(naechste) };
   }
 
   const tag = e.datum ?? k.heute;
   const liste = tagesListe(k, tag);
-  const wann = tag === k.heute ? 'Heute' : tag === plusTage(k.heute, 1) ? 'Morgen' : `Am ${tagText(tag, k.heute)}`;
-  if (!liste.length) return { text: `${wann} ist noch nichts eingetragen.` };
+  const wann = tag === k.heute ? g().heute : tag === plusTage(k.heute, 1) ? g().morgen : g().amTag(tagText(tag, k.heute));
+  if (!liste.length) return { text: g().tagLeer(wann) };
   return { text: `${wann}:\n${liste.join('\n')}` };
 }
 

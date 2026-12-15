@@ -1,6 +1,8 @@
 import { Flag } from 'lucide-react';
 import type { CSSProperties } from 'react';
+import { useT } from '../../i18n';
 import { formatTagMonat } from '../../lib/datum';
+import { kategorieName } from '../../lib/kategorie';
 import { useDialoge } from '../../store/dialoge';
 import type { GanztagsEintrag, Kategorie, Ziel } from '../../store/typen';
 
@@ -15,7 +17,7 @@ export function GanztagsChip({ eintrag, kategorien, style, mitZeitraum }: { eint
       className="ganztags-chip"
       style={{ '--kat': kat?.farbe ?? '#5f8798', ...style } as CSSProperties}
       onClick={() => oeffneGanztags({ modus: 'bearbeiten', id: eintrag.id })}
-      title={`${eintrag.titel} · ${kat?.name ?? ''} · ${formatTagMonat(eintrag.von)}–${formatTagMonat(eintrag.bis)}`}
+      title={`${eintrag.titel} · ${kat ? kategorieName(kat) : ''} · ${formatTagMonat(eintrag.von)}–${formatTagMonat(eintrag.bis)}`}
     >
       <span className="ganztags-chip__punkt" aria-hidden="true" />
       <span className="ganztags-chip__titel">{eintrag.titel}</span>
@@ -29,10 +31,11 @@ export function GanztagsChip({ eintrag, kategorien, style, mitZeitraum }: { eint
 }
 
 export function ZielChip({ ziel }: { ziel: Ziel }) {
+  const tx = useT();
   return (
-    <span className={`ziel-chip${ziel.erreicht ? ' ziel-chip--erreicht' : ''}`} title={`Ziel: ${ziel.titel}`}>
+    <span className={`ziel-chip${ziel.erreicht ? ' ziel-chip--erreicht' : ''}`} title={tx.kalender.ziel(ziel.titel)}>
       <Flag size={12} aria-hidden="true" />
-      <span className="sr-only">Ziel: </span>
+      <span className="sr-only">{tx.kalender.zielPraefix}</span>
       {ziel.titel}
     </span>
   );

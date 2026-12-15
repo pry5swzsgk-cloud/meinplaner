@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { Check, GlassWater, Plus, Settings, Undo2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useId, useState, type CSSProperties, type FormEvent } from 'react';
@@ -9,13 +10,14 @@ import { erfolg } from '../ui/bewegung';
 import { WidgetKopf } from './WidgetKopf';
 
 export function WasserWidget({ heute }: { heute: Datum }) {
+  const tw = useT().wasser;
   const wasser = usePlaner((s) => s.wasser);
   const setBedarf = usePlaner((s) => s.setWasserBedarf);
   const trinken = usePlaner((s) => s.glasTrinken);
   const zurueck = usePlaner((s) => s.glasZurueck);
   const stand = wasserStand(wasser, heute);
   const [einstellen, setEinstellen] = useState(false);
-  const [eingabe, setEingabe] = useState(stand ? zahl(stand.bedarfMl / 1000) : '2,0');
+  const [eingabe, setEingabe] = useState(stand ? zahl(stand.bedarfMl / 1000) : zahl(2));
   const id = useId();
 
   const speichern = (e: FormEvent) => {
@@ -33,14 +35,14 @@ export function WasserWidget({ heute }: { heute: Datum }) {
 
   return (
     <article className="widget widget--wasser karte" aria-labelledby="w-wasser">
-      <WidgetKopf id="w-wasser" titel="Wasser" Icon={GlassWater} farbe="wasser">
+      <WidgetKopf id="w-wasser" titel={tw.titel} Icon={GlassWater} farbe="wasser">
         <button
           type="button"
           className="icon-knopf icon-knopf--rund"
-          aria-label="Tagesbedarf einstellen"
+          aria-label={tw.einstellen}
           aria-expanded={einstellen}
           onClick={() => {
-            setEingabe(stand ? zahl(stand.bedarfMl / 1000) : '2,0');
+            setEingabe(stand ? zahl(stand.bedarfMl / 1000) : zahl(2));
             setEinstellen(!einstellen);
           }}
         >
@@ -51,14 +53,14 @@ export function WasserWidget({ heute }: { heute: Datum }) {
       {(einstellen || !stand) && (
         <form className="wasser-form" onSubmit={speichern}>
           <label className="feld">
-            <span className="feld__name">Tagesbedarf in Litern</span>
+            <span className="feld__name">{tw.bedarf}</span>
             <input inputMode="decimal" value={eingabe} onChange={(e) => setEingabe(e.target.value)} aria-describedby={`${id}-hinweis`} />
           </label>
           <button type="submit" className="knopf knopf--haupt">
-            Festlegen
+            {tw.festlegen}
           </button>
           <p className="hinweis" id={`${id}-hinweis`}>
-            Zwischen 0,4 und 8 Litern. Jeder Klick aufs Glas zieht {glasLiter} l ab.
+            {tw.bereich(zahl(0.4), glasLiter)}
           </p>
         </form>
       )}
@@ -71,7 +73,7 @@ export function WasserWidget({ heute }: { heute: Datum }) {
               className="glas"
               onClick={() => trinken(heute)}
               disabled={stand.erreicht}
-              aria-label={stand.erreicht ? 'Tagesziel erreicht' : `Ein Glas getrunken, ${glasLiter} Liter abziehen`}
+              aria-label={stand.erreicht ? tw.zielErreicht : tw.glasGetrunken(glasLiter)}
             >
               <svg viewBox="0 0 100 130" aria-hidden="true">
                 <defs>
@@ -112,12 +114,12 @@ export function WasserWidget({ heute }: { heute: Datum }) {
               {stand.erreicht ? (
                 <>
                   <strong className="wasser__zahl punktzahl">{zahl(stand.bedarfMl / 1000)}</strong>
-                  <span>Liter getrunken. Geschafft!</span>
+                  <span>{tw.geschafft}</span>
                 </>
               ) : (
                 <>
                   <strong className="wasser__zahl punktzahl">{zahl(stand.restMl / 1000)}</strong>
-                  <span>Liter übrig von {zahl(stand.bedarfMl / 1000)} l</span>
+                  <span>{tw.uebrig(zahl(stand.bedarfMl / 1000))}</span>
                 </>
               )}
             </div>
@@ -127,7 +129,7 @@ export function WasserWidget({ heute }: { heute: Datum }) {
             className="segmente"
             style={{ '--anzahl': glaeser } as CSSProperties}
             role="img"
-            aria-label={`${getrunkeneGlaeser} von ${glaeser} Gläsern getrunken`}
+            aria-label={tw.glaeser(getrunkeneGlaeser, glaeser)}
           >
             {Array.from({ length: glaeser }, (_, i) => (
               <span key={i} className={i < getrunkeneGlaeser ? 'segmente__voll' : undefined} />
@@ -136,11 +138,11 @@ export function WasserWidget({ heute }: { heute: Datum }) {
 
           <div className="pillen">
             <button type="button" className="knopf knopf--zweit knopf--klein" onClick={() => trinken(heute)} disabled={stand.erreicht}>
-              <Plus size={15} aria-hidden="true" /> Glas · {glasLiter} l
+              <Plus size={15} aria-hidden="true" /> {tw.glas(glasLiter)}
             </button>
             {stand.getrunkenMl > 0 && (
               <button type="button" className="knopf knopf--zweit knopf--klein" onClick={() => zurueck(heute)}>
-                <Undo2 size={15} aria-hidden="true" /> Rückgängig
+                <Undo2 size={15} aria-hidden="true" /> {tw.rueckgaengig}
               </button>
             )}
           </div>

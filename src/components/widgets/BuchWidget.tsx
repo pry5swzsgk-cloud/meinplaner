@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { BookOpen, Minus, Pencil, Plus } from 'lucide-react';
 import { buchStand } from '../../lib/buch';
 import { formatKurz } from '../../lib/datum';
@@ -7,6 +8,7 @@ import type { Datum } from '../../store/typen';
 import { WidgetKopf } from './WidgetKopf';
 
 export function BuchWidget({ heute }: { heute: Datum }) {
+  const tb = useT().buch;
   const buch = usePlaner((s) => s.buch);
   const anpassen = usePlaner((s) => s.buchAnpassen);
   const setOffen = useDialoge((s) => s.setOffen);
@@ -15,11 +17,11 @@ export function BuchWidget({ heute }: { heute: Datum }) {
   if (!buch) {
     return (
       <article className="widget widget--buch karte" aria-labelledby="w-buch">
-        <WidgetKopf id="w-buch" titel="Lesen" Icon={BookOpen} farbe="buch" />
+        <WidgetKopf id="w-buch" titel={tb.titel} Icon={BookOpen} farbe="buch" />
         <button type="button" className="knopf knopf--gestrichelt" onClick={oeffnen}>
-          <Plus size={16} aria-hidden="true" /> Buch festlegen
+          <Plus size={16} aria-hidden="true" /> {tb.festlegen}
         </button>
-        <p className="hinweis">Titel, Seitenzahl und Wunschtermin eintragen. Das Tagesziel rechnet meinplaner aus.</p>
+        <p className="hinweis">{tb.hinweis}</p>
       </article>
     );
   }
@@ -28,16 +30,16 @@ export function BuchWidget({ heute }: { heute: Datum }) {
   const anteil = buch.seitenGesamt > 0 ? Math.min(1, buch.aktuelleSeite / buch.seitenGesamt) : 0;
   return (
     <article className="widget widget--buch karte" aria-labelledby="w-buch">
-      <WidgetKopf id="w-buch" titel="Lesen" Icon={BookOpen} farbe="buch">
+      <WidgetKopf id="w-buch" titel={tb.titel} Icon={BookOpen} farbe="buch">
         {s.anpassung !== 0 && (
-          <span className="zaehler" title="Heute von Hand angepasst">
+          <span className="zaehler" title={tb.angepasst}>
             {s.anpassung > 0 ? '+' : ''}
-            {s.anpassung} heute
+            {tb.anpassungHeute(s.anpassung)}
           </span>
         )}
       </WidgetKopf>
 
-      <button type="button" className="textknopf buch-titel" onClick={oeffnen} aria-label={`Buch „${buch.titel}“ bearbeiten`}>
+      <button type="button" className="textknopf buch-titel" onClick={oeffnen} aria-label={tb.bearbeiten(buch.titel)}>
         <span>{buch.titel}</span>
         <Pencil size={13} aria-hidden="true" />
       </button>
@@ -46,7 +48,7 @@ export function BuchWidget({ heute }: { heute: Datum }) {
         <button
           type="button"
           className="icon-knopf icon-knopf--rund"
-          aria-label="Tagesziel um eine Seite senken"
+          aria-label={tb.senken}
           onClick={() => anpassen(-1, heute)}
           disabled={s.seitenHeute === 0}
         >
@@ -55,18 +57,18 @@ export function BuchWidget({ heute }: { heute: Datum }) {
         {s.fertig ? (
           <div className="buch__ziel">
             <strong className="buch__zahl punktzahl">{buch.seitenGesamt}</strong>
-            <span>Seiten gelesen. Fertig!</span>
+            <span>{tb.fertig}</span>
           </div>
         ) : (
           <div className="buch__ziel">
             <strong className="buch__zahl punktzahl">{s.seitenHeute}</strong>
-            <span>{s.seitenHeute === 1 ? 'Seite heute' : 'Seiten heute'}</span>
+            <span>{tb.seitenHeute(s.seitenHeute)}</span>
           </div>
         )}
         <button
           type="button"
           className="icon-knopf icon-knopf--voll"
-          aria-label="Tagesziel um eine Seite erhöhen"
+          aria-label={tb.erhoehen}
           onClick={() => anpassen(1, heute)}
           disabled={s.fertig}
         >
@@ -77,7 +79,7 @@ export function BuchWidget({ heute }: { heute: Datum }) {
       <div
         className="leiste"
         role="progressbar"
-        aria-label="Fortschritt im Buch"
+        aria-label={tb.fortschritt}
         aria-valuemin={0}
         aria-valuemax={buch.seitenGesamt}
         aria-valuenow={buch.aktuelleSeite}
@@ -85,11 +87,11 @@ export function BuchWidget({ heute }: { heute: Datum }) {
         <span style={{ transform: `scaleX(${anteil})` }} />
       </div>
       <p className="buch__stand">
-        Seite {buch.aktuelleSeite} von {buch.seitenGesamt}
-        {!s.fertig && <> · bis {formatKurz(buch.zielDatum)}</>}
-        {s.gelesenHeute > 0 && <> · heute {s.gelesenHeute} gelesen</>}
+        {tb.seite(buch.aktuelleSeite, buch.seitenGesamt)}
+        {!s.fertig && <> · {tb.bis(formatKurz(buch.zielDatum))}</>}
+        {s.gelesenHeute > 0 && <> · {tb.gelesen(s.gelesenHeute)}</>}
       </p>
-      {s.ueberfaellig && !s.fertig && <p className="hinweis hinweis--warnung">Der Wunschtermin ist vorbei. Leg im Buch einen neuen fest.</p>}
+      {s.ueberfaellig && !s.fertig && <p className="hinweis hinweis--warnung">{tb.vorbei}</p>}
     </article>
   );
 }

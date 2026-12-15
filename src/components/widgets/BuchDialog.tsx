@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { Trash2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { buchStand } from '../../lib/buch';
@@ -7,18 +8,21 @@ import { useDialoge } from '../../store/dialoge';
 import { Modal } from '../ui/Modal';
 
 export function BuchDialog() {
+  const tx = useT();
   const offen = useDialoge((s) => s.offen.buch);
   const setOffen = useDialoge((s) => s.setOffen);
   const nr = useDialoge((s) => s.nr.buch);
   const schliessen = () => setOffen('buch', false);
   return (
-    <Modal offen={offen} onClose={schliessen} titel="Aktuelles Buch" breite="schmal">
+    <Modal offen={offen} onClose={schliessen} titel={tx.buchDialog.titel} breite="schmal">
       <BuchFormular key={nr} onFertig={schliessen} />
     </Modal>
   );
 }
 
 function BuchFormular({ onFertig }: { onFertig: () => void }) {
+  const tx = useT();
+  const tb = tx.buchDialog;
   const buch = usePlaner((s) => s.buch);
   const speichern = usePlaner((s) => s.buchSpeichern);
   const entfernen = usePlaner((s) => s.buchEntfernen);
@@ -46,10 +50,10 @@ function BuchFormular({ onFertig }: { onFertig: () => void }) {
 
   const absenden = (e: FormEvent) => {
     e.preventDefault();
-    if (!titel.trim()) return setFehler('Bitte gib den Titel ein.');
-    if (!Number.isInteger(seitenZahl) || seitenZahl <= 0) return setFehler('Die Seitenzahl muss eine ganze Zahl über 0 sein.');
-    if (!Number.isInteger(aktuellZahl) || aktuellZahl < 0 || aktuellZahl > seitenZahl) return setFehler(`Die aktuelle Seite muss zwischen 0 und ${seitenZahl} liegen.`);
-    if (!ziel) return setFehler('Bitte gib an, bis wann du fertig sein willst.');
+    if (!titel.trim()) return setFehler(tb.fehlerTitel);
+    if (!Number.isInteger(seitenZahl) || seitenZahl <= 0) return setFehler(tb.fehlerSeiten);
+    if (!Number.isInteger(aktuellZahl) || aktuellZahl < 0 || aktuellZahl > seitenZahl) return setFehler(tb.fehlerAktuell(seitenZahl));
+    if (!ziel) return setFehler(tb.fehlerZiel);
     speichern({ titel: titel.trim(), seitenGesamt: seitenZahl, aktuelleSeite: aktuellZahl, zielDatum: ziel }, heute);
     onFertig();
   };
@@ -57,30 +61,30 @@ function BuchFormular({ onFertig }: { onFertig: () => void }) {
   return (
     <form className="formular" onSubmit={absenden} noValidate>
       <label className="feld">
-        <span className="feld__name">Titel</span>
+        <span className="feld__name">{tx.allgemein.titel}</span>
         <input data-autofocus={buch ? undefined : true} value={titel} onChange={(e) => setTitel(e.target.value)} maxLength={120} />
       </label>
       <div className="feld-reihe">
         <label className="feld">
-          <span className="feld__name">Seiten gesamt</span>
+          <span className="feld__name">{tb.seitenGesamt}</span>
           <input type="number" inputMode="numeric" min={1} value={seiten} onChange={(e) => setSeiten(e.target.value)} />
         </label>
         <label className="feld">
-          <span className="feld__name">Ich bin auf Seite</span>
+          <span className="feld__name">{tb.aufSeite}</span>
           <input data-autofocus={buch ? true : undefined} type="number" inputMode="numeric" min={0} value={aktuell} onChange={(e) => setAktuell(e.target.value)} />
         </label>
       </div>
       <label className="feld">
-        <span className="feld__name">Fertig lesen bis</span>
+        <span className="feld__name">{tb.fertigBis}</span>
         <input type="date" value={ziel} min={heute} onChange={(e) => setZiel(e.target.value)} />
       </label>
       {vorschau && (
         <p className="hinweis" role="status">
           {vorschau.fertig
-            ? 'Das Buch ist fertig gelesen.'
+            ? tb.fertig
             : vorschau.ueberfaellig
-              ? 'Der Termin liegt in der Vergangenheit.'
-              : `Das sind ${vorschau.seitenHeute} ${vorschau.seitenHeute === 1 ? 'Seite' : 'Seiten'} am Tag (${vorschau.tageUebrig} Lesetage inklusive heute).`}
+              ? tb.vergangen
+              : tb.vorschau(vorschau.seitenHeute, vorschau.tageUebrig)}
         </p>
       )}
       {fehler && (
@@ -98,15 +102,15 @@ function BuchFormular({ onFertig }: { onFertig: () => void }) {
               onFertig();
             }}
           >
-            <Trash2 size={16} aria-hidden="true" /> Entfernen
+            <Trash2 size={16} aria-hidden="true" /> {tb.entfernen}
           </button>
         )}
         <span className="abstand" />
         <button type="button" className="knopf knopf--leise" onClick={onFertig}>
-          Abbrechen
+          {tx.allgemein.abbrechen}
         </button>
         <button type="submit" className="knopf knopf--haupt">
-          Speichern
+          {tx.allgemein.speichern}
         </button>
       </div>
     </form>

@@ -1,3 +1,4 @@
+import { t, useT } from '../i18n';
 import { Download, Upload } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useRef, useState } from 'react';
@@ -11,20 +12,13 @@ import { Modal } from './ui/Modal';
 type Meldung = { text: string; fehler?: boolean };
 
 /** Kurze Inhaltsangabe, damit man vor dem Ersetzen sieht, was im Backup steckt. */
-function inhalt(d: Daten): string {
-  const teile = [
-    [d.eintraege.length, 'Eintrag', 'Einträge'],
-    [d.ganztags.length, 'ganztägigen Eintrag', 'ganztägige Einträge'],
-    [d.todos.length, 'To-Do', 'To-Dos'],
-    [d.ziele.length, 'Ziel', 'Ziele'],
-    [d.vorlagen.length, 'Workout-Vorlage', 'Workout-Vorlagen'],
-  ] as const;
-  const liste = teile.map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`);
-  return `${liste.slice(0, -1).join(', ')} und ${liste[liste.length - 1]}`;
-}
+const inhalt = (d: Daten): string =>
+  t().backup.inhalt({ eintraege: d.eintraege.length, ganztags: d.ganztags.length, todos: d.todos.length, ziele: d.ziele.length, vorlagen: d.vorlagen.length });
 
 /** Alle Daten als Datei sichern und wieder einlesen. */
 export function BackupDialog() {
+  const tx = useT();
+  const tb = tx.backup;
   const offen = useDialoge((s) => s.offen.backup);
   const setOffen = useDialoge((s) => s.setOffen);
   const datei = useRef<HTMLInputElement>(null);
@@ -41,7 +35,7 @@ export function BackupDialog() {
     a.remove();
     // Erst später freigeben: Manche Browser brechen den Download sonst ab.
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMeldung({ text: `Gespeichert als ${backupDateiname()} in deinem Download-Ordner.` });
+    setMeldung({ text: tb.gespeichert(backupDateiname()) });
   };
 
   const lesen = async (f: File) => {
@@ -59,7 +53,7 @@ export function BackupDialog() {
     if (!vorschlag) return;
     datenErsetzen(vorschlag.daten);
     setVorschlag(null);
-    setMeldung({ text: 'Backup eingelesen.' });
+    setMeldung({ text: tb.eingelesen });
   };
 
   return (
@@ -70,18 +64,18 @@ export function BackupDialog() {
         setMeldung(null);
         setVorschlag(null);
       }}
-      titel="Backup"
+      titel={tx.navi.backup}
       breite="schmal"
     >
       <p className="hinweis">
-        meinplaner speichert alles nur in diesem Browser. Mit einem Backup sicherst du deine Daten als Datei oder nimmst sie auf einen anderen Rechner mit.
+        {tb.hinweis}
       </p>
       <div className="backup-aktionen">
         <button type="button" className="knopf knopf--haupt" onClick={exportieren}>
-          <Download size={16} aria-hidden="true" /> Backup herunterladen
+          <Download size={16} aria-hidden="true" /> {tb.herunterladen}
         </button>
         <button type="button" className="knopf knopf--zweit" onClick={() => datei.current?.click()}>
-          <Upload size={16} aria-hidden="true" /> Backup einlesen
+          <Upload size={16} aria-hidden="true" /> {tb.einlesen}
         </button>
         <input
           ref={datei}
@@ -99,15 +93,15 @@ export function BackupDialog() {
       {vorschlag && (
         <motion.div key="frage" className="backup-frage" role="group" aria-labelledby="backup-frage-text" {...eintreten} exit={austreten}>
           <p id="backup-frage-text">
-            <strong>{vorschlag.name}</strong> enthält {inhalt(vorschlag.daten)}. Es ersetzt alles, was gerade in meinplaner steht.
+            <strong>{vorschlag.name}</strong> {tb.enthaelt(inhalt(vorschlag.daten))}
           </p>
           <div className="formular__aktionen">
             <span className="abstand" />
             <button type="button" className="knopf knopf--leise" onClick={() => setVorschlag(null)}>
-              Abbrechen
+              {tx.allgemein.abbrechen}
             </button>
             <button type="button" className="knopf knopf--haupt" onClick={ersetzen}>
-              Daten ersetzen
+              {tb.ersetzen}
             </button>
           </div>
         </motion.div>

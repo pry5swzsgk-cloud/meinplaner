@@ -1,3 +1,5 @@
+import { useT } from '../../i18n';
+import { kategorieName } from '../../lib/kategorie';
 import { Trash2 } from 'lucide-react';
 import { useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { heuteDatum } from '../../lib/datum';
@@ -9,6 +11,7 @@ import { Modal } from '../ui/Modal';
 
 /** Ganztägige Einträge wie Urlaub, mit Kategorie und deren Farbe. */
 export function GanztagsDialog() {
+  const tx = useT();
   const zustand = useDialoge((s) => s.ganztags);
   const oeffneGanztags = useDialoge((s) => s.oeffneGanztags);
   const ganztags = usePlaner((s) => s.ganztags);
@@ -20,13 +23,15 @@ export function GanztagsDialog() {
   const schliessen = () => oeffneGanztags(null);
 
   return (
-    <Modal offen={zustand !== null} onClose={schliessen} titel={vorhanden ? 'Ganztägig bearbeiten' : 'Ganztägiger Eintrag'}>
+    <Modal offen={zustand !== null} onClose={schliessen} titel={vorhanden ? tx.ganztags.bearbeiten : tx.ganztags.neu}>
       {z && <GanztagsFormular key={nr} vorhanden={vorhanden} vorgabe={z.modus === 'neu' ? z.vorgabe : {}} onFertig={schliessen} />}
     </Modal>
   );
 }
 
 function GanztagsFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: GanztagsEintrag; vorgabe: Partial<GanztagsEintrag>; onFertig: () => void }) {
+  const tx = useT();
+  const tg = tx.ganztags;
   const kategorien = usePlaner((s) => s.kategorien);
   const speichernIn = usePlaner((s) => s.ganztagsSpeichern);
   const loeschen = usePlaner((s) => s.ganztagsLoeschen);
@@ -50,9 +55,9 @@ function GanztagsFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Ganzta
 
   const speichern = (e: FormEvent) => {
     e.preventDefault();
-    if (!titel.trim()) return setFehler('Bitte gib einen Titel ein, z. B. „Urlaub Italien“.');
-    if (!von || !bis) return setFehler('Bitte gib Beginn und Ende an.');
-    if (bis < von) return setFehler('Das Ende darf nicht vor dem Beginn liegen.');
+    if (!titel.trim()) return setFehler(tg.fehlerTitel);
+    if (!von || !bis) return setFehler(tg.fehlerDaten);
+    if (bis < von) return setFehler(tg.fehlerReihenfolge);
     speichernIn({ ...basis, titel: titel.trim(), von, bis, kategorieId });
     onFertig();
   };
@@ -60,12 +65,12 @@ function GanztagsFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Ganzta
   return (
     <form className="formular" onSubmit={speichern} noValidate>
       <label className="feld">
-        <span className="feld__name">Titel</span>
-        <input data-autofocus value={titel} onChange={(e) => setTitel(e.target.value)} placeholder="z. B. Urlaub" maxLength={80} />
+        <span className="feld__name">{tx.allgemein.titel}</span>
+        <input data-autofocus value={titel} onChange={(e) => setTitel(e.target.value)} placeholder={tg.titelBeispiel} maxLength={80} />
       </label>
       <div className="feld-reihe">
         <label className="feld">
-          <span className="feld__name">Von</span>
+          <span className="feld__name">{tg.von}</span>
           <input
             type="date"
             value={von}
@@ -76,12 +81,12 @@ function GanztagsFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Ganzta
           />
         </label>
         <label className="feld">
-          <span className="feld__name">Bis</span>
+          <span className="feld__name">{tg.bis}</span>
           <input type="date" value={bis} min={von} onChange={(e) => setBis(e.target.value)} />
         </label>
       </div>
       <fieldset className="feld">
-        <legend className="feld__name">Kategorie</legend>
+        <legend className="feld__name">{tg.kategorie}</legend>
         <div className="kategorie-wahl">
           {kategorien.map((k) => (
             <label
@@ -91,12 +96,12 @@ function GanztagsFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Ganzta
             >
               <input type="radio" name="kategorie" checked={k.id === kategorieId} onChange={() => setKategorieId(k.id)} />
               <span className="kategorie-option__farbe" aria-hidden="true" />
-              {k.name}
+              {kategorieName(k)}
             </label>
           ))}
         </div>
         <button type="button" className="textknopf" onClick={() => setOffen('kategorien', true)}>
-          Kategorien und Farben bearbeiten
+          {tg.kategorienBearbeiten}
         </button>
       </fieldset>
       {fehler && (
@@ -114,15 +119,15 @@ function GanztagsFormular({ vorhanden, vorgabe, onFertig }: { vorhanden?: Ganzta
               onFertig();
             }}
           >
-            <Trash2 size={16} aria-hidden="true" /> Löschen
+            <Trash2 size={16} aria-hidden="true" /> {tx.allgemein.loeschen}
           </button>
         )}
         <span className="abstand" />
         <button type="button" className="knopf knopf--leise" onClick={onFertig}>
-          Abbrechen
+          {tx.allgemein.abbrechen}
         </button>
         <button type="submit" className="knopf knopf--haupt">
-          Speichern
+          {tx.allgemein.speichern}
         </button>
       </div>
     </form>

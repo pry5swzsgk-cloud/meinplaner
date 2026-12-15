@@ -1,3 +1,4 @@
+import { useT } from '../i18n';
 import { TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { useDialoge } from '../store/dialoge';
@@ -16,6 +17,7 @@ function speicherGeht(): boolean {
 
 /** Bleibt stehen, solange nichts gespeichert werden kann: Sonst gehen Einträge beim Schließen still verloren. */
 export function SpeicherHinweis() {
+  const tx = useT();
   const [geht] = useState(speicherGeht);
   const setOffen = useDialoge((s) => s.setOffen);
   if (geht) return null;
@@ -23,12 +25,11 @@ export function SpeicherHinweis() {
     <div className="speicher-hinweis" role="alert">
       <TriangleAlert size={18} aria-hidden="true" />
       <p>
-        <strong>Dieser Browser lässt meinplaner hier nichts speichern.</strong> Alles, was du einträgst, ist nach dem Schließen weg. Öffne die
-        Datei per Doppelklick in Edge, Chrome oder Firefox (kein privates Fenster), oder sichere vor dem Schließen ein{' '}
+        <strong>{tx.speicher.titel}</strong> {tx.speicher.text}{' '}
         <button type="button" className="knopf-link" onClick={() => setOffen('backup', true)}>
-          Backup
+          {tx.speicher.knopf}
         </button>
-        .
+        {tx.speicher.danach}
       </p>
     </div>
   );

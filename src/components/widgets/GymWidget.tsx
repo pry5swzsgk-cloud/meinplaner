@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { Check, ChevronsRight, Dumbbell } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { wochentag, zahl } from '../../lib/datum';
@@ -9,6 +10,7 @@ import { erfolg } from '../ui/bewegung';
 import { WidgetKopf } from './WidgetKopf';
 
 export function GymWidget({ heute }: { heute: Datum }) {
+  const tg = useT().gym;
   const vorlagen = usePlaner((s) => s.vorlagen);
   const split = usePlaner((s) => s.split);
   const workouts = usePlaner((s) => s.workouts);
@@ -26,20 +28,20 @@ export function GymWidget({ heute }: { heute: Datum }) {
 
   return (
     <article className="widget widget--gym karte" aria-labelledby="w-gym">
-      <WidgetKopf id="w-gym" titel="Gym" Icon={Dumbbell} farbe="gym">
+      <WidgetKopf id="w-gym" titel={tg.titel} Icon={Dumbbell} farbe="gym">
         <button type="button" className="textknopf" onClick={() => setOffen('gym', true)}>
-          Gym-Planer öffnen
+          {tg.oeffnen}
         </button>
       </WidgetKopf>
 
       <div className="gym-heute">
-        <span className="gym-heute__tag">Heute · {tagName}</span>
+        <span className="gym-heute__tag">{tg.heute(tagName ?? '')}</span>
         {vorlage ? (
           <h3 className="gym-heute__name gym-heute__name--punkte punktzahl">{vorlage.name}</h3>
         ) : (
-          <h3 className="gym-heute__name gym-heute__name--ruhe">{splitLeer ? 'Noch kein Split' : 'Ruhetag'}</h3>
+          <h3 className="gym-heute__name gym-heute__name--ruhe">{splitLeer ? tg.keinSplit : tg.ruhetag}</h3>
         )}
-        {splitLeer && <p className="hinweis">Leg im Gym-Planer deine Workouts und deinen Split fest.</p>}
+        {splitLeer && <p className="hinweis">{tg.splitHinweis}</p>}
       </div>
 
       {vorlage && vorlage.uebungen.length > 0 && (
@@ -52,7 +54,7 @@ export function GymWidget({ heute }: { heute: Datum }) {
               </span>
             </li>
           ))}
-          {vorlage.uebungen.length > 5 && <li className="hinweis">und {vorlage.uebungen.length - 5} weitere</li>}
+          {vorlage.uebungen.length > 5 && <li className="hinweis">{tg.weitere(vorlage.uebungen.length - 5)}</li>}
         </ul>
       )}
 
@@ -61,16 +63,16 @@ export function GymWidget({ heute }: { heute: Datum }) {
           <button
             type="button"
             className="textknopf gym-aktion__zurueck"
-            title="Löscht das heute eingetragene Workout wieder"
+            title={tg.rueckgaengigHinweis}
             onClick={() => loeschen(heutige[heutige.length - 1].id)}
           >
-            Rückgängig
+            {tg.rueckgaengig}
           </button>
         )}
         <AnimatePresence mode="wait" initial={false}>
           {heuteErledigt ? (
             <motion.span key="fertig" className="gym-fertig" initial={erfolg.initial} animate={erfolg.animate} transition={erfolg.transition}>
-              <Check size={18} aria-hidden="true" /> Heute erledigt, stark!
+              <Check size={18} aria-hidden="true" /> {tg.erledigt}
             </motion.span>
           ) : (
             <motion.button
@@ -84,12 +86,12 @@ export function GymWidget({ heute }: { heute: Datum }) {
               <span className="schieber__knopf" aria-hidden="true">
                 <ChevronsRight size={20} />
               </span>
-              <span className="schieber__text">Workout erledigen</span>
+              <span className="schieber__text">{tg.erledigen}</span>
             </motion.button>
           )}
         </AnimatePresence>
         <span className="gym-stat">
-          {stat.gesamt} {stat.gesamt === 1 ? 'Workout' : 'Workouts'} · {stat.dieseWoche} diese Woche
+          {tg.statistik(stat.gesamt, stat.dieseWoche)}
         </span>
       </div>
     </article>

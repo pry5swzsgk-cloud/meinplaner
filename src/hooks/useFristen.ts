@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect } from 'react';
 import { usePlaner } from '../store';
 import { useToasts } from '../store/toasts';
@@ -13,9 +14,9 @@ export function useFristen() {
     const zeige = useToasts.getState().zeige;
     if (hoch.length === 1) {
       const name = PRIORITAETEN.find((p) => p.wert === hoch[0].prioritaet)?.name ?? '';
-      zeige({ titel: hoch[0].titel, text: `Frist erreicht · Priorität jetzt „${name}“` });
+      zeige({ titel: hoch[0].titel, text: t().toast.fristEins(name) });
     } else {
-      zeige({ titel: `${hoch.length} To-dos haben ihre Frist erreicht`, text: 'Ihre Priorität ist je eine Stufe gestiegen.' });
+      zeige({ titel: t().toast.fristMehrere(hoch.length), text: t().toast.fristMehrereText });
     }
   }, [heute]);
 }

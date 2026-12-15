@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useRef } from 'react';
 import { heuteDatum, jetztZeit } from '../lib/datum';
 import { usePlaner } from '../store';
@@ -21,14 +22,14 @@ export function useErinnerungen() {
         const schluessel = `${e.id}@${e.datum}T${e.start}`;
         if (gezeigt.current.has(schluessel)) continue;
         gezeigt.current.add(schluessel);
-        useToasts.getState().zeige({ titel: e.titel, text: `Erinnerung · ${e.start} Uhr` });
+        useToasts.getState().zeige({ titel: e.titel, text: t().toast.erinnerung(e.start) });
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification(e.titel, { body: `Erinnerung · ${e.start} Uhr`, tag: schluessel });
+          new Notification(e.titel, { body: t().toast.erinnerung(e.start), tag: schluessel });
         }
       }
     };
     pruefen();
-    const t = window.setInterval(pruefen, 15_000);
-    return () => window.clearInterval(t);
+    const takt = window.setInterval(pruefen, 15_000);
+    return () => window.clearInterval(takt);
   }, []);
 }

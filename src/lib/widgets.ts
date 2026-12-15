@@ -1,21 +1,39 @@
+import { t } from '../i18n';
 import type { Ansicht, WidgetId, WidgetLayout } from '../store/typen';
 
 export const ALLE_WIDGETS: WidgetId[] = ['todos', 'ziele', 'wasser', 'buch', 'gym'];
 
+// Getter: Die Namen folgen der gewählten Sprache.
 export const WIDGET_NAMEN: Record<WidgetId, string> = {
-  todos: 'To-Dos',
-  ziele: 'Ziele',
-  wasser: 'Wasser',
-  buch: 'Lesen',
-  gym: 'Gym',
+  get todos() {
+    return t().todo.titel;
+  },
+  get ziele() {
+    return t().ziele.titel;
+  },
+  get wasser() {
+    return t().wasser.titel;
+  },
+  get buch() {
+    return t().buch.titel;
+  },
+  get gym() {
+    return t().gym.titel;
+  },
 };
 
 export const ANSICHTEN: Ansicht[] = ['tag', 'woche', 'jahr'];
 
 export const PLANER_NAMEN: Record<Ansicht, string> = {
-  tag: 'Tagesplaner',
-  woche: 'Wochenplaner',
-  jahr: 'Jahresplaner',
+  get tag() {
+    return t().navi.tagesplaner;
+  },
+  get woche() {
+    return t().navi.wochenplaner;
+  },
+  get jahr() {
+    return t().navi.jahresplaner;
+  },
 };
 
 export const standardLayout = (): WidgetLayout => ({ tag: [...ALLE_WIDGETS], woche: [...ALLE_WIDGETS], jahr: [...ALLE_WIDGETS] });

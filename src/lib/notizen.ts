@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import type { Notiz, SchriftId } from '../store/typen';
 
 export interface Schrift {
@@ -11,13 +12,13 @@ export interface Schrift {
 }
 
 export const SCHRIFTEN: Record<SchriftId, Schrift> = {
-  outfit: { id: 'outfit', name: 'Outfit', art: 'klar', familie: 'var(--schrift-text)' },
-  unbounded: { id: 'unbounded', name: 'Unbounded', art: 'breit', familie: 'var(--schrift-breit)' },
-  fraunces: { id: 'fraunces', name: 'Fraunces', art: 'weiche Serifen', familie: 'var(--schrift-serif)' },
-  caveat: { id: 'caveat', name: 'Caveat', art: 'Handschrift', familie: 'var(--schrift-hand)' },
-  doto: { id: 'doto', name: 'Doto', art: 'Punktmatrix', familie: 'var(--schrift-punkte)' },
-  nunito: { id: 'nunito', name: 'Nunito', art: 'rund', familie: 'var(--schrift-rund)' },
-  mono: { id: 'mono', name: 'JetBrains Mono', art: 'Schreibmaschine', familie: 'var(--schrift-mono)' },
+  outfit: { id: 'outfit', name: 'Outfit', get art() { return t().notizen.art.outfit; }, familie: 'var(--schrift-text)' },
+  unbounded: { id: 'unbounded', name: 'Unbounded', get art() { return t().notizen.art.unbounded; }, familie: 'var(--schrift-breit)' },
+  fraunces: { id: 'fraunces', name: 'Fraunces', get art() { return t().notizen.art.fraunces; }, familie: 'var(--schrift-serif)' },
+  caveat: { id: 'caveat', name: 'Caveat', get art() { return t().notizen.art.caveat; }, familie: 'var(--schrift-hand)' },
+  doto: { id: 'doto', name: 'Doto', get art() { return t().notizen.art.doto; }, familie: 'var(--schrift-punkte)' },
+  nunito: { id: 'nunito', name: 'Nunito', get art() { return t().notizen.art.nunito; }, familie: 'var(--schrift-rund)' },
+  mono: { id: 'mono', name: 'JetBrains Mono', get art() { return t().notizen.art.mono; }, familie: 'var(--schrift-mono)' },
 };
 
 /**

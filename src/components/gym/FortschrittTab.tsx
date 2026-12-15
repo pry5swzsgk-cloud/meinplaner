@@ -1,3 +1,4 @@
+import { t, useT, zahlLocale } from '../../i18n';
 import { Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -11,6 +12,8 @@ const plusKg = (n: number) => (n > 0 ? `+${kg(n)}` : n < 0 ? `−${kg(-n)}` : '�
 
 /** Anzahl erledigter Workouts und Gewichtsverlauf je Übung. */
 export function FortschrittTab() {
+  const tf = useT().fortschritt;
+  const tw = useT().workout;
   const heute = useHeute();
   const workouts = usePlaner((s) => s.workouts);
   const vorlagen = usePlaner((s) => s.vorlagen);
@@ -23,24 +26,24 @@ export function FortschrittTab() {
   const letzte = [...workouts].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 8);
 
   if (workouts.length === 0) {
-    return <p className="leer">Noch kein Workout erledigt. Sobald du im Gym-Widget „Workout erledigen“ speicherst, siehst du hier deinen Fortschritt.</p>;
+    return <p className="leer">{tf.leer}</p>;
   }
 
   return (
     <div className="fortschritt">
       <section aria-labelledby="fs-anzahl">
-        <h3 id="fs-anzahl">Abgeschlossene Workouts</h3>
+        <h3 id="fs-anzahl">{tf.abgeschlossen}</h3>
         <dl className="fortschritt__anzahl">
           <div>
-            <dt>Insgesamt</dt>
+            <dt>{tf.insgesamt}</dt>
             <dd>{stat.gesamt}</dd>
           </div>
           <div>
-            <dt>Im {formatMonatName(heute)}</dt>
+            <dt>{tf.imMonat(formatMonatName(heute))}</dt>
             <dd>{stat.diesenMonat}</dd>
           </div>
           <div>
-            <dt>Diese Woche</dt>
+            <dt>{tf.dieseWoche}</dt>
             <dd>{stat.dieseWoche}</dd>
           </div>
         </dl>
@@ -49,8 +52,8 @@ export function FortschrittTab() {
       {aktiv && (
         <section aria-labelledby="fs-gewicht">
           <div className="fortschritt__kopf">
-            <h3 id="fs-gewicht">Gewicht über die Zeit</h3>
-            <select value={aktiv.id} onChange={(e) => setGewaehlt(e.target.value)} aria-label="Übung wählen">
+            <h3 id="fs-gewicht">{tf.gewichtZeit}</h3>
+            <select value={aktiv.id} onChange={(e) => setGewaehlt(e.target.value)} aria-label={tf.uebungWaehlen}>
               {uebungen.map((u) => (
                 <option key={u.id} value={u.id}>
                   {u.name}
@@ -61,20 +64,20 @@ export function FortschrittTab() {
           <p className="fortschritt__steigerung">
             {verlauf.length > 1 ? (
               <>
-                <strong>{plusKg(steigerung(verlauf))}</strong> seit {formatKurz(verlauf[0].datum)} ({kg(verlauf[0].gewicht)} → {kg(verlauf[verlauf.length - 1].gewicht)})
+                <strong>{plusKg(steigerung(verlauf))}</strong> {tf.seit(formatKurz(verlauf[0].datum))} ({kg(verlauf[0].gewicht)} → {kg(verlauf[verlauf.length - 1].gewicht)})
               </>
             ) : (
-              <>Ab dem zweiten Workout mit dieser Übung siehst du hier die Steigerung.</>
+              <>{tf.abZweitem}</>
             )}
           </p>
           <GewichtsDiagramm verlauf={verlauf} name={aktiv.name} />
           <details className="tabellen-ansicht">
-            <summary>Werte als Tabelle</summary>
+            <summary>{tf.tabelle}</summary>
             <table className="daten-tabelle">
               <thead>
                 <tr>
-                  <th scope="col">Datum</th>
-                  <th scope="col">Gewicht</th>
+                  <th scope="col">{tf.datum}</th>
+                  <th scope="col">{tf.gewicht}</th>
                 </tr>
               </thead>
               <tbody>
@@ -91,14 +94,14 @@ export function FortschrittTab() {
       )}
 
       <section aria-labelledby="fs-uebungen">
-        <h3 id="fs-uebungen">Steigerung je Übung</h3>
+        <h3 id="fs-uebungen">{tf.jeUebung}</h3>
         <table className="daten-tabelle">
           <thead>
             <tr>
-              <th scope="col">Übung</th>
-              <th scope="col">Start</th>
-              <th scope="col">Aktuell</th>
-              <th scope="col">Steigerung</th>
+              <th scope="col">{tw.uebung}</th>
+              <th scope="col">{tf.start}</th>
+              <th scope="col">{tf.aktuell}</th>
+              <th scope="col">{tf.steigerung}</th>
             </tr>
           </thead>
           <tbody>
@@ -119,13 +122,13 @@ export function FortschrittTab() {
       </section>
 
       <section aria-labelledby="fs-letzte">
-        <h3 id="fs-letzte">Letzte Workouts</h3>
+        <h3 id="fs-letzte">{tf.letzte}</h3>
         <ul className="letzte-workouts">
           {letzte.map((w) => (
             <li key={w.id}>
               <span className="zahlen">{formatKurz(w.datum)}</span>
               <span>{w.vorlageName}</span>
-              <button type="button" className="icon-knopf icon-knopf--leise" aria-label={`Workout vom ${formatKurz(w.datum)} löschen`} onClick={() => loeschen(w.id)}>
+              <button type="button" className="icon-knopf icon-knopf--leise" aria-label={tf.loeschen(formatKurz(w.datum))} onClick={() => loeschen(w.id)}>
                 <Trash2 size={15} />
               </button>
             </li>
@@ -146,7 +149,7 @@ function yAchse(werte: number[]): { ticks: number[] } {
   const unten = Math.max(0, Math.floor((min - schritt / 2) / schritt) * schritt);
   const oben = Math.ceil((max + schritt / 2) / schritt) * schritt;
   const ticks: number[] = [];
-  for (let t = unten; t <= oben + 1e-9; t += schritt) ticks.push(Math.round(t * 10) / 10);
+  for (let x = unten; x <= oben + 1e-9; x += schritt) ticks.push(Math.round(x * 10) / 10);
   return { ticks };
 }
 
@@ -157,7 +160,7 @@ function GewichtsDiagramm({ verlauf, name }: { verlauf: Messpunkt[]; name: strin
   const letzter = daten.length - 1;
   const achse = yAchse(verlauf.map((p) => p.gewicht));
   return (
-    <figure className="diagramm" aria-label={`Gewicht ${name} von ${kg(verlauf[0].gewicht)} bis ${kg(verlauf[letzter].gewicht)}`}>
+    <figure className="diagramm" aria-label={t().fortschritt.diagramm(name, kg(verlauf[0].gewicht), kg(verlauf[letzter].gewicht))}>
       <ResponsiveContainer width="100%" height={220}>
         <LineChart data={daten} margin={{ top: 16, right: 56, bottom: 4, left: 0 }}>
           <CartesianGrid vertical={false} stroke="var(--linie)" strokeWidth={1} />
@@ -169,7 +172,7 @@ function GewichtsDiagramm({ verlauf, name }: { verlauf: Messpunkt[]; name: strin
             tick={{ fill: 'var(--tinte-2)', fontSize: 12 }}
             domain={[achse.ticks[0], achse.ticks[achse.ticks.length - 1]]}
             ticks={achse.ticks}
-            tickFormatter={(w: number) => w.toLocaleString('de-DE', { maximumFractionDigits: 1 })}
+            tickFormatter={(w: number) => w.toLocaleString(zahlLocale(), { maximumFractionDigits: 1 })}
           />
           <Tooltip
             cursor={{ stroke: 'var(--tinte-2)', strokeWidth: 1 }}

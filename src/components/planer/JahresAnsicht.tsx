@@ -1,12 +1,13 @@
 import { Flag } from 'lucide-react';
 import { useMemo, type CSSProperties } from 'react';
+import { useT } from '../../i18n';
 import { formatLang, formatMonatName, jahrVon, monatsRaster, plusTage, tageZwischen } from '../../lib/datum';
+import { kategorieName } from '../../lib/kategorie';
 import { usePlaner } from '../../store';
 import type { Datum } from '../../store/typen';
 import { katFarbe } from './Chips';
 import { EintragsListe } from './EintragsListe';
 
-const KOPF = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 const MONATE = Array.from({ length: 12 }, (_, i) => i);
 
 interface TagInfo {
@@ -17,6 +18,8 @@ interface TagInfo {
 }
 
 export function JahresAnsicht({ heute }: { heute: Datum }) {
+  const tx = useT();
+  const k = tx.kalender;
   const datum = usePlaner((s) => s.datum);
   const alleEintraege = usePlaner((s) => s.eintraege);
   const ganztags = usePlaner((s) => s.ganztags);
@@ -69,10 +72,10 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
             <h3 className="mini-monat__name">{formatMonatName(`${jahr}-${String(monat + 1).padStart(2, '0')}-01`)}</h3>
             <div className="mini-monat__raster" role="group" aria-label={formatMonatName(`${jahr}-${String(monat + 1).padStart(2, '0')}-01`)}>
               <span className="mini-monat__kw-kopf" aria-hidden="true">
-                KW
+                {tx.datum.kw}
               </span>
-              {KOPF.map((k) => (
-                <span key={k} className="mini-monat__kopf" aria-hidden="true">
+              {tx.wochentag.kurz.map((kopf) => (
+                <span key={kopf} className="mini-monat__kopf" aria-hidden="true">
                   {k}
                 </span>
               ))}
@@ -82,7 +85,7 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
                   type="button"
                   className="mini-monat__kw"
                   onClick={() => oeffne('woche', zeile.tage.find(Boolean) ?? zeile.montag)}
-                  aria-label={`Kalenderwoche ${zeile.kw} öffnen`}
+                  aria-label={k.kwOeffnen(zeile.kw)}
                 >
                   {zeile.kw}
                 </button>,
@@ -91,9 +94,9 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
                   const t = info.get(d);
                   const beschreibung = [
                     formatLang(d),
-                    t?.anzahl ? `${t.anzahl} ${t.anzahl === 1 ? 'Eintrag' : 'Einträge'}` : '',
+                    t?.anzahl ? k.eintraegeAnzahl(t.anzahl) : '',
                     ...(t?.ganztagsTitel ?? []),
-                    ...(t?.ziele.map((z) => `Ziel: ${z}`) ?? []),
+                    ...(t?.ziele.map((z) => k.ziel(z)) ?? []),
                   ]
                     .filter(Boolean)
                     .join(', ');
@@ -124,29 +127,29 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
             </div>
           </div>
         ))}
-        <div className="jahr__legende" aria-label="Legende">
-          {genutzteKategorien.map((k) => (
-            <span key={k.id} className="legende" style={{ '--kat': k.farbe } as CSSProperties}>
+        <div className="jahr__legende" aria-label={k.legende}>
+          {genutzteKategorien.map((kat) => (
+            <span key={kat.id} className="legende" style={{ '--kat': kat.farbe } as CSSProperties}>
               <span className="legende__farbe" aria-hidden="true" />
-              {k.name}
+              {kategorieName(kat)}
             </span>
           ))}
           <span className="legende">
             <span className="mini-tag__punkt mini-tag__punkt--legende" aria-hidden="true" />
-            Einträge
+            {k.eintraege}
           </span>
           <span className="legende">
-            <Flag size={11} aria-hidden="true" /> Ziel-Frist
+            <Flag size={11} aria-hidden="true" /> {k.zielFrist}
           </span>
         </div>
       </div>
       <EintragsListe
-        titel={`Jahresliste ${jahr}`}
+        titel={tx.liste.jahresliste(jahr)}
         eintraege={eintraege}
         todos={todos}
         mitDatum
         nachMonat
-        leerText="In diesem Jahr ist noch nichts geplant. Klick auf einen Tag, um ihn zu öffnen."
+        leerText={tx.liste.leerJahr}
       />
     </div>
   );

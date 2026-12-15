@@ -1,3 +1,4 @@
+import { t } from '../../i18n';
 import { lazy, Suspense, useState } from 'react';
 import { useDialoge } from '../../store/dialoge';
 import { Modal } from '../ui/Modal';
@@ -8,9 +9,9 @@ import { VorlagenTab } from './VorlagenTab';
 const FortschrittTab = lazy(() => import('./FortschrittTab').then((m) => ({ default: m.FortschrittTab })));
 
 const TABS = [
-  { id: 'split', name: 'Split' },
-  { id: 'vorlagen', name: 'Workouts' },
-  { id: 'fortschritt', name: 'Fortschritt' },
+  { id: 'split', get name() { return t().gymDialog.split; } },
+  { id: 'vorlagen', get name() { return t().gymDialog.workouts; } },
+  { id: 'fortschritt', get name() { return t().gymDialog.fortschritt; } },
 ] as const;
 type TabId = (typeof TABS)[number]['id'];
 
@@ -18,7 +19,7 @@ export function GymDialog() {
   const offen = useDialoge((s) => s.offen.gym);
   const setOffen = useDialoge((s) => s.setOffen);
   return (
-    <Modal offen={offen} onClose={() => setOffen('gym', false)} titel="Gym-Planer" breite="breit">
+    <Modal offen={offen} onClose={() => setOffen('gym', false)} titel={t().gymDialog.titel} breite="breit">
       <GymInhalt />
     </Modal>
   );
@@ -31,28 +32,28 @@ function GymInhalt() {
       <div
         className="tabs"
         role="tablist"
-        aria-label="Bereiche des Gym-Planers"
+        aria-label={t().gymDialog.bereiche}
         onKeyDown={(e) => {
           if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          const i = TABS.findIndex((t) => t.id === tab);
+          const i = TABS.findIndex((x) => x.id === tab);
           const neu = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
           setTab(neu.id);
           document.getElementById(`tab-${neu.id}`)?.focus();
         }}
       >
-        {TABS.map((t) => (
+        {TABS.map((tb) => (
           <button
-            key={t.id}
-            id={`tab-${t.id}`}
+            key={tb.id}
+            id={`tab-${tb.id}`}
             type="button"
             role="tab"
-            aria-selected={tab === t.id}
-            aria-controls={`panel-${t.id}`}
-            tabIndex={tab === t.id ? 0 : -1}
-            className={`tab${tab === t.id ? ' tab--an' : ''}`}
-            onClick={() => setTab(t.id)}
+            aria-selected={tab === tb.id}
+            aria-controls={`panel-${tb.id}`}
+            tabIndex={tab === tb.id ? 0 : -1}
+            className={`tab${tab === tb.id ? ' tab--an' : ''}`}
+            onClick={() => setTab(tb.id)}
           >
-            {t.name}
+            {tb.name}
           </button>
         ))}
       </div>
@@ -60,7 +61,7 @@ function GymInhalt() {
         {tab === 'split' && <SplitTab onZuVorlagen={() => setTab('vorlagen')} />}
         {tab === 'vorlagen' && <VorlagenTab />}
         {tab === 'fortschritt' && (
-          <Suspense fallback={<p className="hinweis">Fortschritt wird geladen …</p>}>
+          <Suspense fallback={<p className="hinweis">{t().gymDialog.laedt}</p>}>
             <FortschrittTab />
           </Suspense>
         )}

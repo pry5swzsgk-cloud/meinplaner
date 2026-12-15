@@ -1,5 +1,6 @@
 import { useMemo, type CSSProperties } from 'react';
 import { formatWochentagKurz, imBereich, wochenTage } from '../../lib/datum';
+import { useT } from '../../i18n';
 import { wochenBalken } from '../../lib/layout';
 import { usePlaner } from '../../store';
 import type { Datum } from '../../store/typen';
@@ -8,6 +9,7 @@ import { EintragsListe } from './EintragsListe';
 import { Zeitraster } from './Zeitraster';
 
 export function WochenAnsicht({ heute }: { heute: Datum }) {
+  const tx = useT();
   const datum = usePlaner((s) => s.datum);
   const alleEintraege = usePlaner((s) => s.eintraege);
   const ganztags = usePlaner((s) => s.ganztags);
@@ -36,7 +38,7 @@ export function WochenAnsicht({ heute }: { heute: Datum }) {
               type="button"
               className={`woche__tag${t === heute ? ' woche__tag--heute' : ''}`}
               onClick={() => oeffne('tag', t)}
-              aria-label={`Tag ${t} öffnen`}
+              aria-label={tx.kalender.tagOeffnen(t)}
             >
               <span>{formatWochentagKurz(t)}</span>
               <strong>{Number(t.slice(8))}</strong>
@@ -44,9 +46,9 @@ export function WochenAnsicht({ heute }: { heute: Datum }) {
           ))}
         </div>
         {(balken.length > 0 || wochenZiele.length > 0) && (
-          <div className="woche__ganztags" aria-label="Ganztägig">
+          <div className="woche__ganztags" aria-label={tx.kalender.ganztaegig}>
             <div className="woche__ganztags-label" style={{ gridRow: `1 / span ${zeilen + 1}` }}>
-              ganztägig
+              {tx.kalender.ganztaegigKlein}
             </div>
             {balken.map((b) => (
               <GanztagsChip
@@ -72,11 +74,11 @@ export function WochenAnsicht({ heute }: { heute: Datum }) {
         <Zeitraster tage={tage} eintraege={eintraege} heute={heute} />
       </div>
       <EintragsListe
-        titel="Wochenliste"
+        titel={tx.liste.wochenliste}
         eintraege={eintraege}
         todos={todos}
         mitDatum
-        leerText="In dieser Woche ist noch nichts geplant. Klick ins Raster, um einen Eintrag anzulegen."
+        leerText={tx.liste.leerWoche}
       />
     </div>
   );

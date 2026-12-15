@@ -1,12 +1,12 @@
 import { format } from 'date-fns';
-import { de } from 'date-fns/locale';
+import { datumLocale, t, useT } from '../../i18n';
 import { ChevronLeft, NotebookPen, Plus, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { letzteSchriften, notizenSortiert, SCHRIFTEN, schriftVon, TEXT_SCHRIFTEN, TITEL_SCHRIFTEN, vorschau } from '../../lib/notizen';
 import { usePlaner } from '../../store';
 import type { Notiz, SchriftId } from '../../store/typen';
 
-const zeitpunkt = (ms: number) => format(new Date(ms), "d. MMM, HH:mm 'Uhr'", { locale: de });
+const zeitpunkt = (ms: number) => format(new Date(ms), t().notizen.zeitMuster, { locale: datumLocale() });
 const woerter = (text: string) => (text.trim() ? text.trim().split(/\s+/).length : 0);
 
 /** Was rechts offen ist: nichts, eine bestehende Notiz oder ein neuer Entwurf. Die Nummer hält den Editor stabil. */
@@ -14,6 +14,7 @@ type Auswahl = { nr: number; id: string | null } | null;
 
 /** Notizen als eigener Bereich neben den Planern: links die Liste, rechts der Editor. */
 export function Notizen() {
+  const tn = useT().notizen;
   const notizen = usePlaner((s) => s.notizen);
   const [auswahl, setAuswahl] = useState<Auswahl>(null);
   const zaehler = useRef(0);
@@ -32,18 +33,17 @@ export function Notizen() {
   const oeffne = (id: string | null) => setAuswahl({ nr: ++zaehler.current, id });
 
   return (
-    <section className={`notizen${auswahl ? ' notizen--offen' : ''}`} aria-label="Notizen">
+    <section className={`notizen${auswahl ? ' notizen--offen' : ''}`} aria-label={tn.titel}>
       <header className="kopf">
         <div className="kopf__titel">
-          <h1>Notizen</h1>
+          <h1>{tn.titel}</h1>
           <p className="kopf__unter">
-            {notizen.length === 0 ? 'Alles, was du festhalten willst.' : `${notizen.length} ${notizen.length === 1 ? 'Notiz' : 'Notizen'}`} · wird
-            automatisch gespeichert
+            {notizen.length === 0 ? tn.leerUnter : tn.anzahl(notizen.length)} · {tn.auto}
           </p>
         </div>
         <div className="kopf__aktionen">
           <button type="button" className="knopf knopf--haupt" onClick={() => oeffne(null)}>
-            <Plus size={16} aria-hidden="true" /> Neue Notiz
+            <Plus size={16} aria-hidden="true" /> {tn.neu}
           </button>
         </div>
       </header>
@@ -51,7 +51,7 @@ export function Notizen() {
       <div className="notizen__raster">
         <div className="notizen__liste karte">
           {sortiert.length === 0 ? (
-            <p className="leer">Noch keine Notizen. Fang mit „Neue Notiz“ an.</p>
+            <p className="leer">{tn.leer}</p>
           ) : (
             <ul>
               {sortiert.map((n) => (
@@ -77,9 +77,9 @@ export function Notizen() {
               <span className="widget__icon widget__icon--notizen" aria-hidden="true">
                 <NotebookPen size={20} strokeWidth={2.2} />
               </span>
-              <p>{notizen.length ? 'Wähl links eine Notiz aus oder fang eine neue an.' : 'Hier entsteht deine erste Notiz.'}</p>
+              <p>{notizen.length ? tn.waehlen : tn.erste}</p>
               <button type="button" className="knopf knopf--zweit" onClick={() => oeffne(null)}>
-                <Plus size={16} aria-hidden="true" /> Neue Notiz
+                <Plus size={16} aria-hidden="true" /> {tn.neu}
               </button>
             </div>
           )}
@@ -90,12 +90,13 @@ export function Notizen() {
 }
 
 function NotizKarte({ notiz, an, onOeffnen }: { notiz: Notiz; an: boolean; onOeffnen: () => void }) {
+  const tn = useT().notizen;
   const titel = schriftVon(notiz.titelSchrift, TITEL_SCHRIFTEN);
   const text = schriftVon(notiz.textSchrift, TEXT_SCHRIFTEN);
   const kurz = vorschau(notiz.text);
   return (
     <button type="button" className={`notiz-karte${an ? ' notiz-karte--an' : ''}`} aria-current={an ? 'true' : undefined} onClick={onOeffnen}>
-      <span className={`notiz-karte__titel schrift-${titel.id}`}>{notiz.titel.trim() || 'Ohne Überschrift'}</span>
+      <span className={`notiz-karte__titel schrift-${titel.id}`}>{notiz.titel.trim() || tn.ohneTitel}</span>
       {kurz && <span className={`notiz-karte__text schrift-${text.id}`}>{kurz}</span>}
       <span className="notiz-karte__zeit">{zeitpunkt(notiz.geaendert)}</span>
     </button>
@@ -110,6 +111,8 @@ interface EditorProps {
 }
 
 function NotizEditor({ notiz, vorgabe, onAngelegt, onSchliessen }: EditorProps) {
+  const tx = useT();
+  const tn = tx.notizen;
   const anlegen = usePlaner((s) => s.notizAnlegen);
   const aendern = usePlaner((s) => s.notizAendern);
   const loeschen = usePlaner((s) => s.notizLoeschen);
@@ -158,11 +161,11 @@ function NotizEditor({ notiz, vorgabe, onAngelegt, onSchliessen }: EditorProps) 
   return (
     <div className="notiz-editor">
       <button type="button" className="knopf knopf--leise knopf--klein notiz-editor__zurueck" onClick={onSchliessen}>
-        <ChevronLeft size={16} aria-hidden="true" /> Alle Notizen
+        <ChevronLeft size={16} aria-hidden="true" /> {tn.alle}
       </button>
       <div className="notiz-editor__leiste">
         <label className="notiz-schrift">
-          <span>Überschrift</span>
+          <span>{tn.ueberschrift}</span>
           <select
             className={`schrift-${titelSchrift}`}
             value={titelSchrift}
@@ -180,7 +183,7 @@ function NotizEditor({ notiz, vorgabe, onAngelegt, onSchliessen }: EditorProps) 
           </select>
         </label>
         <label className="notiz-schrift">
-          <span>Text</span>
+          <span>{tn.text}</span>
           <select
             className={`schrift-${textSchrift}`}
             value={textSchrift}
@@ -198,17 +201,17 @@ function NotizEditor({ notiz, vorgabe, onAngelegt, onSchliessen }: EditorProps) 
           </select>
         </label>
         {id && !frageLoeschen && (
-          <button type="button" className="icon-knopf icon-knopf--leise notiz-editor__loeschen" aria-label="Notiz löschen" title="Notiz löschen" onClick={() => setFrageLoeschen(true)}>
+          <button type="button" className="icon-knopf icon-knopf--leise notiz-editor__loeschen" aria-label={tn.loeschen} title={tn.loeschen} onClick={() => setFrageLoeschen(true)}>
             <Trash2 size={16} />
           </button>
         )}
         {id && frageLoeschen && (
-          <div className="notiz-editor__frage" role="group" aria-label="Notiz wirklich löschen?">
+          <div className="notiz-editor__frage" role="group" aria-label={tn.wirklich}>
             <button type="button" className="knopf knopf--gefahr knopf--klein" autoFocus onClick={() => (loeschen(id), onSchliessen())}>
-              Löschen
+              {tx.allgemein.loeschen}
             </button>
             <button type="button" className="knopf knopf--leise knopf--klein" onClick={() => setFrageLoeschen(false)}>
-              Abbrechen
+              {tx.allgemein.abbrechen}
             </button>
           </div>
         )}
@@ -228,8 +231,8 @@ function NotizEditor({ notiz, vorgabe, onAngelegt, onSchliessen }: EditorProps) 
             textFeld.current?.focus();
           }
         }}
-        placeholder="Überschrift"
-        aria-label="Überschrift"
+        placeholder={tn.ueberschrift}
+        aria-label={tn.ueberschrift}
         maxLength={140}
         autoComplete="off"
       />
@@ -243,12 +246,12 @@ function NotizEditor({ notiz, vorgabe, onAngelegt, onSchliessen }: EditorProps) 
           setText(e.target.value);
           speichern({ text: e.target.value });
         }}
-        placeholder={wartetAufTitel ? 'Zuerst die Überschrift, dann geht es hier weiter.' : 'Schreib einfach los …'}
-        aria-label="Text der Notiz"
+        placeholder={wartetAufTitel ? tn.zuerstTitel : tn.losschreiben}
+        aria-label={tn.textFeld}
       />
 
       <p className="notiz-editor__status">
-        {gespeichert ? `Gespeichert · ${zeitpunkt(gespeichert)} · ${anzahl} ${anzahl === 1 ? 'Wort' : 'Wörter'}` : 'Wird gespeichert, sobald eine Überschrift dasteht.'}
+        {gespeichert ? tn.status(zeitpunkt(gespeichert), anzahl) : tn.wartet}
       </p>
     </div>
   );

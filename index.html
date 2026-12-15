@@ -21,6 +21,11 @@
         var m = d.getHours() * 60 + d.getMinutes();
         var abend = wahl === 'abend' || (wahl !== 'tag' && (m >= 1080 || m < 360));
         document.documentElement.setAttribute('data-thema', abend ? 'abend' : 'tag');
+        // Sprache ebenfalls vorab, für Vorlesefunktionen und Silbentrennung (dieselbe Regel wie in src/i18n).
+        try {
+          var sprache = localStorage.getItem('meinplaner-sprache');
+          if (sprache === 'en' || sprache === 'es') document.documentElement.lang = sprache;
+        } catch (e) {}
       })();
     </script>
   </head>

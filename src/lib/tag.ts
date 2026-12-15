@@ -1,13 +1,15 @@
 import type { Eintrag } from '../store/typen';
+import { t } from '../i18n';
 import { zeitZuMinuten } from './datum';
 
 /** Begrüßung nach Uhrzeit (Minuten seit Mitternacht). */
 export function gruss(minuten: number): string {
   const stunde = Math.floor(minuten / 60);
-  if (stunde >= 5 && stunde < 11) return 'Guten Morgen';
-  if (stunde >= 11 && stunde < 18) return 'Guten Tag';
-  if (stunde >= 18 && stunde < 23) return 'Guten Abend';
-  return 'Gute Nacht';
+  const g = t().gruss;
+  if (stunde >= 5 && stunde < 11) return g.morgen;
+  if (stunde >= 11 && stunde < 18) return g.tag;
+  if (stunde >= 18 && stunde < 23) return g.abend;
+  return g.nacht;
 }
 
 export interface NaechsterEintrag {
@@ -42,12 +44,13 @@ export function naechsterEintrag(eintraege: Eintrag[], jetzt: number): Naechster
 export function dauerText(minuten: number): string {
   const h = Math.floor(minuten / 60);
   const m = minuten % 60;
-  if (h === 0) return `${m} Min.`;
-  return m ? `${h} Std. ${m} Min.` : `${h} Std.`;
+  const d = t().dauer;
+  if (h === 0) return d.min(m);
+  return m ? d.stdMin(h, m) : d.std(h);
 }
 
 /** „jetzt“, „in 25 Min.“, „in 1 Std. 15 Min.“ */
-export const abstandText = (minuten: number): string => (minuten <= 0 ? 'jetzt' : `in ${dauerText(minuten)}`);
+export const abstandText = (minuten: number): string => (minuten <= 0 ? t().dauer.jetzt : t().dauer.in(dauerText(minuten)));
 
 /** Wie weit der Tag ist: Aufgaben zählen, wenn sie abgehakt sind, Termine und Erinnerungen, wenn sie vorbei sind. */
 export function tagesplanStand(eintraege: Eintrag[], jetzt: number): { erledigt: number; gesamt: number } {
@@ -61,7 +64,8 @@ export function tagesplanStand(eintraege: Eintrag[], jetzt: number): { erledigt:
 
 /** Untertitel unter der Begrüßung, z. B. „2 von 5 erledigt“. */
 export function tagesplanText({ erledigt, gesamt }: { erledigt: number; gesamt: number }): string {
-  if (gesamt === 0) return 'noch nichts geplant';
-  if (erledigt === gesamt) return gesamt === 1 ? 'der Eintrag ist erledigt' : `alle ${gesamt} Einträge erledigt`;
-  return `${erledigt} von ${gesamt} erledigt`;
+  const p = t().tagesplan;
+  if (gesamt === 0) return p.nichts;
+  if (erledigt === gesamt) return gesamt === 1 ? p.einerErledigt : p.alleErledigt(gesamt);
+  return p.vonErledigt(erledigt, gesamt);
 }

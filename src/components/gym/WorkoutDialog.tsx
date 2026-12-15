@@ -1,3 +1,4 @@
+import { dezimal, useT } from '../../i18n';
 import { useState, type FormEvent } from 'react';
 import { heuteDatum, wochentag } from '../../lib/datum';
 import { neueId } from '../../lib/id';
@@ -8,12 +9,13 @@ import { Modal } from '../ui/Modal';
 
 /** Ein Workout als erledigt eintragen, mit den heute tatsächlich bewegten Gewichten. */
 export function WorkoutDialog() {
+  const tx = useT();
   const offen = useDialoge((s) => s.offen.workout);
   const setOffen = useDialoge((s) => s.setOffen);
   const nr = useDialoge((s) => s.nr.workout);
   const schliessen = () => setOffen('workout', false);
   return (
-    <Modal offen={offen} onClose={schliessen} titel="Workout erledigen" breite="mittel">
+    <Modal offen={offen} onClose={schliessen} titel={tx.gym.erledigen} breite="mittel">
       <WorkoutFormular key={nr} onFertig={schliessen} />
     </Modal>
   );
@@ -22,9 +24,11 @@ export function WorkoutDialog() {
 type Zeile = Omit<Uebung, 'saetze' | 'wdh' | 'gewicht'> & { saetze: string; wdh: string; gewicht: string };
 
 const zuZeilen = (uebungen: Uebung[]): Zeile[] =>
-  uebungen.map((u) => ({ ...u, saetze: String(u.saetze), wdh: String(u.wdh), gewicht: String(u.gewicht).replace('.', ',') }));
+  uebungen.map((u) => ({ ...u, saetze: String(u.saetze), wdh: String(u.wdh), gewicht: String(u.gewicht).replace('.', dezimal()) }));
 
 function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
+  const tx = useT();
+  const tw = tx.workout;
   const vorlagen = usePlaner((s) => s.vorlagen);
   const split = usePlaner((s) => s.split);
   const erfassen = usePlaner((s) => s.workoutErfassen);
@@ -37,7 +41,7 @@ function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
   const [fehler, setFehler] = useState('');
 
   if (vorlagen.length === 0) {
-    return <p className="leer">Leg zuerst im Gym-Planer eine Workout-Vorlage an.</p>;
+    return <p className="leer">{tw.keineVorlage}</p>;
   }
 
   const wechseln = (id: string) => {
@@ -50,14 +54,14 @@ function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
   const absenden = (e: FormEvent) => {
     e.preventDefault();
     const vorlage = vorlagen.find((v) => v.id === vorlageId);
-    if (!vorlage) return setFehler('Bitte wähle ein Workout.');
+    if (!vorlage) return setFehler(tw.fehlerWorkout);
     const uebungen: Uebung[] = [];
     for (const z of zeilen) {
       const saetze = Number(z.saetze);
       const wdh = Number(z.wdh);
       const gewicht = Number(z.gewicht.replace(',', '.'));
       if (![saetze, wdh, gewicht].every((n) => Number.isFinite(n) && n >= 0)) {
-        return setFehler(`Bitte prüf die Zahlen bei „${z.name}“.`);
+        return setFehler(tw.fehlerZahlen(z.name));
       }
       uebungen.push({ id: z.id, name: z.name, saetze, wdh, gewicht });
     }
@@ -69,7 +73,7 @@ function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
     <form className="formular" onSubmit={absenden} noValidate>
       <div className="feld-reihe">
         <label className="feld">
-          <span className="feld__name">Workout</span>
+          <span className="feld__name">{tw.workout}</span>
           <select value={vorlageId} onChange={(e) => wechseln(e.target.value)}>
             {vorlagen.map((v) => (
               <option key={v.id} value={v.id}>
@@ -79,21 +83,21 @@ function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
           </select>
         </label>
         <label className="feld">
-          <span className="feld__name">Datum</span>
+          <span className="feld__name">{tx.allgemein.datum}</span>
           <input type="date" value={datum} max={heute} onChange={(e) => setDatum(e.target.value)} />
         </label>
       </div>
 
       {zeilen.length === 0 ? (
-        <p className="leer">Diese Vorlage hat noch keine Übungen.</p>
+        <p className="leer">{tw.keineUebungen}</p>
       ) : (
         <table className="uebungs-tabelle">
           <thead>
             <tr>
-              <th scope="col">Übung</th>
-              <th scope="col">Sätze</th>
-              <th scope="col">Wdh.</th>
-              <th scope="col">Gewicht (kg)</th>
+              <th scope="col">{tw.uebung}</th>
+              <th scope="col">{tw.saetze}</th>
+              <th scope="col">{tw.wdh}</th>
+              <th scope="col">{tw.gewichtKg}</th>
             </tr>
           </thead>
           <tbody>
@@ -101,13 +105,13 @@ function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
               <tr key={z.id}>
                 <th scope="row">{z.name}</th>
                 <td>
-                  <input inputMode="numeric" value={z.saetze} onChange={(e) => aendern(i, 'saetze', e.target.value)} aria-label={`Sätze ${z.name}`} />
+                  <input inputMode="numeric" value={z.saetze} onChange={(e) => aendern(i, 'saetze', e.target.value)} aria-label={tw.saetzeVon(z.name)} />
                 </td>
                 <td>
-                  <input inputMode="numeric" value={z.wdh} onChange={(e) => aendern(i, 'wdh', e.target.value)} aria-label={`Wiederholungen ${z.name}`} />
+                  <input inputMode="numeric" value={z.wdh} onChange={(e) => aendern(i, 'wdh', e.target.value)} aria-label={tw.wdhVon(z.name)} />
                 </td>
                 <td>
-                  <input inputMode="decimal" value={z.gewicht} onChange={(e) => aendern(i, 'gewicht', e.target.value)} aria-label={`Gewicht ${z.name}`} />
+                  <input inputMode="decimal" value={z.gewicht} onChange={(e) => aendern(i, 'gewicht', e.target.value)} aria-label={tw.gewichtVon(z.name)} />
                 </td>
               </tr>
             ))}
@@ -117,7 +121,7 @@ function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
 
       <label className="schalter">
         <input type="checkbox" checked={uebernehmen} onChange={(e) => setUebernehmen(e.target.checked)} />
-        Neue Werte in die Vorlage übernehmen
+        {tw.uebernehmen}
       </label>
       {fehler && (
         <p className="fehler" role="alert">
@@ -127,10 +131,10 @@ function WorkoutFormular({ onFertig }: { onFertig: () => void }) {
       <div className="formular__aktionen">
         <span className="abstand" />
         <button type="button" className="knopf knopf--leise" onClick={onFertig}>
-          Abbrechen
+          {tx.allgemein.abbrechen}
         </button>
         <button type="submit" className="knopf knopf--haupt">
-          Als erledigt speichern
+          {tw.speichern}
         </button>
       </div>
     </form>
