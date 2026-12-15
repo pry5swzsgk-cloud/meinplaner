@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { gymSlice, LEERER_SPLIT, type GymSlice } from './gymSlice';
+import { standardLayout } from '../lib/widgets';
 import { notizSlice, type NotizSlice } from './notizSlice';
 import { planerSlice, STANDARD_KATEGORIEN, type PlanerSlice } from './planerSlice';
 import type { Ansicht, Bereich, Daten } from './typen';
@@ -22,6 +23,7 @@ export const DATEN_SCHLUESSEL = [
   'workouts',
   'listenSortierung',
   'notizen',
+  'widgetLayout',
 ] as const satisfies readonly (keyof Daten)[];
 
 export const LEERE_DATEN: Daten = {
@@ -38,6 +40,7 @@ export const LEERE_DATEN: Daten = {
   workouts: [],
   listenSortierung: 'zeit',
   notizen: [],
+  widgetLayout: standardLayout(),
 };
 
 export function datenAus(s: Daten): Daten {

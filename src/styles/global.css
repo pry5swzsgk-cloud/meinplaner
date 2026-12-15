@@ -1506,20 +1506,173 @@ input[type='checkbox']:checked {
   font-weight: 600;
 }
 
-.widget--todos {
-  grid-column: span 7;
+/* Breiten kommen aus der Anordnung des Planers (lib/widgets.ts → --spalten, unter 1180 px --spalten-m) */
+.widget-platz {
+  grid-column: span var(--spalten, 12);
+  min-width: 0;
+  position: relative;
 }
-.widget--ziele {
-  grid-column: span 5;
+
+/* ---------- Widgets anpassen (Zahnrad in der Seitenleiste) ---------- */
+
+.anpassen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-5);
 }
-.widget--wasser {
-  grid-column: span 4;
+
+.anpassen__leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-4) var(--a-6);
+  padding: var(--a-4) var(--a-5);
 }
-.widget--buch {
-  grid-column: span 4;
+
+.anpassen__planer,
+.anpassen__ablage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-3);
 }
-.widget--gym {
-  grid-column: span 4;
+
+.anpassen__planer > span,
+.anpassen__ablage > span {
+  color: var(--tinte-2);
+  font-size: 0.85rem;
+}
+
+.anpassen__ablage ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-2);
+}
+
+.anpassen__alle {
+  color: var(--tinte-3);
+  font-size: 0.9rem;
+}
+
+/* Ausgeblendete Widgets als gestrichelte Glas-Pill: sieht nach „noch nicht da“ aus, wird beim Hover fest */
+.anpassen__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px 7px 13px;
+  border: 1px dashed rgb(255 255 255 / 0.5);
+  border-radius: var(--r-knopf);
+  background: transparent;
+  color: var(--tinte);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--t-schnell) var(--ease-out),
+    border-color var(--t-schnell) var(--ease-out);
+}
+
+.anpassen__chip:hover {
+  background: rgb(255 255 255 / 0.12);
+  border-style: solid;
+}
+
+.anpassen__chip:active {
+  scale: 0.97;
+}
+
+.anpassen__plus {
+  margin-left: 2px;
+  opacity: 0.8;
+}
+
+.widgets-leer {
+  padding: var(--a-6);
+  border: 1px dashed rgb(255 255 255 / 0.35);
+  border-radius: var(--r-karte);
+  color: var(--tinte-2);
+  text-align: center;
+}
+
+/* Im Anpassen-Modus: Inhalt gesperrt (inert), Karte mit gestrichelter Kante, ganze Karte ziehbar */
+.widgets--bearbeiten .widget-platz {
+  cursor: grab;
+  border-radius: var(--r-karte);
+  outline: 1.5px dashed rgb(255 255 255 / 0.45);
+  outline-offset: 5px;
+  transition:
+    opacity var(--t-schnell) var(--ease-out),
+    outline-color var(--t-schnell) var(--ease-out);
+}
+
+.widgets--bearbeiten .widget-platz__inhalt {
+  pointer-events: none;
+  user-select: none;
+}
+
+.widget-platz--zieht {
+  opacity: 0.45;
+}
+
+.widgets--bearbeiten .widget-platz--ziel {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+  box-shadow: var(--leuchten);
+}
+
+.widget-werkzeug {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r-knopf);
+  background: var(--glas-dicht);
+  box-shadow: var(--schatten-dialog);
+}
+
+.widget-werkzeug__griff {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  color: var(--tinte-3);
+}
+
+.widget-werkzeug__knopf {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinte);
+  cursor: pointer;
+  transition: background-color var(--t-schnell) var(--ease-out);
+}
+
+.widget-werkzeug__knopf:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.widget-werkzeug__knopf:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.widget-werkzeug__knopf:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.widget-werkzeug__knopf--weg:hover:not(:disabled) {
+  background: rgb(255 208 216 / 0.2);
+  color: var(--fehler);
 }
 
 .todo-form,
@@ -3695,16 +3848,8 @@ input[type='time'] {
   .jahr__monate {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .widget--todos,
-  .widget--ziele {
-    grid-column: span 12;
-  }
-  .widget--wasser,
-  .widget--buch {
-    grid-column: span 6;
-  }
-  .widget--gym {
-    grid-column: span 12;
+  .widget-platz {
+    grid-column: span var(--spalten-m, 12);
   }
 }
 
@@ -3876,9 +4021,8 @@ input[type='time'] {
     gap: 0;
     padding: 5px;
   }
-  .widget--wasser,
-  .widget--buch {
-    grid-column: span 12;
+  .widget-platz {
+    grid-column: 1 / -1;
   }
   .jahr__monate {
     grid-template-columns: minmax(0, 1fr);
@@ -3914,6 +4058,115 @@ input[type='time'] {
   .toast {
     min-width: 0;
     max-width: none;
+  }
+}
+
+/* ---------- Zahnrad an den Planern in der Seitenleiste ---------- */
+
+/* Sitzt rechts im Feld des Planers. Steht hier am Ende, damit der Platz dafür die Abstände der Breakpoints schlägt. */
+.planer-punkt {
+  position: relative;
+  --zahnrad: 34px;
+}
+
+.seitenleiste__planer .planer-punkt .navi {
+  padding-right: calc(var(--rand-rechts, 12px) + var(--zahnrad));
+}
+
+.planer-zahnrad {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  translate: 0 -50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--seite-text-2);
+  cursor: pointer;
+  transition:
+    background-color var(--t-schnell) var(--ease-out),
+    color var(--t-schnell) var(--ease-out);
+}
+
+.planer-zahnrad svg {
+  transition: rotate var(--t-normal) var(--ease-out);
+}
+
+.planer-zahnrad:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--seite-text);
+}
+
+.planer-zahnrad:hover svg {
+  rotate: 45deg;
+}
+
+.planer-zahnrad:active {
+  scale: 0.94;
+}
+
+/* Auf der weißen Pill des aktiven Planers: dunkles Zahnrad, Fokus in Indigo statt Weiß */
+.planer-punkt--an .planer-zahnrad {
+  color: #6f5a68;
+}
+
+.planer-punkt--an .planer-zahnrad:hover {
+  background: rgb(111 90 104 / 0.1);
+  color: var(--tinte-dunkel);
+}
+
+.planer-punkt--an .planer-zahnrad:focus-visible {
+  outline-color: var(--indigo);
+}
+
+.planer-zahnrad--an,
+.planer-punkt--an .planer-zahnrad--an,
+.planer-punkt--an .planer-zahnrad--an:hover {
+  background: linear-gradient(150deg, #7458c9 0%, var(--indigo) 100%);
+  color: #fff;
+}
+
+:root[data-thema='abend'] .planer-punkt--an .planer-zahnrad {
+  color: #fff;
+}
+
+:root[data-thema='abend'] .planer-punkt--an .planer-zahnrad:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+:root[data-thema='abend'] .planer-punkt--an .planer-zahnrad:focus-visible {
+  outline-color: #fff;
+}
+
+/* Schmal: nur der aktive Planer zeigt sein Zahnrad, sonst passt die Leiste nicht in eine Zeile */
+@media (max-width: 900px) {
+  .planer-punkt {
+    --zahnrad: 0px;
+  }
+  .planer-punkt--an {
+    --zahnrad: 30px;
+  }
+  .planer-punkt:not(.planer-punkt--an) .planer-zahnrad {
+    display: none;
+  }
+  .planer-zahnrad {
+    width: 28px;
+    height: 28px;
+    right: 5px;
+  }
+  .widget-werkzeug {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .planer-punkt:not(.planer-punkt--an) {
+    --rand-rechts: 4px;
   }
 }
 

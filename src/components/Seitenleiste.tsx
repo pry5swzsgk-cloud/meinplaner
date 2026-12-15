@@ -1,4 +1,4 @@
-import { Archive, BellRing, Calendar, CalendarDays, CalendarRange, NotebookPen, Tags, type LucideIcon } from 'lucide-react';
+import { Archive, BellRing, Calendar, CalendarDays, CalendarRange, NotebookPen, Settings2, Tags, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useHeute } from '../hooks/zeit';
 import { formatTagMonatLang } from '../lib/datum';
@@ -30,6 +30,9 @@ export function Seitenleiste() {
   const bereich = usePlaner((s) => s.bereich);
   const setAnsicht = usePlaner((s) => s.setAnsicht);
   const zeigeNotizen = usePlaner((s) => s.zeigeNotizen);
+  const anpassen = usePlaner((s) => s.anpassen);
+  const widgetsAnpassen = usePlaner((s) => s.widgetsAnpassen);
+  const anpassenBeenden = usePlaner((s) => s.anpassenBeenden);
   const notizenAn = bereich === 'notizen';
   const oeffne = usePlaner((s) => s.oeffne);
   const setOffen = useDialoge((s) => s.setOffen);
@@ -56,8 +59,9 @@ export function Seitenleiste() {
       <ul className="seitenleiste__planer">
         {PLANER.map(({ ansicht: a, name, kurz, Icon }) => {
           const an = !notizenAn && ansicht === a;
+          const wirdAngepasst = an && anpassen;
           return (
-            <li key={a}>
+            <li key={a} className={`planer-punkt${an ? ' planer-punkt--an' : ''}`}>
               <button type="button" className={`navi${an ? ' navi--an' : ''}`} aria-current={an ? 'page' : undefined} title={name} onClick={() => setAnsicht(a)}>
                 <span className="navi__kachel" aria-hidden="true">
                   <Icon size={18} />
@@ -66,6 +70,17 @@ export function Seitenleiste() {
                 <span className="navi__kurz" aria-hidden="true">
                   {kurz}
                 </span>
+              </button>
+              {/* Eigener Knopf am rechten Rand des Felds: öffnet die Widgets dieses Planers zum Anpassen */}
+              <button
+                type="button"
+                className={`planer-zahnrad${wirdAngepasst ? ' planer-zahnrad--an' : ''}`}
+                aria-label={`Widgets im ${name} anpassen`}
+                aria-pressed={wirdAngepasst}
+                title={`Widgets im ${name} anpassen`}
+                onClick={() => (wirdAngepasst ? anpassenBeenden() : widgetsAnpassen(a))}
+              >
+                <Settings2 size={16} aria-hidden="true" />
               </button>
             </li>
           );

@@ -13,6 +13,7 @@ import { Seitenleiste } from './components/Seitenleiste';
 import { SpeicherHinweis } from './components/SpeicherHinweis';
 import { Toasts } from './components/Toasts';
 import { WidgetRaster } from './components/widgets/WidgetRaster';
+import { WidgetsAnpassen } from './components/widgets/WidgetsAnpassen';
 import { useErinnerungen } from './hooks/useErinnerungen';
 import { useFristen } from './hooks/useFristen';
 import { useThemaAnwenden } from './hooks/thema';
@@ -23,6 +24,7 @@ export default function App() {
   useFristen();
   useThemaAnwenden();
   const bereich = usePlaner((s) => s.bereich);
+  const anpassen = usePlaner((s) => s.anpassen);
   return (
     // reducedMotion="user": Bei „Bewegung reduzieren“ fallen Bewegung und Skalierung weg, Ein- und Ausblenden bleibt.
     <MotionConfig reducedMotion="user">
@@ -30,7 +32,7 @@ export default function App() {
         <Seitenleiste />
         <main className="haupt">
           <SpeicherHinweis />
-          {bereich === 'notizen' ? <Notizen /> : <Kalender />}
+          {bereich === 'notizen' ? <Notizen /> : anpassen ? <WidgetsAnpassen /> : <Kalender />}
           <WidgetRaster />
         </main>
       </div>

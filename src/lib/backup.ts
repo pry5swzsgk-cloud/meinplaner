@@ -1,6 +1,7 @@
 import { DATEN_SCHLUESSEL, LEERE_DATEN } from '../store';
 import type { Daten } from '../store/typen';
 import { heuteDatum } from './datum';
+import { layoutBereinigen } from './widgets';
 
 const KENNUNG = 'meinplaner';
 
@@ -30,5 +31,6 @@ export function backupLesen(text: string): { daten: Daten } | { fehler: string }
   }
   const ergebnis = { ...LEERE_DATEN } as Record<keyof Daten, unknown>;
   for (const k of DATEN_SCHLUESSEL) if (k in d) ergebnis[k] = d[k];
+  ergebnis.widgetLayout = layoutBereinigen(ergebnis.widgetLayout);
   return { daten: ergebnis as Daten };
 }

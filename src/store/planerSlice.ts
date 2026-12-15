@@ -1,7 +1,8 @@
 import type { StateCreator } from 'zustand';
 import { heuteDatum } from '../lib/datum';
 import type { PlanerStore } from './index';
-import type { Ansicht, Bereich, Datum, Eintrag, GanztagsEintrag, Kategorie, Sortierung } from './typen';
+import { layoutBereinigen, standardLayout, verschiebe } from '../lib/widgets';
+import type { Ansicht, Bereich, Datum, Eintrag, GanztagsEintrag, Kategorie, Sortierung, WidgetId, WidgetLayout } from './typen';
 
 export type SliceCreator<T> = StateCreator<PlanerStore, [['zustand/persist', unknown]], [], T>;
 
@@ -37,6 +38,16 @@ export interface PlanerSlice {
   /** Löscht eine Kategorie; ihre Einträge wandern in die erste verbleibende. Die letzte bleibt. */
   kategorieLoeschen: (id: string) => boolean;
   setSortierung: (s: Sortierung) => void;
+  widgetLayout: WidgetLayout;
+  /** Planer-Übersicht im Anpassen-Modus (Zahnrad in der Seitenleiste). Wird nicht gespeichert. */
+  anpassen: boolean;
+  /** Öffnet den Planer direkt zum Anpassen seiner Widgets. */
+  widgetsAnpassen: (a: Ansicht) => void;
+  anpassenBeenden: () => void;
+  widgetVerschieben: (a: Ansicht, id: WidgetId, nach: number) => void;
+  widgetEntfernen: (a: Ansicht, id: WidgetId) => void;
+  widgetHinzufuegen: (a: Ansicht, id: WidgetId) => void;
+  widgetsZuruecksetzen: (a: Ansicht) => void;
 }
 
 export const planerSlice: SliceCreator<PlanerSlice> = (set, get) => ({
@@ -47,11 +58,33 @@ export const planerSlice: SliceCreator<PlanerSlice> = (set, get) => ({
   ganztags: [],
   kategorien: STANDARD_KATEGORIEN,
   listenSortierung: 'zeit',
+  widgetLayout: standardLayout(),
+  anpassen: false,
 
-  setAnsicht: (ansicht) => set({ ansicht, bereich: 'planer' }),
-  zeigeNotizen: () => set({ bereich: 'notizen' }),
+  // Ein normaler Klick auf einen Planer zeigt ihn an; anpassen geht nur über das Zahnrad.
+  setAnsicht: (ansicht) => set({ ansicht, bereich: 'planer', anpassen: false }),
+  zeigeNotizen: () => set({ bereich: 'notizen', anpassen: false }),
   setDatum: (datum) => set({ datum }),
-  oeffne: (ansicht, datum) => set({ ansicht, datum, bereich: 'planer' }),
+  oeffne: (ansicht, datum) => set({ ansicht, datum, bereich: 'planer', anpassen: false }),
+
+  widgetsAnpassen: (ansicht) => set({ ansicht, bereich: 'planer', anpassen: true }),
+  anpassenBeenden: () => set({ anpassen: false }),
+  widgetVerschieben: (a, id, nach) =>
+    set((s) => {
+      const layout = layoutBereinigen(s.widgetLayout);
+      return { widgetLayout: { ...layout, [a]: verschiebe(layout[a], id, nach) } };
+    }),
+  widgetEntfernen: (a, id) =>
+    set((s) => {
+      const layout = layoutBereinigen(s.widgetLayout);
+      return { widgetLayout: { ...layout, [a]: layout[a].filter((x) => x !== id) } };
+    }),
+  widgetHinzufuegen: (a, id) =>
+    set((s) => {
+      const layout = layoutBereinigen(s.widgetLayout);
+      return layout[a].includes(id) ? {} : { widgetLayout: { ...layout, [a]: [...layout[a], id] } };
+    }),
+  widgetsZuruecksetzen: (a) => set((s) => ({ widgetLayout: { ...layoutBereinigen(s.widgetLayout), [a]: standardLayout()[a] } })),
 
   eintragSpeichern: (e) => set((s) => ({ eintraege: upsert(s.eintraege, e) })),
   eintragAendern: (id, patch) =>

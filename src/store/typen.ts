@@ -6,6 +6,9 @@ export type Uhrzeit = string;
 export type Ansicht = 'tag' | 'woche' | 'jahr';
 /** Was im Hauptbereich steht: einer der Planer oder die Notizen. */
 export type Bereich = 'planer' | 'notizen';
+export type WidgetId = 'todos' | 'ziele' | 'wasser' | 'buch' | 'gym';
+/** Welche Widgets unter welchem Planer stehen, in dieser Reihenfolge. */
+export type WidgetLayout = Record<Ansicht, WidgetId[]>;
 export type Prioritaet = 1 | 2 | 3;
 export type EintragTyp = 'termin' | 'aufgabe' | 'erinnerung';
 export type Sortierung = 'zeit' | 'prioritaet';
@@ -126,6 +129,7 @@ export interface Daten {
   workouts: WorkoutLog[];
   listenSortierung: Sortierung;
   notizen: Notiz[];
+  widgetLayout: WidgetLayout;
 }
 
 export const PRIORITAETEN: { wert: Prioritaet; name: string }[] = [
