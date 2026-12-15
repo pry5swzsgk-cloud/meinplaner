@@ -1,0 +1,57 @@
+# Baut meinplaner auf GitHub als eine einzige Datei (fertig/meinplaner.html) und legt sie zurück ins Repo.
+# So braucht der eigene Rechner kein Node.js: Code pushen, kurz warten, `git pull`.
+# Das Protokoll des letzten Laufs steht in fertig/bau-log.txt, auch wenn etwas schiefging.
+name: meinplaner bauen
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'fertig/**'
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bauen
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Pakete installieren
+        run: npm install --no-audit --no-fund
+
+      - name: Tests und Einzeldatei
+        id: bau
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { npm test && npm run build:datei; } 2>&1 | tee bau.log
+
+      - name: Ergebnis zurück ins Repo
+        run: |
+          # Schlug der Bau fehl, bleibt die letzte funktionierende Datei stehen.
+          if [ "${{ steps.bau.outcome }}" != "success" ]; then
+            git checkout HEAD -- fertig/meinplaner.html 2>/dev/null || true
+          fi
+          mkdir -p fertig
+          { echo "Lauf: ${{ github.run_id }} · Commit: ${{ github.sha }} · Ergebnis: ${{ steps.bau.outcome }}"; echo; cat bau.log; } > fertig/bau-log.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fertig package-lock.json
+          git commit -m "Einzeldatei gebaut (${{ steps.bau.outcome }}) [skip ci]" || echo "Nichts Neues zu committen."
+          git push
+
+      - name: Fehlschlag melden
+        if: steps.bau.outcome != 'success'
+        run: exit 1

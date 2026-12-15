@@ -52,6 +52,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Lokale Claude-Einstellungen (enthalten Pfade dieses Rechners)
+.claude/launch.json
+.claude/settings.local.json
+
 # Editor und Betriebssystem
 .vscode/*
 !.vscode/extensions.json
