@@ -2608,6 +2608,268 @@ input[type='time'] {
   color: #fff;
 }
 
+/* ---------- Planny: Chat unten rechts ---------- */
+
+/* Hinweise rutschen über den Planny-Knopf */
+.toasts {
+  bottom: calc(var(--a-5) + 64px);
+}
+
+/* Platz unter dem letzten Widget, damit der Knopf nichts verdeckt */
+.app .haupt {
+  padding-bottom: calc(var(--a-6) + 72px);
+}
+
+.planny-knopf {
+  position: fixed;
+  right: var(--a-5);
+  bottom: var(--a-5);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--r-knopf);
+  padding: 12px 20px 12px 16px;
+  background: #fff;
+  color: var(--tinte-dunkel);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -12px rgb(30 0 15 / 0.75);
+  transition:
+    box-shadow var(--t-schnell) var(--ease-out),
+    transform 100ms var(--ease-out);
+}
+
+.planny-knopf:hover {
+  box-shadow: var(--leuchten), 0 12px 28px -12px rgb(30 0 15 / 0.75);
+}
+
+.planny-knopf:active {
+  transform: scale(0.97);
+}
+
+.planny {
+  position: fixed;
+  right: var(--a-5);
+  bottom: var(--a-5);
+  z-index: 15;
+  width: min(392px, calc(100vw - 2 * var(--a-5)));
+  height: min(620px, calc(100dvh - 2 * var(--a-5)));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--glas-dicht);
+  color: var(--tinte);
+  border-radius: var(--r-dialog);
+  box-shadow: var(--schatten-dialog);
+  transform-origin: bottom right;
+}
+
+.planny__kopf {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--a-3) var(--a-3) var(--a-3) var(--a-5);
+  border-bottom: 1px solid var(--linie);
+}
+
+.planny__kopf > .icon-knopf:first-child {
+  margin-left: calc(-1 * var(--a-3));
+}
+
+.planny__name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.planny__name strong {
+  font-family: var(--schrift-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.planny__name span {
+  font-size: 0.8rem;
+  color: var(--tinte-3);
+}
+
+.planny__verlauf {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--a-4) var(--a-4) var(--a-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.planny__nachricht {
+  max-width: 86%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 0.93rem;
+  line-height: 1.42;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  animation: planny-rein 160ms var(--ease-out);
+}
+
+.planny__nachricht--planny {
+  align-self: flex-start;
+  background: rgb(255 255 255 / 0.12);
+  border-bottom-left-radius: 6px;
+}
+
+.planny__nachricht--ich {
+  align-self: flex-end;
+  background: #fff;
+  color: var(--tinte-dunkel);
+  border-bottom-right-radius: 6px;
+}
+
+.planny__nachricht--hinweis {
+  align-self: center;
+  max-width: 100%;
+  padding: 0 var(--a-3);
+  font-size: 0.8rem;
+  color: var(--tinte-3);
+  text-align: center;
+}
+
+.planny__erledigt {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.planny__erledigt svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--niedrig);
+}
+
+.planny__zurueck {
+  text-decoration: line-through;
+  text-decoration-color: rgb(255 255 255 / 0.45);
+  color: var(--tinte-2);
+}
+
+.planny__klein {
+  font-size: 0.82rem;
+  color: var(--tinte-3);
+}
+
+.planny__nachricht .planny__klein {
+  margin-top: 4px;
+}
+
+.planny__aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 6px 0 -4px -10px;
+}
+
+.planny__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.planny__knoepfe .knopf {
+  white-space: normal;
+  text-align: left;
+}
+
+.planny__eingabe {
+  display: flex;
+  gap: var(--a-2);
+  padding: var(--a-3) var(--a-3) var(--a-3) var(--a-4);
+  border-top: 1px solid var(--linie);
+}
+
+.planny__eingabe input,
+.planny__einstellungen .feld input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--linie-stark);
+  background: rgb(255 255 255 / 0.1);
+  color: var(--tinte);
+  border-radius: 999px;
+  padding: 10px 16px;
+  transition:
+    border-color var(--t-schnell) var(--ease-out),
+    background-color var(--t-schnell) var(--ease-out);
+}
+
+.planny__eingabe input::placeholder,
+.planny__einstellungen .feld input::placeholder {
+  color: var(--tinte-3);
+}
+
+.planny__eingabe input:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.planny__eingabe input:focus {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.planny__einstellungen {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--a-4) var(--a-5) var(--a-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-3);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.planny__einstellungen p {
+  color: var(--tinte-2);
+}
+
+.planny__einstellungen p:first-child {
+  color: var(--tinte);
+  font-weight: 500;
+}
+
+.planny__einstellungen .feld {
+  margin-top: var(--a-2);
+}
+
+.planny__schalter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.planny__fuss {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--a-2);
+  margin-top: auto;
+  padding-top: var(--a-3);
+}
+
+@keyframes planny-rein {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 /* ---------- Tagesansicht: Wochenleiste, „Als Nächstes“, Tagesringe ---------- */
 
 .tag__kopf {
@@ -3081,6 +3343,32 @@ input[type='time'] {
   }
   .woche__tag strong {
     font-size: 1rem;
+  }
+  /* Planny: runder Knopf, der Chat kommt als Blatt von unten */
+  .planny-knopf {
+    right: var(--a-3);
+    bottom: var(--a-3);
+    padding: 14px;
+  }
+  .planny-knopf span {
+    display: none;
+  }
+  .planny {
+    left: var(--a-2);
+    right: var(--a-2);
+    bottom: var(--a-2);
+    width: auto;
+    height: min(84dvh, 640px);
+    border-radius: 26px;
+  }
+  .toasts {
+    left: var(--a-3);
+    right: var(--a-3);
+    bottom: calc(var(--a-3) + 64px);
+  }
+  .toast {
+    min-width: 0;
+    max-width: none;
   }
 }
 

@@ -7,6 +7,7 @@ import { EintragDialog } from './components/planer/EintragDialog';
 import { GanztagsDialog } from './components/planer/GanztagsDialog';
 import { Kalender } from './components/planer/Kalender';
 import { KategorienDialog } from './components/planer/KategorienDialog';
+import { Planny } from './components/planny/Planny';
 import { Seitenleiste } from './components/Seitenleiste';
 import { SpeicherHinweis } from './components/SpeicherHinweis';
 import { Toasts } from './components/Toasts';
@@ -35,6 +36,7 @@ export default function App() {
       <GymDialog />
       <WorkoutDialog />
       <BackupDialog />
+      <Planny />
       <Toasts />
     </MotionConfig>
   );
