@@ -76,7 +76,7 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
               </span>
               {tx.wochentag.kurz.map((kopf) => (
                 <span key={kopf} className="mini-monat__kopf" aria-hidden="true">
-                  {k}
+                  {kopf.slice(0, 2)}
                 </span>
               ))}
               {monatsRaster(jahr, monat).map((zeile) => [

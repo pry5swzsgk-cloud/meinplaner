@@ -305,7 +305,7 @@ export const de = {
     senken: 'Tagesziel um eine Seite senken',
     erhoehen: 'Tagesziel um eine Seite erhöhen',
     fertig: 'Seiten gelesen. Fertig!',
-    seitenHeute: (n: number) => (n === 1 ? 'Seite heute' : 'Seiten heute'),
+    seitenHeute: (n: number): string => (n === 1 ? 'Seite heute' : 'Seiten heute'),
     fortschritt: 'Fortschritt im Buch',
     seite: (a: number, n: number) => `Seite ${a} von ${n}`,
     bis: (d: string) => `bis ${d}`,
