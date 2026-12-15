@@ -1623,10 +1623,17 @@ input[type='checkbox']:checked {
   box-shadow: var(--leuchten);
 }
 
+/* Mehr Luft zwischen den Reihen: die Werkzeugleiste sitzt auf der oberen Kante und soll den Kartenkopf frei lassen */
+.widgets--bearbeiten {
+  row-gap: calc(var(--a-5) + 22px);
+  padding-top: 22px;
+}
+
 .widget-werkzeug {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: -20px;
+  right: 18px;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -4159,8 +4166,21 @@ input[type='time'] {
     right: 5px;
   }
   .widget-werkzeug {
-    top: 10px;
-    right: 10px;
+    right: 12px;
+  }
+}
+
+/* Pfeile in Leserichtung: nebeneinander links/rechts, auf dem Handy (eine Spalte) hoch/runter */
+.pfeil-schmal {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .pfeil-breit {
+    display: none;
+  }
+  .pfeil-schmal {
+    display: block;
   }
 }
 

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, GripVertical, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GripVertical, X } from 'lucide-react';
 import { useMemo, useState, type CSSProperties, type DragEvent, type ReactNode } from 'react';
 import { useHeute } from '../../hooks/zeit';
 import { ALLE_WIDGETS, layoutBereinigen, spalten, WIDGET_NAMEN } from '../../lib/widgets';
@@ -98,7 +98,8 @@ export function WidgetRaster() {
                   disabled={i === 0}
                   onClick={() => verschieben(ansicht, id, i - 1)}
                 >
-                  <ChevronLeft size={16} />
+                  <ChevronLeft size={16} className="pfeil-breit" />
+                  <ChevronUp size={16} className="pfeil-schmal" />
                 </button>
                 <button
                   type="button"
@@ -108,7 +109,8 @@ export function WidgetRaster() {
                   disabled={i === liste.length - 1}
                   onClick={() => verschieben(ansicht, id, i + 1)}
                 >
-                  <ChevronRight size={16} />
+                  <ChevronRight size={16} className="pfeil-breit" />
+                  <ChevronDown size={16} className="pfeil-schmal" />
                 </button>
                 <button
                   type="button"
