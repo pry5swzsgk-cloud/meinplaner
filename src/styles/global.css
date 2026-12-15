@@ -7,6 +7,8 @@
  */
 
 :root {
+  --oben: env(safe-area-inset-top, 0px);
+  --unten: env(safe-area-inset-bottom, 0px);
   /* Grund: tiefes Himbeerrot, darüber helle Lichtflecken */
   --grund: #64103b;
   --grund-tief: #4a0a2b;
@@ -128,6 +130,8 @@ html {
 
 body {
   background: transparent;
+  /* Als iPhone-App im Vollbild: Platz für Uhrzeit-Leiste, Notch und Home-Balken (sonst ist env() 0). */
+  padding: var(--oben) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
 }
 
 h1,
@@ -251,8 +255,8 @@ textarea {
   flex-direction: column;
   gap: var(--a-5);
   position: sticky;
-  top: var(--a-4);
-  height: calc(100vh - 2 * var(--a-4));
+  top: calc(var(--a-4) + var(--oben));
+  height: calc(100vh - 2 * var(--a-4) - var(--oben) - var(--unten));
 }
 
 .seitenleiste__marke {
@@ -2376,7 +2380,7 @@ input[type='time'] {
   backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
-  padding: var(--a-4);
+  padding: calc(var(--a-4) + var(--oben)) var(--a-4) calc(var(--a-4) + var(--unten));
   z-index: 20;
   overflow-y: auto;
 }
@@ -2387,7 +2391,7 @@ input[type='time'] {
   border-radius: var(--r-dialog);
   box-shadow: var(--schatten-dialog);
   width: min(100%, 540px);
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh - 32px - var(--oben) - var(--unten));
   display: flex;
   flex-direction: column;
   outline: none;
@@ -2892,7 +2896,7 @@ input[type='time'] {
 .toasts {
   position: fixed;
   right: var(--a-5);
-  bottom: var(--a-5);
+  bottom: calc(var(--a-5) + var(--unten));
   display: flex;
   flex-direction: column;
   gap: var(--a-2);
@@ -2945,7 +2949,7 @@ input[type='time'] {
 
 /* Hinweise rutschen über den Planny-Knopf */
 .toasts {
-  bottom: calc(var(--a-5) + 64px);
+  bottom: calc(var(--a-5) + 64px + var(--unten));
 }
 
 /* Platz unter dem letzten Widget, damit der Knopf nichts verdeckt */
@@ -2956,7 +2960,7 @@ input[type='time'] {
 .planny-knopf {
   position: fixed;
   right: var(--a-5);
-  bottom: var(--a-5);
+  bottom: calc(var(--a-5) + var(--unten));
   z-index: 15;
   display: inline-flex;
   align-items: center;
@@ -2987,10 +2991,10 @@ input[type='time'] {
 .planny {
   position: fixed;
   right: var(--a-5);
-  bottom: var(--a-5);
+  bottom: calc(var(--a-5) + var(--unten));
   z-index: 15;
   width: min(392px, calc(100vw - 2 * var(--a-5)));
-  height: min(620px, calc(100dvh - 2 * var(--a-5)));
+  height: min(620px, calc(100dvh - 2 * var(--a-5) - var(--oben) - var(--unten)));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -3906,7 +3910,7 @@ input[type='time'] {
   }
   .seitenleiste {
     position: sticky;
-    top: var(--a-3);
+    top: calc(var(--a-3) + var(--oben));
     height: auto;
     margin: var(--a-3) var(--a-3) 0;
     border-radius: 26px;
@@ -4043,7 +4047,7 @@ input[type='time'] {
   /* Planny: runder Knopf, der Chat kommt als Blatt von unten */
   .planny-knopf {
     right: var(--a-3);
-    bottom: var(--a-3);
+    bottom: calc(var(--a-3) + var(--unten));
     padding: 14px;
   }
   .planny-knopf span {
@@ -4052,7 +4056,7 @@ input[type='time'] {
   .planny {
     left: var(--a-2);
     right: var(--a-2);
-    bottom: var(--a-2);
+    bottom: calc(var(--a-2) + var(--unten));
     width: auto;
     height: min(84dvh, 640px);
     border-radius: 26px;
@@ -4060,7 +4064,7 @@ input[type='time'] {
   .toasts {
     left: var(--a-3);
     right: var(--a-3);
-    bottom: calc(var(--a-3) + 64px);
+    bottom: calc(var(--a-3) + 64px + var(--unten));
   }
   .toast {
     min-width: 0;

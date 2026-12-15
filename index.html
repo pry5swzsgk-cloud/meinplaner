@@ -2,13 +2,20 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#64103b" />
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e85ea5'/%3E%3Cstop offset='1' stop-color='%236b2fb0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='3' width='28' height='27' rx='8' fill='url(%23g)'/%3E%3Cpath d='M2 11.5 H30' stroke='%23fff' stroke-opacity='.55' stroke-width='2'/%3E%3Crect x='8' y='16' width='7' height='6' rx='2' fill='%23fff'/%3E%3C/svg%3E"
     />
+    <!-- Für den Home-Bildschirm (GitHub Pages): Manifest, Symbol und Vollbild ohne Browserleiste -->
+    <link rel="manifest" href="manifest.webmanifest" vite-ignore />
+    <link rel="apple-touch-icon" href="icon-180.png" vite-ignore />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="meinplaner" />
     <title>meinplaner</title>
     <script>
       // Abend-Look vor dem ersten Bild setzen, damit nichts flackert (dieselbe Regel wie in src/lib/thema.ts).
@@ -26,6 +33,12 @@
           var sprache = localStorage.getItem('meinplaner-sprache');
           if (sprache === 'en' || sprache === 'es') document.documentElement.lang = sprache;
         } catch (e) {}
+        // Offline-Speicher nur auf der Webseite (https). Als Datei auf dem PC oder unter localhost bleibt alles wie bisher.
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+          });
+        }
       })();
     </script>
   </head>

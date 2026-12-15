@@ -1,6 +1,8 @@
 # Baut meinplaner auf GitHub als eine einzige Datei (fertig/meinplaner.html) und legt sie zurück ins Repo.
 # So braucht der eigene Rechner kein Node.js: Code pushen, kurz warten, `git pull`.
 # Das Protokoll des letzten Laufs steht in fertig/bau-log.txt, auch wenn etwas schiefging.
+# Nach einem grünen Bau geht dieselbe Datei als Webseite auf GitHub Pages (fürs iPhone, iPad und offline),
+# zusammen mit dem Manifest, den Symbolen und dem Offline-Speicher aus web/.
 name: meinplaner bauen
 
 on:
@@ -52,6 +54,33 @@ jobs:
           git commit -m "Einzeldatei gebaut (${{ steps.bau.outcome }}) [skip ci]" || echo "Nichts Neues zu committen."
           git push
 
+      - name: Webseite zusammenstellen
+        if: steps.bau.outcome == 'success'
+        run: |
+          mkdir -p _site
+          cp fertig/meinplaner.html _site/index.html
+          cp web/* _site/
+
+      - name: Webseite hochladen
+        if: steps.bau.outcome == 'success'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
       - name: Fehlschlag melden
         if: steps.bau.outcome != 'success'
         run: exit 1
+
+  # Läuft nur, wenn der Bau oben grün war (sonst schlägt „bauen“ fehl und dieser Schritt fällt aus).
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - id: seite
+        uses: actions/deploy-pages@v4
