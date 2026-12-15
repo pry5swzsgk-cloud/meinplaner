@@ -1,4 +1,4 @@
-Lauf: 49606541987 · Commit: 74a96c02227b7bce6217621f70c0ba198342533c · Ergebnis: success
+Lauf: 49609282166 · Commit: 2010afb722938d05790812eedefce47480b63761 · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,23 +7,9 @@ Lauf: 49606541987 · Commit: 74a96c02227b7bce6217621f70c0ba198342533c · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 31[2mms[22m[39m
- [32m✓[39m src/lib/planny/sprachen.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 229[2mms[22m[39m
- [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 143[2mms[22m[39m
-[90mstderr[2m | src/lib/widgets.test.ts[2m > [22m[2mWidgets im Speicher[2m > [22m[2mjeder Planer hat seine eigene Anordnung
-[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-
-[90mstderr[2m | src/lib/widgets.test.ts[2m > [22m[2mWidgets im Speicher[2m > [22m[2mdas Zahnrad öffnet den Planer zum Anpassen, ein normaler Klick beendet es
-[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-
- [32m✓[39m src/lib/widgets.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/planny/sprachen.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 199[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 167[2mms[22m[39m
 [90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mlegt eine Notiz erst an, wenn eine Überschrift dasteht
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
@@ -38,8 +24,22 @@ Lauf: 49606541987 · Commit: 74a96c02227b7bce6217621f70c0ba198342533c · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
- [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+[90mstderr[2m | src/lib/widgets.test.ts[2m > [22m[2mWidgets im Speicher[2m > [22m[2mjeder Planer hat seine eigene Anordnung
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+
+[90mstderr[2m | src/lib/widgets.test.ts[2m > [22m[2mWidgets im Speicher[2m > [22m[2mdas Zahnrad öffnet den Planer zum Anpassen, ein normaler Klick beendet es
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+
+ [32m✓[39m src/lib/widgets.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
 [90mstderr[2m | src/lib/fristen.test.ts[2m > [22m[2mFristen im Speicher[2m > [22m[2mstuft beim Prüfen hoch und meldet das To-do
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
@@ -49,12 +49,12 @@ Lauf: 49606541987 · Commit: 74a96c02227b7bce6217621f70c0ba198342533c · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/fristen.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/lib/fristen.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
 [2m      Tests [22m [1m[32m98 passed[39m[22m[90m (98)[39m
-[2m   Start at [22m 17:46:33
-[2m   Duration [22m 10.17s[2m (import 95%, transform 3%, tests 2%)[22m
+[2m   Start at [22m 17:59:47
+[2m   Duration [22m 10.23s[2m (import 95%, transform 3%, tests 2%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -65,6 +65,6 @@ transforming...
 ✓ 4530 modules transformed.
 rendering chunks...
 computing gzip size...
-fertig/meinplaner.html  2,129.41 kB │ gzip: 832.07 kB
+fertig/meinplaner.html  2,130.77 kB │ gzip: 832.56 kB
 
-[32m✓ built in 835ms[39m
+[32m✓ built in 865ms[39m
