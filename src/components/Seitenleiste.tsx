@@ -15,10 +15,11 @@ const THEMEN: { wert: ThemaWahl; name: string }[] = [
   { wert: 'abend', name: 'Abend' },
 ];
 
-const PLANER: { ansicht: Ansicht; name: string; Icon: LucideIcon }[] = [
-  { ansicht: 'tag', name: 'Tagesplaner', Icon: CalendarDays },
-  { ansicht: 'woche', name: 'Wochenplaner', Icon: CalendarRange },
-  { ansicht: 'jahr', name: 'Jahresplaner', Icon: Calendar },
+// „kurz“ steht auf schmalen Bildschirmen da, damit alle drei Planer in eine Zeile passen.
+const PLANER: { ansicht: Ansicht; name: string; kurz: string; Icon: LucideIcon }[] = [
+  { ansicht: 'tag', name: 'Tagesplaner', kurz: 'Tag', Icon: CalendarDays },
+  { ansicht: 'woche', name: 'Wochenplaner', kurz: 'Woche', Icon: CalendarRange },
+  { ansicht: 'jahr', name: 'Jahresplaner', kurz: 'Jahr', Icon: Calendar },
 ];
 
 const benachrichtigungStatus = () => ('Notification' in window ? Notification.permission : 'denied');
@@ -50,7 +51,7 @@ export function Seitenleiste() {
       </div>
 
       <ul className="seitenleiste__planer">
-        {PLANER.map(({ ansicht: a, name, Icon }) => (
+        {PLANER.map(({ ansicht: a, name, kurz, Icon }) => (
           <li key={a}>
             <button
               type="button"
@@ -61,7 +62,10 @@ export function Seitenleiste() {
               <span className="navi__kachel" aria-hidden="true">
                 <Icon size={18} />
               </span>
-              {name}
+              <span className="navi__lang">{name}</span>
+              <span className="navi__kurz" aria-hidden="true">
+                {kurz}
+              </span>
             </button>
           </li>
         ))}

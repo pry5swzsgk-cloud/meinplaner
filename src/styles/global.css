@@ -352,6 +352,11 @@ textarea {
   font-size: 0.92rem;
 }
 
+/* Kurzname („Woche“) nur auf schmalen Bildschirmen, siehe unten */
+.navi__kurz {
+  display: none;
+}
+
 .navi--klein .navi__kachel {
   width: 30px;
   height: 30px;
@@ -3460,15 +3465,45 @@ input[type='time'] {
   h1 {
     font-size: 1.6rem;
   }
-  /* Titel über die volle Breite, Blättern und „Eintrag“ darunter in einer Zeile */
+  /* Titel über die volle Breite, darunter Blättern und die Aktionen. Passt beides nicht in eine Zeile
+     (Woche und Jahr haben zusätzlich „Ganztägig“), rutschen die Aktionen rechtsbündig in die nächste,
+     statt sich über „Heute“ zu schieben. */
   .kopf {
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
   }
   .kopf__titel {
-    grid-column: 1 / -1;
+    flex: 1 1 100%;
+    min-width: 0;
   }
   .kopf__aktionen {
-    grid-column: auto;
+    margin-left: auto;
+  }
+  /* Planer-Leiste: kurze Namen und kleinere Kacheln, damit „Tag · Woche · Jahr“ in die Breite passen */
+  .seitenleiste__planer {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .seitenleiste__planer .navi {
+    gap: 8px;
+    padding: 4px 12px 4px 4px;
+  }
+  .seitenleiste__planer .navi__kachel {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+  .navi__lang {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .navi__kurz {
+    display: inline;
   }
   .navi--klein {
     font-size: 0;
