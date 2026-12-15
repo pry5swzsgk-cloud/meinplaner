@@ -1,4 +1,4 @@
-Lauf: 49478638117 · Commit: 93d1800f96826c45bede84d017df12b3406796c7 · Ergebnis: success
+Lauf: 49478928516 · Commit: 3c0a86d309ce318fb95aed39086105808b7a6508 · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,6 +7,7 @@ Lauf: 49478638117 · Commit: 93d1800f96826c45bede84d017df12b3406796c7 · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 31[2mms[22m[39m
 [90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mlegt eine Notiz erst an, wenn eine Überschrift dasteht
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
@@ -21,16 +22,15 @@ Lauf: 49478638117 · Commit: 93d1800f96826c45bede84d017df12b3406796c7 · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 19[2mms[22m[39m
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 56[2mms[22m[39m
- [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 153[2mms[22m[39m
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 113[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
  [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
 [2m      Tests [22m [1m[32m70 passed[39m[22m[90m (70)[39m
-[2m   Start at [22m 06:22:18
-[2m   Duration [22m 6.79s[2m (import 95%, transform 3%, tests 1%)[22m
+[2m   Start at [22m 06:24:19
+[2m   Duration [22m 6.23s[2m (import 95%, transform 4%, tests 1%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -41,6 +41,6 @@ transforming...
 ✓ 4521 modules transformed.
 rendering chunks...
 computing gzip size...
-fertig/meinplaner.html  1,953.74 kB │ gzip: 743.48 kB
+fertig/meinplaner.html  2,032.79 kB │ gzip: 803.41 kB
 
-[32m✓ built in 819ms[39m
+[32m✓ built in 705ms[39m
