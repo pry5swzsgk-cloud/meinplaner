@@ -1,4 +1,4 @@
-Lauf: 49443760198 · Commit: ed57da0464f8ffa82d550deebcfe4ad9d949d2f1 · Ergebnis: success
+Lauf: 49444039384 · Commit: 5b556ed6dbe8518e8523b908f38a83e9b91c6529 · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,13 +7,13 @@ Lauf: 49443760198 · Commit: ed57da0464f8ffa82d550deebcfe4ad9d949d2f1 · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 26[2mms[22m[39m
- [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 24[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
 [2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
-[2m   Start at [22m 02:05:19
-[2m   Duration [22m 2.49s[2m (import 92%, transform 7%, tests 1%)[22m
+[2m   Start at [22m 02:07:22
+[2m   Duration [22m 3.85s[2m (import 94%, transform 5%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -24,6 +24,6 @@ transforming...
 ✓ 4144 modules transformed.
 rendering chunks...
 computing gzip size...
-fertig/meinplaner.html  1,049.14 kB │ gzip: 351.35 kB
+fertig/meinplaner.html  1,049.05 kB │ gzip: 351.23 kB
 
-[32m✓ built in 633ms[39m
+[32m✓ built in 771ms[39m
