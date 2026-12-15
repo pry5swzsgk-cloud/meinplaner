@@ -112,6 +112,7 @@ html {
     linear-gradient(165deg, #a01d60 0%, #84134d 45%, #5e0c38 100%);
   background-attachment: fixed;
   min-height: 100%;
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
 }
 
 body {

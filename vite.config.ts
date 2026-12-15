@@ -17,8 +17,14 @@ function einzelDatei(): Plugin {
 
       for (const [name, teil] of Object.entries(bundle)) {
         if (teil.type === 'chunk') {
-          // „</script“ im Code würde das Skript-Element vorzeitig schließen.
-          const code = teil.code.replace(/<\/script/gi, '<\\/script');
+          const code = teil.code
+            // Vite ersetzt diese Platzhalter für nachgeladene Module erst nach diesem Plugin. In der Einzeldatei gibt es
+            // nichts nachzuladen, also „keine Abhängigkeiten“ (so schreibt es Vite selbst, wenn ein Import keine hat).
+            .replace(PRELOAD, 'void 0')
+            // „</script“ im Code würde das Skript-Element vorzeitig schließen.
+            .replace(/<\/script/gi, '<\\/script');
+          const uebrig = code.match(/__VITE_[A-Z_]+__/);
+          if (uebrig) this.error(`Unersetzter Vite-Platzhalter ${uebrig[0]} in ${name}`);
           const tag = new RegExp(`<script[^>]*src="[^"]*${escape(name)}"[^>]*></script>`);
           if (!tag.test(text)) this.error(`Skript ${name} nicht in index.html gefunden`);
           text = text.replace(tag, () => `<script type="module">${code}</script>`);
@@ -41,6 +47,7 @@ function einzelDatei(): Plugin {
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const PRELOAD = /__VITE_PRELOAD__[a-f0-9]*/g;
 
 export default defineConfig(({ mode }) => {
   const datei = mode === 'datei';
