@@ -1,0 +1,29 @@
+Lauf: 49442696352 · Commit: 6ed811527982b26055ccc09025af5051bccf1bd0 · Ergebnis: success
+
+
+> meinplaner@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
+
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 01:57:56
+[2m   Duration [22m 1.94s[2m (import 92%, transform 7%, tests 1%)[22m
+
+
+> meinplaner@0.1.0 build:datei
+> tsc --noEmit && vite build --mode datei
+
+[36mvite v8.4.3 [32mbuilding client environment for datei...[36m[39m
+transforming...
+✓ 4143 modules transformed.
+rendering chunks...
+computing gzip size...
+fertig/meinplaner.html  1,180.92 kB │ gzip: 455.02 kB
+
+[32m✓ built in 475ms[39m
