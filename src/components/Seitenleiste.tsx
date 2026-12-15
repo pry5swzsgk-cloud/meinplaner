@@ -151,11 +151,19 @@ export function Seitenleiste() {
           </span>
           {tx.navi.backup}
         </button>
-        <button type="button" className="navi navi--klein" onClick={() => setOffen('kalender', true)}>
+        <button
+          type="button"
+          className="navi navi--klein"
+          onClick={() => setOffen('kalender', true)}
+          title={tx.navi.kalenderImport}
+        >
           <span className="navi__kachel" aria-hidden="true">
             <CalendarArrowDown size={16} />
           </span>
-          {tx.navi.kalenderImport}
+          <span className="navi__voll">{tx.navi.kalenderImport}</span>
+          <span className="navi__knapp" aria-hidden="true">
+            {tx.navi.kalenderKurz}
+          </span>
         </button>
         {erlaubnis === 'default' && (
           <button

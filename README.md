@@ -22,6 +22,20 @@ Die App merkt sich die zuletzt geladene Version und startet damit auch ohne Inte
 
 Manifest, App-Symbole und Offline-Speicher liegen in `web/`, die Veröffentlichung macht `.github/workflows/bauen.yml`.
 
+## Termine aus dem iPhone-Kalender übernehmen
+
+Eine Web-App darf den iPhone-Kalender nicht direkt lesen. Deshalb hilft ein Kurzbefehl: Er sucht die Kalenderereignisse, schreibt sie als Text in die Zwischenablage, und meinplaner liest sie ein. Die Anleitung steht in der App unter **Kalender übernehmen → So richtest du den Kurzbefehl ein**, mit Vorlage zum Kopieren. Danach heißt es nur noch: Kurzbefehl starten, meinplaner öffnen, **Aus Zwischenablage**.
+
+meinplaner erkennt dabei selbst:
+
+- **Termin, Aufgabe oder Erinnerung:** Termine ohne Dauer und Titel wie „Erinnerung …“ werden Erinnerungen, Titel wie „… abgeben“, „… bezahlen“ oder „Frist …“ Aufgaben.
+- **Priorität:** „wichtig“ oder „dringend“ im Titel ergibt hoch, „vielleicht“ oder „optional“ niedrig.
+- **Ganztägiges mit Kategorie:** Geburtstage, Feiertage (auch nach dem Kalender „Feiertage in …“), Urlaub und Reisen. Heißt eine eigene Kategorie wie ein iPhone-Kalender, landet alles aus diesem Kalender dort. Termine ab 24 Stunden werden ganztägig.
+
+Vor dem Übernehmen zeigt eine Vorschau alles an. Dort lassen sich ganze Kalender oder einzelne Termine abwählen und Typ oder Kategorie ändern. Beim nächsten Mal erkennt meinplaner schon übernommene Termine wieder: Unveränderte bleiben, geänderte werden aktualisiert, und Termine, die es im Kalender nicht mehr gibt, kann man auf Wunsch entfernen. Erledigt-Haken und selbst geänderte Typen und Kategorien bleiben dabei erhalten. Es ist ein Import in eine Richtung, kein laufender Abgleich: Was du in meinplaner einträgst, kommt nicht ins iPhone.
+
+Vom Mac, aus Google Kalender oder Outlook geht es auch ohne Kurzbefehl: den Kalender als `.ics`-Datei exportieren und mit **Datei wählen** öffnen. Wiederkehrende Termine werden vom 1. Januar des Vorjahres bis Ende des nächsten Jahres aufgefaltet. Der Code dazu steht in `src/lib/kalender/`.
+
 ## Wo die Daten liegen
 
 meinplaner hat keinen Server und kein Konto. Alles steht im `localStorage` des Browsers, in dem du die Datei öffnest. Ein anderer Browser oder ein anderer Rechner sieht diese Daten nicht.

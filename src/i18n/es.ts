@@ -80,6 +80,7 @@ export const es: Texte = {
     kategorien: 'Categorías',
     backup: 'Copia de seguridad',
     kalenderImport: 'Importar calendario',
+    kalenderKurz: 'Calendario',
     benachrichtigungen: 'Notificaciones',
     benachrichtigungenHinweis: 'Mostrar también los recordatorios como notificaciones del navegador',
     sprache: 'Idioma',
@@ -237,7 +238,7 @@ export const es: Texte = {
     uebersprungen: (n: number): string =>
       n === 1 ? 'Se omitió 1 evento sin fecha legible.' : `Se omitieron ${n} eventos sin fecha legible.`,
     stand: (n: { neu: number; geaendert: number; vorhanden: number }): string =>
-      [`${n.neu} ${n.neu === 1 ? 'nuevo' : 'nuevos'}`, n.geaendert ? `${n.geaendert} ${n.geaendert === 1 ? 'cambiado' : 'cambiados'}` : '', n.vorhanden ? `${n.vorhanden} ya en el plan` : '']
+      [n.neu ? `${n.neu} ${n.neu === 1 ? 'nuevo' : 'nuevos'}` : '', n.geaendert ? `${n.geaendert} ${n.geaendert === 1 ? 'cambiado' : 'cambiados'}` : '', n.vorhanden ? `${n.vorhanden} ya en el plan` : '']
         .filter(Boolean)
         .join(' · '),
     kalender: 'Calendarios',
@@ -255,11 +256,12 @@ export const es: Texte = {
       n === 1
         ? '1 entrada importada antes ya no está en su calendario.'
         : `${n} entradas importadas antes ya no están en su calendario.`,
-    entfernen: 'Quitarlas también de meinplaner',
+    entfernen: (n: number): string => (n === 1 ? 'Quitarla también de meinplaner' : 'Quitarlas también de meinplaner'),
     los: (n: number): string => (n === 1 ? 'Importar 1 entrada' : `Importar ${n} entradas`),
+    nurEntfernen: (n: number): string => (n === 1 ? 'Quitar 1 entrada' : `Quitar ${n} entradas`),
     nichtsNeues: 'Todo está ya en el plan.',
     fertig: (n: { neu: number; geaendert: number; entfernt: number }): string =>
-      `Importado: ${[`${n.neu} ${n.neu === 1 ? 'nueva' : 'nuevas'}`, n.geaendert ? `${n.geaendert} ${n.geaendert === 1 ? 'actualizada' : 'actualizadas'}` : '', n.entfernt ? `${n.entfernt} ${n.entfernt === 1 ? 'quitada' : 'quitadas'}` : '']
+      `Importado: ${[n.neu ? `${n.neu} ${n.neu === 1 ? 'nueva' : 'nuevas'}` : '', n.geaendert ? `${n.geaendert} ${n.geaendert === 1 ? 'actualizada' : 'actualizadas'}` : '', n.entfernt ? `${n.entfernt} ${n.entfernt === 1 ? 'quitada' : 'quitadas'}` : '']
         .filter(Boolean)
         .join(', ')}.`,
     anleitung: 'Cómo configurar el atajo (una vez)',

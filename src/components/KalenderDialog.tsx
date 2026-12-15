@@ -16,9 +16,10 @@ const TYPEN: EintragTyp[] = ['termin', 'aufgabe', 'erinnerung'];
 type Meldung = { text: string; fehler?: boolean };
 type Wahl = { typ?: EintragTyp; kategorieId?: string };
 
+/** Tage eines ganztägigen Eintrags; bei Uhrzeit nur der erste Tag, der Eintrag steht dort. */
 const zeitraum = (v: Vorschlag) => {
   const { von, bis } = v.termin;
-  if (bis === von) return formatKurz(von);
+  if (bis === von || !v.ganztags) return formatKurz(von);
   return `${von.slice(0, 4) === bis.slice(0, 4) ? formatTagMonat(von) : formatKurz(von)}–${formatKurz(bis)}`;
 };
 
@@ -161,7 +162,7 @@ export function KalenderDialog() {
           <>
             <span className="abstand" />
             <button type="button" className="knopf knopf--haupt" disabled={anzahl === 0} onClick={los}>
-              {tu.los(anzahl)}
+              {gewaehlt.length === 0 && entfernen ? tu.nurEntfernen(entfallenZahl) : tu.los(gewaehlt.length)}
             </button>
           </>
         ) : undefined
@@ -258,11 +259,7 @@ export function KalenderDialog() {
                   const v = mit(roh);
                   const an = !abwahl.has(v.schluessel);
                   const farbe = kategorien.find((k) => k.id === v.kategorieId)?.farbe;
-                  const zeit = v.ganztags
-                    ? tu.ganztags
-                    : v.termin.ende && v.termin.bis === v.termin.von
-                      ? `${v.termin.start}–${v.termin.ende}`
-                      : v.termin.start;
+                  const zeit = v.ganztags ? tu.ganztags : v.termin.ende ? `${v.termin.start}–${v.termin.ende}` : v.termin.start;
                   return (
                     <li key={v.schluessel} className={`kal-zeile${an ? '' : ' kal-zeile--aus'}`}>
                       <input
@@ -272,9 +269,7 @@ export function KalenderDialog() {
                         onChange={(e) => umschalten([v.schluessel], e.target.checked)}
                       />
                       <span className="kal-zeile__zeit">
-                        {zeitraum(v)}
-                        <br />
-                        {zeit}
+                        {zeitraum(v)} <span className="kal-zeile__uhr">{zeit}</span>
                       </span>
                       <span className="kal-zeile__text">
                         <span className="kal-zeile__titel">{v.termin.titel}</span>
@@ -329,7 +324,7 @@ export function KalenderDialog() {
               <p>{tu.entfallen(entfallenZahl)}</p>
               <label>
                 <input type="checkbox" checked={entfernen} onChange={(e) => setEntfernen(e.target.checked)} />
-                {tu.entfernen}
+                {tu.entfernen(entfallenZahl)}
               </label>
             </div>
           )}

@@ -80,6 +80,7 @@ export const en: Texte = {
     kategorien: 'Categories',
     backup: 'Backup',
     kalenderImport: 'Import calendar',
+    kalenderKurz: 'Calendar',
     benachrichtigungen: 'Notifications',
     benachrichtigungenHinweis: 'Also show reminders as browser notifications',
     sprache: 'Language',
@@ -237,7 +238,7 @@ export const en: Texte = {
     uebersprungen: (n: number): string =>
       n === 1 ? '1 event without a readable date was skipped.' : `${n} events without a readable date were skipped.`,
     stand: (n: { neu: number; geaendert: number; vorhanden: number }): string =>
-      [`${n.neu} new`, n.geaendert ? `${n.geaendert} changed` : '', n.vorhanden ? `${n.vorhanden} already in the planner` : '']
+      [n.neu ? `${n.neu} new` : '', n.geaendert ? `${n.geaendert} changed` : '', n.vorhanden ? `${n.vorhanden} already in the planner` : '']
         .filter(Boolean)
         .join(' · '),
     kalender: 'Calendars',
@@ -255,11 +256,12 @@ export const en: Texte = {
       n === 1
         ? '1 previously imported entry is no longer in its calendar.'
         : `${n} previously imported entries are no longer in their calendar.`,
-    entfernen: 'Remove them from meinplaner too',
+    entfernen: (n: number): string => (n === 1 ? 'Remove it from meinplaner too' : 'Remove them from meinplaner too'),
     los: (n: number): string => (n === 1 ? 'Import 1 entry' : `Import ${n} entries`),
+    nurEntfernen: (n: number): string => (n === 1 ? 'Remove 1 entry' : `Remove ${n} entries`),
     nichtsNeues: 'Everything is already in the planner.',
     fertig: (n: { neu: number; geaendert: number; entfernt: number }): string =>
-      `Imported: ${[`${n.neu} new`, n.geaendert ? `${n.geaendert} updated` : '', n.entfernt ? `${n.entfernt} removed` : '']
+      `Imported: ${[n.neu ? `${n.neu} new` : '', n.geaendert ? `${n.geaendert} updated` : '', n.entfernt ? `${n.entfernt} removed` : '']
         .filter(Boolean)
         .join(', ')}.`,
     anleitung: 'How to set up the shortcut (once)',

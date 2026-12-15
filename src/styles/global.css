@@ -367,6 +367,11 @@ textarea {
   display: none;
 }
 
+/* „Kalender“ statt „Kalender übernehmen“, sobald die Seitenleiste oben quer liegt, siehe unten */
+.navi__knapp {
+  display: none;
+}
+
 .navi--klein .navi__kachel {
   width: 30px;
   height: 30px;
@@ -2654,6 +2659,7 @@ input[type='time'] {
   gap: var(--a-2);
 }
 
+/* Ganze Kalender an- und abwählen. Abgewählt: durchgestrichen, damit der Zustand nicht nur an der Farbe hängt. */
 .kal-kalender button {
   border: 0;
   border-radius: 999px;
@@ -2661,21 +2667,26 @@ input[type='time'] {
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--tinte-2);
-  background: var(--flaeche-2);
-  box-shadow: inset 0 0 0 1px var(--linie-stark);
+  color: var(--tinte-3);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--linie);
+  text-decoration: line-through;
   cursor: pointer;
   transition:
     background-color var(--t-schnell) var(--ease-out),
     color var(--t-schnell) var(--ease-out);
 }
 .kal-kalender button:hover {
-  background: var(--flaeche-3);
+  background: var(--flaeche-2);
 }
 .kal-kalender button[aria-pressed='true'] {
-  background: #fff;
-  color: var(--tinte-dunkel);
-  box-shadow: none;
+  color: var(--tinte);
+  background: var(--flaeche-2);
+  box-shadow: inset 0 0 0 1px var(--linie-stark);
+  text-decoration: none;
+}
+.kal-kalender button[aria-pressed='true']:hover {
+  background: var(--flaeche-3);
 }
 .kal-kalender__zahl {
   font-variant-numeric: tabular-nums;
@@ -2721,6 +2732,9 @@ input[type='time'] {
   line-height: 1.35;
   color: var(--tinte-2);
   font-variant-numeric: tabular-nums;
+}
+.kal-zeile__uhr {
+  display: block;
 }
 .kal-zeile__text {
   grid-area: text;
@@ -2830,6 +2844,19 @@ input[type='time'] {
       'wahl text'
       'wahl art';
     row-gap: 4px;
+  }
+  .kal-zeile > input {
+    align-self: start;
+    margin-top: 1px;
+  }
+  .kal-zeile__uhr {
+    display: inline;
+  }
+  .kal-zeile__uhr::before {
+    content: '· ';
+  }
+  .kal-zeile__wahl {
+    margin-top: 4px;
   }
   .modal__fuss {
     padding-inline: var(--a-5);
@@ -4153,6 +4180,20 @@ input[type='time'] {
     margin-left: auto;
     flex-direction: row;
     align-items: center;
+  }
+  .navi--klein {
+    white-space: nowrap;
+  }
+  .navi__voll {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .navi__knapp {
+    display: inline;
   }
   .thema-wahl {
     margin-bottom: 0;

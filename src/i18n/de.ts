@@ -84,6 +84,7 @@ export const de = {
     kategorien: 'Kategorien',
     backup: 'Backup',
     kalenderImport: 'Kalender übernehmen',
+    kalenderKurz: 'Kalender',
     benachrichtigungen: 'Benachrichtigungen',
     benachrichtigungenHinweis: 'Erinnerungen auch als Browser-Benachrichtigung zeigen',
     sprache: 'Sprache',
@@ -241,7 +242,7 @@ export const de = {
     uebersprungen: (n: number): string =>
       n === 1 ? '1 Termin ohne lesbares Datum wurde übersprungen.' : `${n} Termine ohne lesbares Datum wurden übersprungen.`,
     stand: (n: { neu: number; geaendert: number; vorhanden: number }): string =>
-      [`${n.neu} neu`, n.geaendert ? `${n.geaendert} geändert` : '', n.vorhanden ? `${n.vorhanden} schon im Planer` : '']
+      [n.neu ? `${n.neu} neu` : '', n.geaendert ? `${n.geaendert} geändert` : '', n.vorhanden ? `${n.vorhanden} schon im Planer` : '']
         .filter(Boolean)
         .join(' · '),
     kalender: 'Kalender',
@@ -259,11 +260,12 @@ export const de = {
       n === 1
         ? '1 früher übernommener Eintrag steht nicht mehr in seinem Kalender.'
         : `${n} früher übernommene Einträge stehen nicht mehr in ihrem Kalender.`,
-    entfernen: 'Auch aus meinplaner entfernen',
+    entfernen: (_n: number): string => 'Auch aus meinplaner entfernen',
     los: (n: number): string => (n === 1 ? '1 Eintrag übernehmen' : `${n} Einträge übernehmen`),
+    nurEntfernen: (n: number): string => (n === 1 ? '1 Eintrag entfernen' : `${n} Einträge entfernen`),
     nichtsNeues: 'Alles ist schon im Planer.',
     fertig: (n: { neu: number; geaendert: number; entfernt: number }): string =>
-      `Übernommen: ${[`${n.neu} neu`, n.geaendert ? `${n.geaendert} aktualisiert` : '', n.entfernt ? `${n.entfernt} entfernt` : '']
+      `Übernommen: ${[n.neu ? `${n.neu} neu` : '', n.geaendert ? `${n.geaendert} aktualisiert` : '', n.entfernt ? `${n.entfernt} entfernt` : '']
         .filter(Boolean)
         .join(', ')}.`,
     anleitung: 'So richtest du den Kurzbefehl ein (einmalig)',
