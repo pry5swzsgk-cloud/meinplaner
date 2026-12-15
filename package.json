@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@fontsource-variable/doto": "^5.3.1",
     "@fontsource-variable/outfit": "^5.3.1",
     "date-fns": "^4.4.0",

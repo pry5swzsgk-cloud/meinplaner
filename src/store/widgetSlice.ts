@@ -24,14 +24,19 @@ export interface WidgetSlice {
   ziele: Ziel[];
   wasser: WasserDaten;
   buch: BuchDaten | null;
-  todoHinzufuegen: (d: { titel: string; frist?: Datum; prioritaet: Prioritaet }) => void;
+  /** Gibt die neue Id zurück (Planny braucht sie zum Rückgängigmachen). */
+  todoHinzufuegen: (d: { titel: string; frist?: Datum; prioritaet: Prioritaet }) => string;
   todoAendern: (id: string, patch: Partial<Todo>) => void;
   todoUmschalten: (id: string) => void;
   todoLoeschen: (id: string) => void;
+  /** Legt ein gelöschtes To-do unverändert wieder an (Plannys Rückgängig). */
+  todoEinfuegen: (t: Todo) => void;
   setNaechstes: (id: string | null) => void;
-  zielHinzufuegen: (d: { titel: string; frist?: Datum }) => void;
+  zielHinzufuegen: (d: { titel: string; frist?: Datum }) => string;
+  zielAendern: (id: string, patch: Partial<Ziel>) => void;
   zielUmschalten: (id: string) => void;
   zielLoeschen: (id: string) => void;
+  zielEinfuegen: (z: Ziel) => void;
   setWasserBedarf: (liter: number) => void;
   glasTrinken: (heute: Datum) => void;
   glasZurueck: (heute: Datum) => void;
@@ -47,10 +52,13 @@ export const widgetSlice: SliceCreator<WidgetSlice> = (set, get) => ({
   wasser: { bedarfMl: null, getrunkenMl: {} },
   buch: null,
 
-  todoHinzufuegen: (d) =>
+  todoHinzufuegen: (d) => {
+    const id = neueId();
     set((s) => ({
-      todos: [...s.todos, { id: neueId(), titel: d.titel, frist: d.frist, prioritaet: d.prioritaet, erledigt: false, erstellt: Date.now() }],
-    })),
+      todos: [...s.todos, { id, titel: d.titel, frist: d.frist, prioritaet: d.prioritaet, erledigt: false, erstellt: Date.now() }],
+    }));
+    return id;
+  },
   todoAendern: (id, patch) => set((s) => ({ todos: s.todos.map((t) => (t.id === id ? { ...t, ...patch } : t)) })),
   todoUmschalten: (id) =>
     set((s) => {
@@ -63,11 +71,18 @@ export const widgetSlice: SliceCreator<WidgetSlice> = (set, get) => ({
       todos: s.todos.filter((t) => t.id !== id),
       naechstesTodoId: s.naechstesTodoId === id ? null : s.naechstesTodoId,
     })),
+  todoEinfuegen: (t) => set((s) => ({ todos: s.todos.some((x) => x.id === t.id) ? s.todos : [...s.todos, t] })),
   setNaechstes: (naechstesTodoId) => set({ naechstesTodoId }),
 
-  zielHinzufuegen: (d) => set((s) => ({ ziele: [...s.ziele, { id: neueId(), titel: d.titel, frist: d.frist, erreicht: false }] })),
+  zielHinzufuegen: (d) => {
+    const id = neueId();
+    set((s) => ({ ziele: [...s.ziele, { id, titel: d.titel, frist: d.frist, erreicht: false }] }));
+    return id;
+  },
+  zielAendern: (id, patch) => set((s) => ({ ziele: s.ziele.map((z) => (z.id === id ? { ...z, ...patch } : z)) })),
   zielUmschalten: (id) => set((s) => ({ ziele: s.ziele.map((z) => (z.id === id ? { ...z, erreicht: !z.erreicht } : z)) })),
   zielLoeschen: (id) => set((s) => ({ ziele: s.ziele.filter((z) => z.id !== id) })),
+  zielEinfuegen: (z) => set((s) => ({ ziele: s.ziele.some((x) => x.id === z.id) ? s.ziele : [...s.ziele, z] })),
 
   setWasserBedarf: (liter) =>
     set((s) => ({ wasser: { ...s.wasser, bedarfMl: Math.round(liter * 1000) } })),
