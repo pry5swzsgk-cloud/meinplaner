@@ -1567,6 +1567,150 @@ input[type='time'] {
   color-scheme: dark;
 }
 
+/* Aufgeklappte Auswahllisten: dichtes Glas statt der Systemliste. Browser mit anpassbarem <select>
+   (Chrome und Edge ab Version 135) bekommen die Glasliste, alle anderen behalten die Systemliste von oben. */
+@supports (appearance: base-select) {
+  select,
+  .prio-wahl {
+    appearance: base-select;
+  }
+
+  select {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  /* Schmaler Winkel rechts wie bei „Erledigt“, dreht sich beim Öffnen; die Prioritäts-Pill bleibt ohne Pfeil */
+  select::picker-icon {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-inline: auto 4px;
+    border-right: 2px solid var(--tinte-2);
+    border-bottom: 2px solid var(--tinte-2);
+    rotate: 45deg;
+    translate: 0 -2px;
+    transition:
+      rotate var(--t-normal) var(--ease-out),
+      translate var(--t-normal) var(--ease-out);
+  }
+
+  select:open::picker-icon {
+    rotate: 225deg;
+    translate: 0 2px;
+  }
+
+  .prio-wahl::picker-icon {
+    display: none;
+  }
+
+  ::picker(select) {
+    appearance: base-select;
+    border: 0;
+    border-radius: 24px;
+    padding: 6px;
+    margin-block: 6px;
+    max-block-size: min(320px, 50vh);
+    overflow-y: auto;
+    background: var(--glas-dicht);
+    color: var(--tinte);
+    box-shadow: var(--schatten-dialog);
+    opacity: 0;
+    translate: 0 -4px;
+    transition:
+      opacity 140ms var(--ease-out),
+      translate 140ms var(--ease-out),
+      overlay 140ms allow-discrete,
+      display 140ms allow-discrete;
+  }
+
+  ::picker(select):popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    ::picker(select):popover-open {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tinte);
+    font-size: 0.92rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--t-schnell) var(--ease-out);
+  }
+
+  select option + option {
+    margin-top: 2px;
+  }
+
+  select option:hover,
+  select option:focus-visible {
+    background: rgb(255 255 255 / 0.12);
+    outline: none;
+  }
+
+  /* Gewählt: weiße Pill wie beim Umschalter, deshalb ohne eigenes Häkchen */
+  select option:checked {
+    background: #fff;
+    color: var(--tinte-dunkel);
+    font-weight: 600;
+  }
+
+  select option::checkmark {
+    display: none;
+  }
+
+  select option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Prioritäten mit Farbpunkt davor */
+  .prio-option::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--prio);
+  }
+
+  .prio-option:checked::before {
+    box-shadow: 0 0 0 1.5px rgb(107 15 63 / 0.35);
+  }
+
+  .prio-option--1 {
+    --prio: var(--hoch);
+  }
+  .prio-option--2 {
+    --prio: var(--mittel);
+  }
+  .prio-option--3 {
+    --prio: var(--niedrig);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::picker(select),
+    select::picker-icon {
+      transition: none;
+    }
+  }
+}
+
 .todo-form .knopf,
 .ziel-form .knopf {
   padding: 9px 14px;

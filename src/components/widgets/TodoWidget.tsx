@@ -4,8 +4,8 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { fristText } from '../../lib/datum';
 import { sortiereTodos } from '../../lib/sortierung';
 import { usePlaner } from '../../store';
-import { PRIORITAETEN, type Datum, type Prioritaet, type Todo } from '../../store/typen';
-import { PrioWahl } from '../ui/Auswahl';
+import type { Datum, Prioritaet, Todo } from '../../store/typen';
+import { PrioOptionen, PrioWahl } from '../ui/Auswahl';
 import { austreten, EASE_OUT } from '../ui/bewegung';
 import { WidgetKopf } from './WidgetKopf';
 
@@ -39,11 +39,7 @@ export function TodoWidget({ heute }: { heute: Datum }) {
         <input value={titel} onChange={(e) => setTitel(e.target.value)} placeholder="Neues To-Do" aria-label="Titel des To-Dos" maxLength={120} />
         <input type="date" value={frist} onChange={(e) => setFrist(e.target.value)} aria-label="Frist (optional)" title="Frist (optional)" />
         <select value={prioritaet} onChange={(e) => setPrioritaet(Number(e.target.value) as Prioritaet)} aria-label="Priorität">
-          {PRIORITAETEN.map((p) => (
-            <option key={p.wert} value={p.wert}>
-              {p.name}
-            </option>
-          ))}
+          <PrioOptionen />
         </select>
         <button type="submit" className="icon-knopf icon-knopf--voll icon-knopf--feld" disabled={!titel.trim()} aria-label="To-Do hinzufügen">
           <Plus size={18} aria-hidden="true" />

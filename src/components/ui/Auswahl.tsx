@@ -34,13 +34,18 @@ export function PrioWahl({ wert, onChange, titel }: { wert: Prioritaet; onChange
       aria-label={`Priorität von „${titel}“`}
       onChange={(e) => onChange(Number(e.target.value) as Prioritaet)}
     >
-      {PRIORITAETEN.map((p) => (
-        <option key={p.wert} value={p.wert}>
-          {p.name}
-        </option>
-      ))}
+      <PrioOptionen />
     </select>
   );
+}
+
+/** Die drei Prioritäten als Optionen; in der aufgeklappten Glasliste mit farbigem Punkt davor. */
+export function PrioOptionen() {
+  return PRIORITAETEN.map((p) => (
+    <option key={p.wert} value={p.wert} className={`prio-option prio-option--${p.wert}`}>
+      {p.name}
+    </option>
+  ));
 }
 
 export function PrioPunkt({ wert }: { wert: Prioritaet }) {
