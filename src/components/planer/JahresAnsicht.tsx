@@ -26,6 +26,8 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
   const jahr = jahrVon(datum);
 
   const eintraege = useMemo(() => alleEintraege.filter((e) => jahrVon(e.datum) === jahr), [alleEintraege, jahr]);
+  const alleTodos = usePlaner((s) => s.todos);
+  const todos = useMemo(() => alleTodos.filter((t) => t.frist && jahrVon(t.frist) === jahr), [alleTodos, jahr]);
 
   /** Alles, was ein Tag im Jahresraster zeigen muss, einmal vorberechnet. */
   const info = useMemo(() => {
@@ -39,6 +41,7 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
       return i;
     };
     for (const e of eintraege) hole(e.datum).anzahl++;
+    for (const t of todos) hole(t.frist!).anzahl++;
     for (const g of ganztags) {
       if (jahrVon(g.bis) < jahr || jahrVon(g.von) > jahr) continue;
       const tage = tageZwischen(g.von, g.bis);
@@ -52,7 +55,7 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
     }
     for (const z of ziele) if (z.frist && jahrVon(z.frist) === jahr) hole(z.frist).ziele.push(z.titel);
     return m;
-  }, [eintraege, ganztags, kategorien, ziele, jahr]);
+  }, [eintraege, todos, ganztags, kategorien, ziele, jahr]);
 
   const genutzteKategorien = kategorien.filter((k) =>
     ganztags.some((g) => g.kategorieId === k.id && jahrVon(g.von) <= jahr && jahrVon(g.bis) >= jahr),
@@ -140,6 +143,7 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
       <EintragsListe
         titel={`Jahresliste ${jahr}`}
         eintraege={eintraege}
+        todos={todos}
         mitDatum
         nachMonat
         leerText="In diesem Jahr ist noch nichts geplant. Klick auf einen Tag, um ihn zu öffnen."

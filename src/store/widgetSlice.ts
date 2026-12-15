@@ -1,5 +1,6 @@
 import { neueAnpassung } from '../lib/buch';
 import { plusTage } from '../lib/datum';
+import { fristenHochstufen } from '../lib/sortierung';
 import { neueId } from '../lib/id';
 import { nachGlas, vorGlas } from '../lib/wasser';
 import type { SliceCreator } from './planerSlice';
@@ -27,6 +28,8 @@ export interface WidgetSlice {
   /** Gibt die neue Id zurück (Planny braucht sie zum Rückgängigmachen). */
   todoHinzufuegen: (d: { titel: string; frist?: Datum; prioritaet: Prioritaet }) => string;
   todoAendern: (id: string, patch: Partial<Todo>) => void;
+  /** Stuft fällige To-dos eine Stufe hoch (siehe fristenHochstufen) und gibt die hochgestuften zurück. */
+  fristenPruefen: (heute: Datum) => Todo[];
   todoUmschalten: (id: string) => void;
   todoLoeschen: (id: string) => void;
   /** Legt ein gelöschtes To-do unverändert wieder an (Plannys Rückgängig). */
@@ -59,7 +62,18 @@ export const widgetSlice: SliceCreator<WidgetSlice> = (set, get) => ({
     }));
     return id;
   },
-  todoAendern: (id, patch) => set((s) => ({ todos: s.todos.map((t) => (t.id === id ? { ...t, ...patch } : t)) })),
+  // Eine neue Frist bekommt ihr eigenes Hochstufen am neuen Fristtag.
+  todoAendern: (id, patch) =>
+    set((s) => ({
+      todos: s.todos.map((t) =>
+        t.id !== id ? t : { ...t, ...patch, hochgestuft: 'frist' in patch && patch.frist !== t.frist ? undefined : (patch.hochgestuft ?? t.hochgestuft) },
+      ),
+    })),
+  fristenPruefen: (heute) => {
+    const { todos, hochgestuft } = fristenHochstufen(get().todos, heute);
+    if (todos.some((t, i) => t !== get().todos[i])) set({ todos });
+    return hochgestuft;
+  },
   todoUmschalten: (id) =>
     set((s) => {
       const todos = s.todos.map((t) => (t.id === id ? { ...t, erledigt: !t.erledigt } : t));

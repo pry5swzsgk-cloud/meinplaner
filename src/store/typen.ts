@@ -43,6 +43,8 @@ export interface Todo {
   prioritaet: Prioritaet;
   erledigt: boolean;
   erstellt: number;
+  /** Am Fälligkeitstag schon einmal eine Stufe hochgesetzt. Eine neue Frist setzt das zurück. */
+  hochgestuft?: boolean;
 }
 
 export interface Ziel {

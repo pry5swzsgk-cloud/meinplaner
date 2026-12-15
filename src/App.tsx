@@ -14,11 +14,13 @@ import { SpeicherHinweis } from './components/SpeicherHinweis';
 import { Toasts } from './components/Toasts';
 import { WidgetRaster } from './components/widgets/WidgetRaster';
 import { useErinnerungen } from './hooks/useErinnerungen';
+import { useFristen } from './hooks/useFristen';
 import { useThemaAnwenden } from './hooks/thema';
 import { usePlaner } from './store';
 
 export default function App() {
   useErinnerungen();
+  useFristen();
   useThemaAnwenden();
   const bereich = usePlaner((s) => s.bereich);
   return (

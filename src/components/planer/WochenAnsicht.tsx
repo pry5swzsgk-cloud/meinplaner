@@ -19,6 +19,8 @@ export function WochenAnsicht({ heute }: { heute: Datum }) {
   const von = tage[0];
   const bis = tage[6];
   const eintraege = useMemo(() => alleEintraege.filter((e) => imBereich(e.datum, von, bis)), [alleEintraege, von, bis]);
+  const alleTodos = usePlaner((s) => s.todos);
+  const todos = useMemo(() => alleTodos.filter((t) => t.frist && imBereich(t.frist, von, bis)), [alleTodos, von, bis]);
   const balken = useMemo(() => wochenBalken(ganztags, tage), [ganztags, tage]);
   const zeilen = balken.reduce((m, b) => Math.max(m, b.zeile + 1), 0);
   const wochenZiele = ziele.filter((z) => z.frist && imBereich(z.frist, von, bis));
@@ -72,6 +74,7 @@ export function WochenAnsicht({ heute }: { heute: Datum }) {
       <EintragsListe
         titel="Wochenliste"
         eintraege={eintraege}
+        todos={todos}
         mitDatum
         leerText="In dieser Woche ist noch nichts geplant. Klick ins Raster, um einen Eintrag anzulegen."
       />

@@ -7,8 +7,13 @@ import type { Datum } from '../../store/typen';
 export function Wochenleiste({ datum, heute }: { datum: Datum; heute: Datum }) {
   const setDatum = usePlaner((s) => s.setDatum);
   const eintraege = usePlaner((s) => s.eintraege);
+  const todos = usePlaner((s) => s.todos);
   const tage = useMemo(() => wochenTage(datum), [datum]);
-  const mitEintrag = useMemo(() => new Set(eintraege.map((e) => e.datum)), [eintraege]);
+  // Auch Tage, an denen nur ein To-do fällig ist, bekommen ihren Punkt.
+  const mitEintrag = useMemo(
+    () => new Set([...eintraege.map((e) => e.datum), ...todos.flatMap((t) => (t.frist ? [t.frist] : []))]),
+    [eintraege, todos],
+  );
 
   return (
     <div className="wochenleiste" role="group" aria-label="Tag dieser Woche wählen">

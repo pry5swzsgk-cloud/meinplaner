@@ -1,4 +1,4 @@
-import { ListChecks, Plus, Star, Trash2 } from 'lucide-react';
+import { ArrowUp, ListChecks, Plus, Star, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { fristText } from '../../lib/datum';
@@ -92,6 +92,12 @@ function TodoZeile({ todo, heute, naechstes }: { todo: Todo; heute: Datum; naech
         <span className="todo__meta">
           {naechstes && <span className="todo__als-naechstes">Als Nächstes</span>}
           {frist && <span className={`frist${frist.ueberfaellig && !todo.erledigt ? ' frist--ueber' : ''}`}>{frist.text}</span>}
+          {todo.hochgestuft && !todo.erledigt && (
+            <span className="todo__hoch" title="Am Fristtag eine Stufe hochgestuft">
+              <ArrowUp size={12} aria-hidden="true" />
+              <span className="sr-only">hochgestuft</span>
+            </span>
+          )}
         </span>
       </span>
       {!todo.erledigt && (

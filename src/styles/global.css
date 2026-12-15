@@ -1248,6 +1248,24 @@ textarea {
   align-items: baseline;
 }
 
+/* To-do am Fristtag: „Frist“ statt Uhrzeit, ein kleiner Pfeil, wenn es am Fristtag hochgestuft wurde */
+.listen-eintrag__frist {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.listen-eintrag__hoch,
+.todo__hoch {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.18);
+  color: var(--tinte);
+}
+
 .listen-eintrag__zeit .textknopf {
   font-weight: 600;
   font-size: 0.9rem;

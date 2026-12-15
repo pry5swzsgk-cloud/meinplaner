@@ -4,7 +4,7 @@ import { buchStand, neueAnpassung } from './buch';
 import { bereichFuer, fristText, formatWoche, monatsRaster, plusTage, verschiebe, wochenTage } from './datum';
 import { gewichtsVerlauf, steigerung, workoutStatistik } from './gym';
 import { verteileSpalten, wochenBalken } from './layout';
-import { sortiereEintraege, sortiereTodos } from './sortierung';
+import { fristenHochstufen, listenZeilen, sortiereEintraege, sortiereTodos, sortiereZeilen } from './sortierung';
 import { nachGlas, vorGlas, wasserStand } from './wasser';
 
 const eintrag = (id: string, datum: string, start: string, prioritaet: 1 | 2 | 3): Eintrag => ({
@@ -73,6 +73,43 @@ describe('Sortierung', () => {
     const todo = (id: string, frist?: string): Todo => ({ id, titel: id, frist, prioritaet: 2, erledigt: false, erstellt: 0 });
     const todos = [todo('ohne'), todo('spaet', '2026-12-30'), todo('frueh', '2026-12-16'), todo('next', '2027-01-10')];
     expect(sortiereTodos(todos, 'next').map((t) => t.id)).toEqual(['next', 'frueh', 'spaet', 'ohne']);
+  });
+
+  it('Listen: To-dos stehen an ihrem Fristtag, vor den Terminen des Tages', () => {
+    const todo = (id: string, frist: string | undefined, prioritaet: 1 | 2 | 3): Todo => ({ id, titel: id, frist, prioritaet, erledigt: false, erstellt: 0 });
+    const zeilen = listenZeilen(liste, [todo('steuer', '2026-12-15', 2), todo('ohne', undefined, 1)]);
+    expect(zeilen.map((z) => z.id)).not.toContain('ohne');
+    expect(sortiereZeilen(zeilen, 'zeit').map((z) => z.id)).toEqual(['c', 'steuer', 'a', 'b']);
+    expect(sortiereZeilen(zeilen, 'prioritaet').map((z) => z.id)).toEqual(['b', 'c', 'steuer', 'a']);
+  });
+});
+
+describe('Fristen', () => {
+  const am = (tag: number) => new Date(2026, 11, tag, 10).getTime();
+  const todo = (p: Partial<Todo>): Todo => ({ id: 't', titel: 'Steuer', frist: '2026-12-16', prioritaet: 3, erledigt: false, erstellt: am(14), ...p });
+
+  it('stuft am Fristtag eine Stufe hoch, vorher nicht', () => {
+    expect(fristenHochstufen([todo({})], '2026-12-15').hochgestuft).toHaveLength(0);
+    const { todos, hochgestuft } = fristenHochstufen([todo({})], '2026-12-16');
+    expect(todos[0]).toMatchObject({ prioritaet: 2, hochgestuft: true });
+    expect(hochgestuft.map((t) => t.prioritaet)).toEqual([2]);
+  });
+
+  it('nur einmal, auch wenn die Frist schon vorbei ist', () => {
+    const einmal = fristenHochstufen([todo({ prioritaet: 2 })], '2026-12-20').todos;
+    expect(einmal[0].prioritaet).toBe(1);
+    const zweimal = fristenHochstufen(einmal, '2026-12-21');
+    expect(zweimal.todos[0].prioritaet).toBe(1);
+    expect(zweimal.hochgestuft).toHaveLength(0);
+  });
+
+  it('lässt Erledigtes, Hohes und am Fristtag Angelegtes in Ruhe', () => {
+    const r = fristenHochstufen(
+      [todo({ id: 'e', erledigt: true }), todo({ id: 'h', prioritaet: 1 }), todo({ id: 'neu', erstellt: am(16) }), todo({ id: 'o', frist: undefined })],
+      '2026-12-16',
+    );
+    expect(r.hochgestuft).toHaveLength(0);
+    expect(r.todos.map((t) => t.prioritaet)).toEqual([3, 1, 3, 3]);
   });
 });
 
