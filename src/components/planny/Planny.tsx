@@ -55,6 +55,8 @@ export function Planny() {
   const feld = useRef<HTMLInputElement>(null);
   const startKnopf = useRef<HTMLButtonElement>(null);
   const ende = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const zurueckKnopf = useRef<HTMLButtonElement>(null);
 
   const mitClaude = claudeAn && Boolean(schluessel);
 
@@ -63,8 +65,27 @@ export function Planny() {
   }, [nachrichten, entwurfText, offen, einstellungenOffen]);
 
   useEffect(() => {
-    if (offen && !einstellungenOffen) feld.current?.focus();
+    if (!offen) return;
+    if (einstellungenOffen) zurueckKnopf.current?.focus();
+    else feld.current?.focus();
   }, [offen, einstellungenOffen]);
+
+  // Escape schließt die Einstellungen bzw. Planny, auch wenn der zuletzt geklickte Knopf schon weg ist.
+  // Liegt der Fokus in einem anderen Dialog, gehört Escape diesem.
+  useEffect(() => {
+    if (!offen) return;
+    const taste = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+      const aktiv = document.activeElement;
+      if (aktiv && aktiv !== document.body && !panel.current?.contains(aktiv)) return;
+      e.preventDefault();
+      if (einstellungenOffen) setEinstellungenOffen(false);
+      else schliessen();
+    };
+    document.addEventListener('keydown', taste);
+    return () => document.removeEventListener('keydown', taste);
+  });
 
   // Ein neuer Schlüssel oder ein ausgeschaltetes Claude beginnt ein frisches Claude-Gespräch.
   useEffect(() => {
@@ -217,23 +238,17 @@ export function Planny() {
       <AnimatePresence>
         {offen && (
           <motion.section
+            ref={panel}
             className="planny"
             role="dialog"
             aria-label="Planny"
             initial={{ opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.2, ease: EASE_OUT } }}
             exit={{ opacity: 0, y: 6, scale: 0.98, transition: { duration: 0.12, ease: EASE_IN } }}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') {
-                e.stopPropagation();
-                if (einstellungenOffen) setEinstellungenOffen(false);
-                else schliessen();
-              }
-            }}
           >
             <header className="planny__kopf">
               {einstellungenOffen && (
-                <button type="button" className="icon-knopf" aria-label="Zurück zum Chat" onClick={() => setEinstellungenOffen(false)}>
+                <button ref={zurueckKnopf} type="button" className="icon-knopf" aria-label="Zurück zum Chat" onClick={() => setEinstellungenOffen(false)}>
                   <ChevronLeft size={18} />
                 </button>
               )}
