@@ -1,4 +1,4 @@
-Lauf: 49474850606 · Commit: c1718f04b2fcb6b3cae3078051c90decf7ac10d5 · Ergebnis: failure
+Lauf: 49474981989 · Commit: 152b097ec57e9c476cf3c6cef4982ceefaacd04a · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,15 +7,15 @@ Lauf: 49474850606 · Commit: c1718f04b2fcb6b3cae3078051c90decf7ac10d5 · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 33[2mms[22m[39m
- [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 140[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 119[2mms[22m[39m
  [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
 [2m      Tests [22m [1m[32m63 passed[39m[22m[90m (63)[39m
-[2m   Start at [22m 05:55:08
-[2m   Duration [22m 6.30s[2m (import 95%, transform 3%, tests 1%)[22m
+[2m   Start at [22m 05:56:05
+[2m   Duration [22m 7.19s[2m (import 96%, transform 3%, tests 1%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -25,28 +25,7 @@ Lauf: 49474850606 · Commit: c1718f04b2fcb6b3cae3078051c90decf7ac10d5 · Ergebni
 transforming...
 ✓ 4518 modules transformed.
 rendering chunks...
-[31m✗[39m Build failed in 749ms
-[31merror during build:
-  [31mBuild failed with 1 error:
-  
-  [plugin vite:css-post]
-  SyntaxError: [lightningcss minify] Invalid pseudo class after pseudo element, only user action pseudo classes (e.g. :hover, :active) are allowed
-  1661 |    }
-  1662 |  
-  1663 |    ::picker(select):popover-open {
-       |                     ^
-  1664 |      opacity: 1;
-  1665 |      translate: 0 0;
-      at Module.<anonymous> (/home/runner/work/meinplaner/meinplaner/node_modules/lightningcss/node/index.js:56:14)
-      at minifyCSS (file:///home/runner/work/meinplaner/meinplaner/node_modules/vite/dist/node/chunks/node.js:32085:59)
-      at async finalizeCss (file:///home/runner/work/meinplaner/meinplaner/node_modules/vite/dist/node/chunks/node.js:31919:36)
-      at async PluginContextImpl.generateBundle (file:///home/runner/work/meinplaner/meinplaner/node_modules/vite/dist/node/chunks/node.js:31478:38)[31m
-      at aggregateBindingErrorsIntoJsError (file:///home/runner/work/meinplaner/meinplaner/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:110:18)
-      at unwrapBindingResult (file:///home/runner/work/meinplaner/meinplaner/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:78:128)
-      at #build (file:///home/runner/work/meinplaner/meinplaner/node_modules/rolldown/dist/shared/rolldown-JuyotaBO.mjs:121:26)
-      at async buildEnvironment (file:///home/runner/work/meinplaner/meinplaner/node_modules/vite/dist/node/chunks/node.js:35321:66)
-      at async Object.build (file:///home/runner/work/meinplaner/meinplaner/node_modules/vite/dist/node/chunks/node.js:35761:19)
-      at async Object.buildApp (file:///home/runner/work/meinplaner/meinplaner/node_modules/vite/dist/node/chunks/node.js:35758:153)
-      at async CAC.<anonymous> (file:///home/runner/work/meinplaner/meinplaner/node_modules/vite/dist/node/cli.js:1045:3) {
-    errors: [Getter/Setter]
-  }[39m
+computing gzip size...
+fertig/meinplaner.html  1,581.61 kB │ gzip: 471.32 kB
+
+[32m✓ built in 822ms[39m
