@@ -1,4 +1,4 @@
-Lauf: 49605477139 · Commit: c46b584c4e7836be1fe57b8dd4c57c67f5b50fc6 · Ergebnis: failure
+Lauf: 49605647868 · Commit: fb13d20efe678515a113ba96e78cfb1742c93bae · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,25 +7,12 @@ Lauf: 49605477139 · Commit: c46b584c4e7836be1fe57b8dd4c57c67f5b50fc6 · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 38[2mms[22m[39m
- [32m✓[39m src/lib/planny/sprachen.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 145[2mms[22m[39m
- [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 119[2mms[22m[39m
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/lib/planny/sprachen.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 88[2mms[22m[39m
 [90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mlegt eine Notiz erst an, wenn eine Überschrift dasteht
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
-[90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mmerkt sich beim Ändern den Zeitpunkt und löscht auf Wunsch
-[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-
-[90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mwechselt zwischen Notizen und Planern
-[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
-
- [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 27[2mms[22m[39m
 [90mstderr[2m | src/lib/widgets.test.ts[2m > [22m[2mWidgets im Speicher[2m > [22m[2mjeder Planer hat seine eigene Anordnung
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
@@ -38,8 +25,21 @@ Lauf: 49605477139 · Commit: c46b584c4e7836be1fe57b8dd4c57c67f5b50fc6 · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/widgets.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mmerkt sich beim Ändern den Zeitpunkt und löscht auf Wunsch
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+
+[90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mwechselt zwischen Notizen und Planern
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+
+ [32m✓[39m src/lib/widgets.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
 [90mstderr[2m | src/lib/fristen.test.ts[2m > [22m[2mFristen im Speicher[2m > [22m[2mstuft beim Prüfen hoch und meldet das To-do
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
@@ -49,21 +49,22 @@ Lauf: 49605477139 · Commit: c46b584c4e7836be1fe57b8dd4c57c67f5b50fc6 · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/fristen.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/fristen.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
 [2m      Tests [22m [1m[32m98 passed[39m[22m[90m (98)[39m
-[2m   Start at [22m 17:41:19
-[2m   Duration [22m 7.10s[2m (import 95%, transform 3%, tests 2%)[22m
+[2m   Start at [22m 17:42:11
+[2m   Duration [22m 7.30s[2m (import 95%, transform 4%, tests 2%)[22m
 
 
 > meinplaner@0.1.0 build:datei
 > tsc --noEmit && vite build --mode datei
 
-src/components/planer/JahresAnsicht.tsx(79,19): error TS2322: Type '{ kalender: string; deinTag: string; jahr: (j: number) => string; jahrHinweis: string; vorherigerTag: string; vorherigeWoche: string; vorherigesJahr: string; naechsterTag: string; naechsteWoche: string; naechstesJahr: string; ganztaegig: string; ganztaegigKlein: string; eintrag: string; ... 10 more ...; zielFrist: s...' is not assignable to type 'ReactNode'.
-src/i18n/en.ts(304,5): error TS2322: Type '(n: number) => "page today" | "pages today"' is not assignable to type '(n: number) => "Seite heute" | "Seiten heute"'.
-  Type '"page today" | "pages today"' is not assignable to type '"Seite heute" | "Seiten heute"'.
-    Type '"page today"' is not assignable to type '"Seite heute" | "Seiten heute"'.
-src/i18n/es.ts(304,5): error TS2322: Type '(n: number) => "página hoy" | "páginas hoy"' is not assignable to type '(n: number) => "Seite heute" | "Seiten heute"'.
-  Type '"página hoy" | "páginas hoy"' is not assignable to type '"Seite heute" | "Seiten heute"'.
-    Type '"página hoy"' is not assignable to type '"Seite heute" | "Seiten heute"'.
+[36mvite v8.4.3 [32mbuilding client environment for datei...[36m[39m
+transforming...
+✓ 4530 modules transformed.
+rendering chunks...
+computing gzip size...
+fertig/meinplaner.html  2,129.41 kB │ gzip: 832.07 kB
+
+[32m✓ built in 582ms[39m
