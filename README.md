@@ -10,6 +10,18 @@ Die fertige App ist eine einzige Datei: **`fertig/meinplaner.html`**. Doppelklic
 - Kein privates Fenster: Dort vergisst der Browser alles beim Schließen. Kann der Browser nichts speichern, zeigt meinplaner oben einen gelben Hinweis.
 - Für einen Umzug auf einen anderen Rechner oder in einen anderen Browser: **Backup** in der Seitenleiste.
 
+## Auf iPhone und iPad (auch offline)
+
+Nach jedem grünen Bau steht dieselbe App unter **https://pry5swzsgk-cloud.github.io/meinplaner/**.
+
+1. Die Adresse in Safari öffnen.
+2. **Teilen → Zum Home-Bildschirm.** meinplaner bekommt ein eigenes Symbol und öffnet sich im Vollbild.
+3. Einträge mitnehmen: am PC **Backup herunterladen**, die Datei aufs Gerät schicken und in der App **Backup einlesen**.
+
+Die App merkt sich die zuletzt geladene Version und startet damit auch ohne Internet. Mit Netz holt sie beim Start die neueste. Nutz die App vom Home-Bildschirm und nicht nur als Seite in Safari: Bei Seiten, die man länger nicht besucht, darf iOS gespeicherte Daten löschen. Jedes Gerät hat seine eigenen Daten, es gibt keinen Abgleich.
+
+Manifest, App-Symbole und Offline-Speicher liegen in `web/`, die Veröffentlichung macht `.github/workflows/bauen.yml`.
+
 ## Wo die Daten liegen
 
 meinplaner hat keinen Server und kein Konto. Alles steht im `localStorage` des Browsers, in dem du die Datei öffnest. Ein anderer Browser oder ein anderer Rechner sieht diese Daten nicht.

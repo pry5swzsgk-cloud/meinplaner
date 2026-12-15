@@ -2,7 +2,7 @@
 # So braucht der eigene Rechner kein Node.js: Code pushen, kurz warten, `git pull`.
 # Das Protokoll des letzten Laufs steht in fertig/bau-log.txt, auch wenn etwas schiefging.
 # Nach einem grünen Bau geht dieselbe Datei als Webseite auf GitHub Pages (fürs iPhone, iPad und offline),
-# zusammen mit dem Manifest, den Symbolen und dem Offline-Speicher aus web/.
+# zusammen mit dem Manifest, den Symbolen und dem Offline-Speicher aus web/. Adresse: https://pry5swzsgk-cloud.github.io/meinplaner/
 name: meinplaner bauen
 
 on:
