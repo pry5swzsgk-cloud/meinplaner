@@ -1,4 +1,4 @@
-Lauf: 49476060549 · Commit: 7801362e915f40110d48be637d08a2baeb32f12c · Ergebnis: success
+Lauf: 49478638117 · Commit: 93d1800f96826c45bede84d017df12b3406796c7 · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,15 +7,30 @@ Lauf: 49476060549 · Commit: 7801362e915f40110d48be637d08a2baeb32f12c · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 30[2mms[22m[39m
- [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 85[2mms[22m[39m
- [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+[90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mlegt eine Notiz erst an, wenn eine Überschrift dasteht
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
-[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
-[2m      Tests [22m [1m[32m63 passed[39m[22m[90m (63)[39m
-[2m   Start at [22m 06:03:57
-[2m   Duration [22m 5.12s[2m (import 96%, transform 3%, tests 1%)[22m
+[90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mmerkt sich beim Ändern den Zeitpunkt und löscht auf Wunsch
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+
+[90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mwechselt zwischen Notizen und Planern
+[22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
+
+ [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m70 passed[39m[22m[90m (70)[39m
+[2m   Start at [22m 06:22:18
+[2m   Duration [22m 6.79s[2m (import 95%, transform 3%, tests 1%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -23,9 +38,9 @@ Lauf: 49476060549 · Commit: 7801362e915f40110d48be637d08a2baeb32f12c · Ergebni
 
 [36mvite v8.4.3 [32mbuilding client environment for datei...[36m[39m
 transforming...
-✓ 4518 modules transformed.
+✓ 4521 modules transformed.
 rendering chunks...
 computing gzip size...
-fertig/meinplaner.html  1,582.13 kB │ gzip: 471.45 kB
+fertig/meinplaner.html  1,953.74 kB │ gzip: 743.48 kB
 
-[32m✓ built in 625ms[39m
+[32m✓ built in 819ms[39m
