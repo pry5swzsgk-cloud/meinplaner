@@ -4133,6 +4133,22 @@ input[type='time'] {
   }
 }
 
+/* Tablet hochkant: Mit „Wochenplaner“ und „Einstellungen“ ausgeschrieben ragt die Leiste rechts heraus,
+   deshalb kurze Namen. Die Einstellungen haben keinen und behalten ihren. */
+@media (max-width: 840px) {
+  .seitenleiste__planer li:not(.seitenleiste__einstellungen) .navi__lang {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .navi__kurz {
+    display: inline;
+  }
+}
+
 @media (max-width: 640px) {
   h1 {
     font-size: 1.6rem;
