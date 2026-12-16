@@ -80,15 +80,16 @@ export const en: Texte = {
     kategorien: 'Categories',
     backup: 'Backup',
     kalenderImport: 'Import calendar',
-    kalenderKurz: 'Calendar',
     benachrichtigungen: 'Notifications',
-    benachrichtigungenHinweis: 'Also show reminders as browser notifications',
     sprache: 'Language',
+    einstellungen: 'Settings',
   },
 
   kalender: {
     kalender: 'Calendar',
     deinTag: 'Your day',
+    einblenden: 'Show',
+    ausblenden: 'Hide',
     jahr: (j: number) => `Year ${j}`,
     jahrHinweis: 'Click a day to open it, click the week number to open the week.',
     vorherigerTag: 'Previous day',
@@ -142,6 +143,7 @@ export const en: Texte = {
     leerTag: 'Nothing planned for this day yet. Click a time in the grid or “Entry” above.',
     leerWoche: 'Nothing planned for this week yet. Click the grid to add an entry.',
     leerJahr: 'Nothing planned for this year yet. Click a day to open it.',
+    leerZu: 'Nothing planned here yet. Use “Entry” above to add something.',
     zeit: 'Time',
     prioritaet: 'Priority',
     sortierung: (titel: string) => `Sort ${titel}`,
@@ -396,9 +398,26 @@ export const en: Texte = {
     statistik: (gesamt: number, woche: number) => `${gesamt} ${gesamt === 1 ? 'workout' : 'workouts'} · ${woche} this week`,
   },
 
+  einstellungen: {
+    titel: 'General settings',
+    look: 'Look',
+    symbol: 'App icon',
+    symbolNamen: { himbeer: 'Raspberry', abend: 'Evening', gruen: 'Dark green' },
+    symbolBrowser:
+      'Pick the colour before you add meinplaner in Safari via Share → “Add to Home Screen”. An icon that is already on your Home Screen doesn’t change by itself.',
+    symbolApp:
+      'iOS fixes the icon when you add the app to your Home Screen. To get the new colour, first save your data under “Backup”. Then open meinplaner in Safari, pick the same colour there and add the app again via Share → “Add to Home Screen”. In the new app, load the backup, then delete the old icon.',
+    planer: 'Planner and data',
+    kategorienText: 'Names and colours for holidays, birthdays and more',
+    backupText: 'Save all data to a file or load it back',
+    kalenderText: 'Events from the iPhone calendar or an .ics file',
+    widgetsText: 'Move, remove, add. Quicker: press and hold a widget for 3 seconds.',
+    benachrichtigungenText: 'Also show reminders as notifications',
+  },
+
   anpassen: {
     titel: 'Customise widgets',
-    hinweis: 'Drag a widget to another spot or use the arrows. Removed widgets keep their data.',
+    hinweis: 'Drag a widget by its handle to another spot or use the arrows. Removed widgets keep their data.',
     standard: 'Default',
     planerWahl: 'Planner to customise',
     alle: (planer: string) => `All widgets are already in the ${planer.toLowerCase()}.`,

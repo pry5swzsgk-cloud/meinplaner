@@ -1,6 +1,7 @@
 import { useT } from '../../i18n';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GripVertical, X } from 'lucide-react';
-import { useMemo, useState, type CSSProperties, type DragEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { HALTEN_MS, useWidgetZiehen } from '../../hooks/useWidgetZiehen';
 import { useHeute } from '../../hooks/zeit';
 import { ALLE_WIDGETS, layoutBereinigen, spalten, WIDGET_NAMEN } from '../../lib/widgets';
 import { usePlaner } from '../../store';
@@ -21,7 +22,8 @@ const KOMPONENTEN: Record<WidgetId, (p: { heute: Datum }) => ReactNode> = {
 
 /**
  * Die Widgets unter dem Planer, in der Reihenfolge, die für diesen Planer eingestellt ist. Die Breiten ergeben sich aus
- * der Auswahl (lib/widgets.ts). Im Anpassen-Modus sind die Widgets selbst gesperrt und tragen eine Werkzeugleiste.
+ * der Auswahl (lib/widgets.ts). Wer ein Widget drei Sekunden gedrückt hält, kommt ins Anpassen: Dann sind die Widgets
+ * selbst gesperrt, tragen eine Werkzeugleiste und lassen sich ziehen.
  */
 export function WidgetRaster() {
   const tx = useT();
@@ -33,8 +35,8 @@ export function WidgetRaster() {
   const layoutRoh = usePlaner((s) => s.widgetLayout);
   const verschieben = usePlaner((s) => s.widgetVerschieben);
   const entfernen = usePlaner((s) => s.widgetEntfernen);
-  const [ziehe, setZiehe] = useState<WidgetId | null>(null);
-  const [ziel, setZiel] = useState<WidgetId | null>(null);
+  const widgetsAnpassen = usePlaner((s) => s.widgetsAnpassen);
+  const anker = useRef<{ el: HTMLElement; oben: number } | null>(null);
 
   const bearbeiten = anpassen && bereich === 'planer';
   // Unter den Notizen stehen alle Widgets; angepasst wird pro Planer.
@@ -42,48 +44,53 @@ export function WidgetRaster() {
   const breit = spalten(liste, 'breit');
   const mittel = spalten(liste, 'mittel');
 
+  const { raster, haelt, ziehe, ziel, onPointerDown, onContextMenu } = useWidgetZiehen({
+    haltbar: bereich === 'planer' && !anpassen,
+    bearbeiten,
+    onHalten: (_id, el) => {
+      anker.current = { el, oben: el.getBoundingClientRect().top };
+      widgetsAnpassen(ansicht, true);
+    },
+    onAblegen: (id, auf) => verschieben(ansicht, id, liste.indexOf(auf)),
+  });
+
+  // Beim Umschalten wird der Teil über den Widgets kürzer. Das gehaltene Widget soll trotzdem unter dem Finger bleiben.
+  useLayoutEffect(() => {
+    const a = anker.current;
+    anker.current = null;
+    if (bearbeiten && a) window.scrollBy(0, a.el.getBoundingClientRect().top - a.oben);
+  }, [bearbeiten]);
+
   if (liste.length === 0) {
     return bearbeiten ? <p className="widgets-leer">{ta.leer}</p> : null;
   }
 
-  const ablegen = (id: WidgetId) => {
-    if (ziehe && ziehe !== id) verschieben(ansicht, ziehe, liste.indexOf(id));
-    setZiehe(null);
-    setZiel(null);
-  };
-
   return (
-    <section className={`widgets${bearbeiten ? ' widgets--bearbeiten' : ''}`} aria-label={ta.widgets}>
+    <section
+      ref={raster}
+      className={`widgets${bearbeiten ? ' widgets--bearbeiten' : bereich === 'planer' ? ' widgets--haltbar' : ''}`}
+      aria-label={ta.widgets}
+      style={{ '--halten': `${HALTEN_MS}ms` } as CSSProperties}
+      onContextMenu={onContextMenu}
+    >
       {liste.map((id, i) => {
         const Widget = KOMPONENTEN[id];
         const name = WIDGET_NAMEN[id];
-        const klassen = ['widget-platz', ziehe === id && 'widget-platz--zieht', ziel === id && ziehe !== id && 'widget-platz--ziel'].filter(Boolean).join(' ');
+        const klassen = [
+          'widget-platz',
+          haelt === id && 'widget-platz--haelt',
+          ziehe === id && 'widget-platz--zieht',
+          ziel === id && 'widget-platz--ziel',
+        ]
+          .filter(Boolean)
+          .join(' ');
         return (
           <div
             key={id}
             className={klassen}
             style={{ '--spalten': breit[i], '--spalten-m': mittel[i] } as CSSProperties}
-            draggable={bearbeiten}
-            onDragStart={(e: DragEvent) => {
-              e.dataTransfer.effectAllowed = 'move';
-              e.dataTransfer.setData('text/plain', id);
-              setZiehe(id);
-            }}
-            onDragOver={(e: DragEvent) => {
-              if (!ziehe || ziehe === id) return;
-              e.preventDefault();
-              e.dataTransfer.dropEffect = 'move';
-              setZiel(id);
-            }}
-            onDragLeave={() => setZiel((z) => (z === id ? null : z))}
-            onDrop={(e: DragEvent) => {
-              e.preventDefault();
-              ablegen(id);
-            }}
-            onDragEnd={() => {
-              setZiehe(null);
-              setZiel(null);
-            }}
+            data-widget={id}
+            onPointerDown={(e) => onPointerDown(id, e)}
           >
             <div className="widget-platz__inhalt" inert={bearbeiten}>
               <Widget heute={heute} />

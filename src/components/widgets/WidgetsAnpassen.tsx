@@ -26,8 +26,9 @@ export function WidgetsAnpassen() {
   const istStandard = liste.join() === standardLayout()[ansicht].join();
   const planer = PLANER_NAMEN[ansicht];
 
+  // Über Zahnrad oder Einstellungen beginnt man oben. Nach langem Drücken bleibt die Seite beim gehaltenen Widget.
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    if (!usePlaner.getState().anpassenAnOrt) window.scrollTo({ top: 0 });
   }, []);
 
   // Escape beendet das Anpassen, solange kein Dialog offen ist (der schließt zuerst sich selbst).
@@ -52,7 +53,7 @@ export function WidgetsAnpassen() {
           <button type="button" className="knopf knopf--zweit" onClick={() => zuruecksetzen(ansicht)} disabled={istStandard}>
             {ta.standard}
           </button>
-          <button type="button" className="knopf knopf--haupt" onClick={beenden}>
+          <button type="button" className="knopf knopf--haupt anpassen__fertig" onClick={beenden}>
             {tx.allgemein.fertig}
           </button>
         </div>

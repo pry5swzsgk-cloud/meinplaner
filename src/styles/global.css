@@ -259,42 +259,6 @@ textarea {
   height: calc(100vh - 2 * var(--a-4) - var(--oben) - var(--unten));
 }
 
-.seitenleiste__marke {
-  display: flex;
-  align-items: center;
-  gap: var(--a-3);
-  font-family: var(--schrift-display);
-  padding: 0 var(--a-2);
-  color: var(--seite-text);
-  line-height: 1.05;
-}
-
-.seitenleiste__name strong {
-  display: block;
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.seitenleiste__name span {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--seite-text-2);
-}
-
-.seitenleiste__logo {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f6d4ea 35%, #d98bc0 100%);
-  color: var(--tinte-dunkel);
-  box-shadow: inset 0 -3px 6px rgb(120 20 80 / 0.35), 0 6px 16px -6px rgb(30 0 15 / 0.6);
-}
-
 .seitenleiste__planer {
   list-style: none;
   margin: 0;
@@ -358,24 +322,9 @@ textarea {
   color: var(--indigo);
 }
 
-.navi--klein {
-  font-size: 0.92rem;
-}
-
 /* Kurzname („Woche“) nur auf schmalen Bildschirmen, siehe unten */
 .navi__kurz {
   display: none;
-}
-
-/* „Kalender“ statt „Kalender übernehmen“, sobald die Seitenleiste oben quer liegt, siehe unten */
-.navi__knapp {
-  display: none;
-}
-
-.navi--klein .navi__kachel {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
 }
 
 .seitenleiste :focus-visible {
@@ -409,13 +358,6 @@ textarea {
 
 .seitenleiste__heute:hover {
   background: rgb(255 255 255 / 0.14);
-}
-
-.seitenleiste__fuss {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 
 /* ---------- Knöpfe (ein System: Haupt = weiße Pill, Zweit = Glas-Pill mit Haarlinie, Leise) ---------- */
@@ -3706,22 +3648,6 @@ input[type='time'] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Look-Umschalter unten in der Seitenleiste */
-.thema-wahl {
-  margin-bottom: var(--a-2);
-}
-
-.thema-wahl .segment {
-  display: flex;
-  width: 100%;
-}
-
-.thema-wahl .segment__teil {
-  flex: 1;
-  text-align: center;
-  padding-inline: 6px;
-}
-
 /* ---------- Abend-Look (nach dem zweiten Video): Pflaumen-Glas, violettes Leuchten unten in der Seitenleiste ---------- */
 
 :root[data-thema='abend'] {
@@ -4166,37 +4092,15 @@ input[type='time'] {
     padding: var(--a-2) var(--a-3);
     gap: var(--a-2);
   }
-  .seitenleiste__name {
-    display: none;
-  }
   .seitenleiste__planer {
     flex-direction: row;
+    flex: 1;
   }
   .seitenleiste__heute {
     display: none;
   }
-  .seitenleiste__fuss {
-    margin-top: 0;
+  .seitenleiste__einstellungen {
     margin-left: auto;
-    flex-direction: row;
-    align-items: center;
-  }
-  .navi--klein {
-    white-space: nowrap;
-  }
-  .navi__voll {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  .navi__knapp {
-    display: inline;
-  }
-  .thema-wahl {
-    margin-bottom: 0;
   }
   :root[data-thema='abend'] .seitenleiste {
     background: linear-gradient(90deg, rgb(255 255 255 / 0.08), rgb(122 70 214 / 0.5));
@@ -4286,11 +4190,6 @@ input[type='time'] {
       display: none;
     }
   }
-  .navi--klein {
-    font-size: 0;
-    gap: 0;
-    padding: 5px;
-  }
   .widget-platz {
     grid-column: 1 / -1;
   }
@@ -4328,70 +4227,6 @@ input[type='time'] {
   .toast {
     min-width: 0;
     max-width: none;
-  }
-}
-
-/* ---------- Sprachwahl in der Seitenleiste ---------- */
-
-/* Sieht aus wie die kleinen Navigationspunkte, rechts sitzt eine Glas-Pill mit der Sprache */
-.sprach-wahl {
-  display: flex;
-  align-items: center;
-  gap: var(--a-3);
-  padding: 5px 5px 5px 7px;
-  border-radius: var(--r-knopf);
-  color: var(--seite-text);
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-
-.sprach-wahl .navi__kachel {
-  width: 30px;
-  height: 30px;
-}
-
-.sprach-wahl__name {
-  flex: 1;
-}
-
-.sprach-wahl select {
-  border: 1px solid var(--linie-stark);
-  background: rgb(255 255 255 / 0.1);
-  color: var(--tinte);
-  font: inherit;
-  font-size: 0.86rem;
-  border-radius: 999px;
-  padding: 5px 12px;
-  cursor: pointer;
-  transition:
-    border-color var(--t-schnell) var(--ease-out),
-    background-color var(--t-schnell) var(--ease-out);
-}
-
-.sprach-wahl select:hover {
-  border-color: rgb(255 255 255 / 0.6);
-}
-
-.sprach-wahl select:focus-visible {
-  background: rgb(255 255 255 / 0.16);
-}
-
-@media (max-width: 900px) {
-  .sprach-wahl {
-    padding: 0;
-    gap: var(--a-2);
-  }
-  .sprach-wahl__name {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .sprach-wahl .navi__kachel {
-    display: none;
-  }
-  .sprach-wahl select {
-    padding: 6px 10px;
   }
 }
 
@@ -4476,21 +4311,13 @@ input[type='time'] {
   outline-color: #fff;
 }
 
-/* Schmal: nur der aktive Planer zeigt sein Zahnrad, sonst passt die Leiste nicht in eine Zeile */
+/* Schmal: ohne Zahnrad. Hier hält man ein Widget gedrückt oder geht über die Einstellungen. */
 @media (max-width: 900px) {
   .planer-punkt {
     --zahnrad: 0px;
   }
-  .planer-punkt--an {
-    --zahnrad: 30px;
-  }
-  .planer-punkt:not(.planer-punkt--an) .planer-zahnrad {
-    display: none;
-  }
   .planer-zahnrad {
-    width: 28px;
-    height: 28px;
-    right: 5px;
+    display: none;
   }
   .widget-werkzeug {
     right: 12px;
@@ -4514,6 +4341,294 @@ input[type='time'] {
 @media (max-width: 480px) {
   .planer-punkt:not(.planer-punkt--an) {
     --rand-rechts: 4px;
+  }
+}
+
+/* ---------- Kalender einklappen (nur in der App-Ansicht) ---------- */
+
+/* Glas-Pill über dem Planer. Eingeklappt steht darunter nur, was ansteht. */
+.klappe {
+  display: flex;
+  align-items: center;
+  gap: var(--a-3);
+  width: 100%;
+  padding: 7px 16px 7px 8px;
+  border: 0;
+  border-radius: var(--r-knopf);
+  background: var(--glas);
+  box-shadow: var(--schatten-karte);
+  color: var(--tinte);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-schnell) var(--ease-out);
+}
+
+.klappe:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+.klappe strong {
+  font-weight: 600;
+}
+
+.klappe__stand {
+  margin-left: auto;
+  color: var(--tinte-2);
+  font-size: 0.9rem;
+}
+
+.klappe__pfeil {
+  flex: none;
+  transition: rotate var(--t-normal) var(--ease-out);
+}
+
+.klappe[aria-expanded='true'] .klappe__pfeil {
+  rotate: 180deg;
+}
+
+.nur-liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-4);
+}
+
+/* Ohne Raster darüber brauchen die Chips weder Einzug noch Trennlinie */
+.ganztags-leiste--frei {
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- Allgemeine Einstellungen ---------- */
+
+.einstellungen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-6);
+}
+
+.einstellung {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--a-3);
+}
+
+.einstellung__titel {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.einstellung__hinweis {
+  color: var(--tinte-2);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.einstellung .segment,
+.einstellung__sprache,
+.symbol-wahl,
+.einstellung__liste {
+  width: 100%;
+}
+
+.einstellung .segment__teil {
+  flex: 1;
+  text-align: center;
+}
+
+.symbol-wahl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--a-2);
+}
+
+.symbol-wahl__teil {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--a-2);
+  padding: var(--a-3) var(--a-2);
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--linie);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--t-schnell) var(--ease-out),
+    box-shadow var(--t-schnell) var(--ease-out);
+}
+
+.symbol-wahl__teil:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.symbol-wahl__teil input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Eckenradius wie auf dem Home-Bildschirm (gut ein Fünftel der Kante) */
+.symbol-wahl__teil img {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  box-shadow: 0 6px 14px -6px rgb(30 0 15 / 0.7);
+}
+
+.symbol-wahl__teil--an,
+.symbol-wahl__teil--an:hover {
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.symbol-wahl__teil:has(input:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.einstellung__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.einstellung__liste li + li {
+  border-top: 1px solid var(--linie);
+}
+
+.einstellung-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--a-3);
+  width: 100%;
+  padding: var(--a-3) var(--a-2);
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--tinte);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-schnell) var(--ease-out);
+}
+
+.einstellung-zeile:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.einstellung-zeile__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.einstellung-zeile__text strong {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.einstellung-zeile__text span {
+  color: var(--tinte-2);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.einstellung-zeile__pfeil {
+  flex: none;
+  color: var(--tinte-2);
+}
+
+/* ---------- Widgets gedrückt halten und ziehen ---------- */
+
+/* Mit dem Finger: kein Markieren und keine Lupe, sonst kommt iOS dem langen Druck zuvor. Felder bleiben normal. */
+@media (pointer: coarse) {
+  .widgets--haltbar .widget-platz,
+  .widgets--bearbeiten .widget-platz {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .widgets--haltbar :is(input, textarea, select) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+.widget-platz--haelt .widget-platz__inhalt {
+  scale: 0.985;
+  transition: scale calc(var(--halten) - 350ms) var(--ease-out) 350ms;
+}
+
+/* Füllt sich, solange man hält. Beginnt erst nach 350 ms, damit ein normaler Tipp nichts aufblitzen lässt. */
+.widget-platz--haelt::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 9px;
+  z-index: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--leuchten);
+  transform-origin: left;
+  pointer-events: none;
+  animation: halten calc(var(--halten) - 350ms) linear 350ms both;
+}
+
+@keyframes halten {
+  from {
+    opacity: 0;
+    scale: 0 1;
+  }
+  4% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
+  }
+}
+
+.widgets--bearbeiten .widget-platz--zieht {
+  z-index: 5;
+  opacity: 0.88;
+  scale: 0.97;
+  cursor: grabbing;
+}
+
+.widget-werkzeug__griff {
+  touch-action: none;
+  cursor: grab;
+}
+
+@media (pointer: coarse) {
+  .widget-werkzeug {
+    top: -26px;
+  }
+  .widget-werkzeug__griff,
+  .widget-werkzeug__knopf {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* „Fertig“ schwebt unten: Wer ein Widget weiter unten gedrückt hält, sieht den Kopf mit dem Knopf nicht */
+@media (max-width: 900px), (pointer: coarse) {
+  .anpassen__fertig {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--a-4) + var(--unten));
+    translate: -50% 0;
+    z-index: 12;
+    padding: 14px 30px;
+    box-shadow: var(--schatten-dialog);
   }
 }
 

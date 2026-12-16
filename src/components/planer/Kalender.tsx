@@ -1,5 +1,6 @@
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
+import { APP_ANSICHT, useMedien } from '../../hooks/medien';
 import { useHeute, useJetztMinuten } from '../../hooks/zeit';
 import { bereichFuer, formatTagMonatLang, formatWoche, imBereich, jahrVon, kalenderwoche, minutenZuZeit, verschiebe } from '../../lib/datum';
 import { useT } from '../../i18n';
@@ -22,6 +23,10 @@ export function Kalender() {
   const oeffneEintrag = useDialoge((s) => s.oeffneEintrag);
   const oeffneGanztags = useDialoge((s) => s.oeffneGanztags);
   const eintraege = usePlaner((s) => s.eintraege);
+  // In der App steht zuerst nur die Liste da, das Raster klappt man bei Bedarf auf.
+  const inApp = useMedien(APP_ANSICHT);
+  const zu = usePlaner((s) => s.kalenderZu[ansicht]) && inApp;
+  const umschalten = usePlaner((s) => s.kalenderUmschalten);
   const jetzt = useJetztMinuten();
   const istHeute = ansicht === 'tag' && datum === heute;
   const planText = useMemo(
@@ -99,7 +104,7 @@ export function Kalender() {
           {ansicht === 'jahr' && (
             <>
               <h1>{jahr}</h1>
-              <p className="kopf__unter">{k.jahrHinweis}</p>
+              {!zu && <p className="kopf__unter">{k.jahrHinweis}</p>}
             </>
           )}
         </div>
@@ -132,9 +137,20 @@ export function Kalender() {
         </div>
       </header>
 
-      {ansicht === 'tag' && <TagAnsicht heute={heute} />}
-      {ansicht === 'woche' && <WochenAnsicht heute={heute} />}
-      {ansicht === 'jahr' && <JahresAnsicht heute={heute} />}
+      {inApp && (
+        <button type="button" className="klappe" aria-expanded={!zu} onClick={() => umschalten(ansicht)}>
+          <span className="navi__kachel" aria-hidden="true">
+            <CalendarDays size={16} />
+          </span>
+          <strong>{k.kalender}</strong>
+          <span className="klappe__stand">{zu ? k.einblenden : k.ausblenden}</span>
+          <ChevronDown size={18} aria-hidden="true" className="klappe__pfeil" />
+        </button>
+      )}
+
+      {ansicht === 'tag' && <TagAnsicht heute={heute} zu={zu} />}
+      {ansicht === 'woche' && <WochenAnsicht heute={heute} zu={zu} />}
+      {ansicht === 'jahr' && <JahresAnsicht heute={heute} zu={zu} />}
     </section>
   );
 }

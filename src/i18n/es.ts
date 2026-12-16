@@ -80,15 +80,16 @@ export const es: Texte = {
     kategorien: 'Categorías',
     backup: 'Copia de seguridad',
     kalenderImport: 'Importar calendario',
-    kalenderKurz: 'Calendario',
     benachrichtigungen: 'Notificaciones',
-    benachrichtigungenHinweis: 'Mostrar también los recordatorios como notificaciones del navegador',
     sprache: 'Idioma',
+    einstellungen: 'Ajustes',
   },
 
   kalender: {
     kalender: 'Calendario',
     deinTag: 'Tu día',
+    einblenden: 'Mostrar',
+    ausblenden: 'Ocultar',
     jahr: (j: number) => `Año ${j}`,
     jahrHinweis: 'Haz clic en un día para abrirlo y en el número de semana para abrir la semana.',
     vorherigerTag: 'Día anterior',
@@ -142,6 +143,7 @@ export const es: Texte = {
     leerTag: 'Aún no hay nada planeado para este día. Haz clic en una hora de la cuadrícula o arriba en «Entrada».',
     leerWoche: 'Aún no hay nada planeado esta semana. Haz clic en la cuadrícula para crear una entrada.',
     leerJahr: 'Aún no hay nada planeado este año. Haz clic en un día para abrirlo.',
+    leerZu: 'Aquí todavía no hay nada previsto. Añade algo arriba con «Entrada».',
     zeit: 'Hora',
     prioritaet: 'Prioridad',
     sortierung: (titel: string) => `Ordenar ${titel}`,
@@ -396,9 +398,26 @@ export const es: Texte = {
     statistik: (gesamt: number, woche: number) => `${gesamt} ${gesamt === 1 ? 'entrenamiento' : 'entrenamientos'} · ${woche} esta semana`,
   },
 
+  einstellungen: {
+    titel: 'Ajustes generales',
+    look: 'Aspecto',
+    symbol: 'Icono de la app',
+    symbolNamen: { himbeer: 'Frambuesa', abend: 'Noche', gruen: 'Verde oscuro' },
+    symbolBrowser:
+      'Elige el color antes de añadir meinplaner en Safari con Compartir → «Añadir a pantalla de inicio». Un icono que ya está en la pantalla de inicio no cambia solo.',
+    symbolApp:
+      'iOS fija el icono al añadir la app a la pantalla de inicio. Para el nuevo color, guarda primero tus datos en «Copia de seguridad». Luego abre meinplaner en Safari, elige allí el mismo color y vuelve a añadir la app con Compartir → «Añadir a pantalla de inicio». En la app nueva carga la copia y después borra el icono antiguo.',
+    planer: 'Planificador y datos',
+    kategorienText: 'Nombres y colores para vacaciones, festivos y más',
+    backupText: 'Guardar todos los datos en un archivo o cargarlos',
+    kalenderText: 'Citas del calendario del iPhone o de un archivo .ics',
+    widgetsText: 'Mover, quitar, añadir. Más rápido: mantén pulsado un widget 3 segundos.',
+    benachrichtigungenText: 'Mostrar también los recordatorios como notificaciones',
+  },
+
   anpassen: {
     titel: 'Personalizar widgets',
-    hinweis: 'Arrastra un widget a otro sitio o usa las flechas. Los widgets quitados conservan sus datos.',
+    hinweis: 'Arrastra un widget por su asa a otro sitio o usa las flechas. Los widgets quitados conservan sus datos.',
     standard: 'Predeterminado',
     planerWahl: 'Plan a personalizar',
     alle: (planer: string) => `Todos los widgets ya están en el ${planer.toLowerCase()}.`,

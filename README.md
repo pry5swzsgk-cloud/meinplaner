@@ -8,7 +8,7 @@ Die fertige App ist eine einzige Datei: **`fertig/meinplaner.html`**. Doppelklic
 
 - Lass die Datei an ihrem Platz. Je nach Browser hängen die gespeicherten Daten am Ort der Datei.
 - Kein privates Fenster: Dort vergisst der Browser alles beim Schließen. Kann der Browser nichts speichern, zeigt meinplaner oben einen gelben Hinweis.
-- Für einen Umzug auf einen anderen Rechner oder in einen anderen Browser: **Backup** in der Seitenleiste.
+- Für einen Umzug auf einen anderen Rechner oder in einen anderen Browser: **Einstellungen → Backup**.
 
 ## Auf iPhone und iPad (auch offline)
 
@@ -20,11 +20,21 @@ Nach jedem grünen Bau steht dieselbe App unter **https://pry5swzsgk-cloud.githu
 
 Die App merkt sich die zuletzt geladene Version und startet damit auch ohne Internet. Mit Netz holt sie beim Start die neueste. Nutz die App vom Home-Bildschirm und nicht nur als Seite in Safari: Bei Seiten, die man länger nicht besucht, darf iOS gespeicherte Daten löschen. Jedes Gerät hat seine eigenen Daten, es gibt keinen Abgleich.
 
+In der App startet der Kalender eingeklappt: Man sieht nur, was ansteht, also Termine, Erinnerungen, Aufgaben und fällige To-dos. Ein Tipp auf **Kalender** klappt das Raster auf. Wer ein Widget drei Sekunden gedrückt hält, kann es verschieben oder entfernen. Look, Sprache, App-Symbol, Kategorien, Backup und Kalender-Übernahme stehen unter **Einstellungen**, rechts neben den Notizen.
+
+### Farbe des App-Symbols
+
+Unter **Einstellungen → App-Symbol** gibt es Himbeer, Abend und Dunkelgrün. iOS übernimmt das Symbol nur in dem Moment, in dem man die App auf dem Home-Bildschirm ablegt, und die App vom Home-Bildschirm hat einen eigenen Speicher. Wer die Farbe später ändern will, geht deshalb so vor:
+
+1. In der App **Backup herunterladen**.
+2. meinplaner in Safari öffnen, dort die Farbe wählen und über **Teilen → Zum Home-Bildschirm** neu ablegen.
+3. In der neuen App **Backup einlesen**, danach das alte Symbol löschen.
+
 Manifest, App-Symbole und Offline-Speicher liegen in `web/`, die Veröffentlichung macht `.github/workflows/bauen.yml`.
 
 ## Termine aus dem iPhone-Kalender übernehmen
 
-Eine Web-App darf den iPhone-Kalender nicht direkt lesen. Deshalb hilft ein Kurzbefehl: Er sucht die Kalenderereignisse, schreibt sie als Text in die Zwischenablage, und meinplaner liest sie ein. Die Anleitung steht in der App unter **Kalender übernehmen → So richtest du den Kurzbefehl ein**, mit Vorlage zum Kopieren. Danach heißt es nur noch: Kurzbefehl starten, meinplaner öffnen, **Aus Zwischenablage**.
+Eine Web-App darf den iPhone-Kalender nicht direkt lesen. Deshalb hilft ein Kurzbefehl: Er sucht die Kalenderereignisse, schreibt sie als Text in die Zwischenablage, und meinplaner liest sie ein. Die Anleitung steht in der App unter **Einstellungen → Kalender übernehmen → So richtest du den Kurzbefehl ein**, mit Vorlage zum Kopieren. Danach heißt es nur noch: Kurzbefehl starten, meinplaner öffnen, **Aus Zwischenablage**.
 
 meinplaner erkennt dabei selbst:
 

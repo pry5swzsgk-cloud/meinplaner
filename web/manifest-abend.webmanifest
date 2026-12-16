@@ -1,0 +1,15 @@
+{
+  "name": "meinplaner",
+  "short_name": "meinplaner",
+  "description": "Tages-, Wochen- und Jahresplaner mit To-dos, Zielen, Wasser, Lesen, Gym und Notizen.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#64103b",
+  "theme_color": "#64103b",
+  "icons": [
+    { "src": "icon-180-abend.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512-abend.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

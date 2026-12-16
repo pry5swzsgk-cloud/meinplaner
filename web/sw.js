@@ -3,7 +3,19 @@
 // Antwortet das Netz nicht innerhalb von 3 Sekunden, startet die gemerkte Version, damit die App nie hängt.
 // Deine Einträge liegen nicht hier, sondern im Speicher des Browsers (localStorage).
 const SPEICHER = 'meinplaner-v1';
-const DATEIEN = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+// Alle drei Farben des App-Symbols, damit der Wechsel in den Einstellungen auch offline klappt.
+const DATEIEN = [
+  './',
+  'manifest.webmanifest',
+  'manifest-abend.webmanifest',
+  'manifest-gruen.webmanifest',
+  'icon-180.png',
+  'icon-512.png',
+  'icon-180-abend.png',
+  'icon-512-abend.png',
+  'icon-180-gruen.png',
+  'icon-512-gruen.png',
+];
 const WARTEZEIT = 3000;
 
 self.addEventListener('install', (e) => {

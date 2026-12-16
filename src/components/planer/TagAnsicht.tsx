@@ -10,7 +10,8 @@ import { TagesRinge } from './TagesRinge';
 import { Wochenleiste } from './Wochenleiste';
 import { Zeitraster } from './Zeitraster';
 
-export function TagAnsicht({ heute }: { heute: Datum }) {
+/** `zu`: Nur was den Tag betrifft, also Ganztägiges, Termine, Erinnerungen, Aufgaben und fällige To-dos. Ohne Raster und Ringe. */
+export function TagAnsicht({ heute, zu }: { heute: Datum; zu: boolean }) {
   const tx = useT();
   const datum = usePlaner((s) => s.datum);
   const alleEintraege = usePlaner((s) => s.eintraege);
@@ -26,6 +27,27 @@ export function TagAnsicht({ heute }: { heute: Datum }) {
   const zieleHeute = ziele.filter((z) => z.frist === datum);
   const istHeute = datum === heute;
 
+  const ganztagsChips = (ganztagsHeute.length > 0 || zieleHeute.length > 0) && (
+    <div className={`ganztags-leiste${zu ? ' ganztags-leiste--frei' : ''}`} aria-label={tx.kalender.ganztaegig}>
+      {ganztagsHeute.map((g) => (
+        <GanztagsChip key={g.id} eintrag={g} kategorien={kategorien} mitZeitraum />
+      ))}
+      {zieleHeute.map((z) => (
+        <ZielChip key={z.id} ziel={z} />
+      ))}
+    </div>
+  );
+  const liste = <EintragsListe titel={tx.liste.tagesliste} eintraege={eintraege} todos={todos} leerText={zu ? tx.liste.leerZu : tx.liste.leerTag} />;
+
+  if (zu) {
+    return (
+      <div className="nur-liste">
+        {ganztagsChips}
+        {liste}
+      </div>
+    );
+  }
+
   return (
     <div className="tag">
       <div className="tag__raster karte">
@@ -33,26 +55,12 @@ export function TagAnsicht({ heute }: { heute: Datum }) {
           <Wochenleiste datum={datum} heute={heute} />
           {istHeute && <AlsNaechstes eintraege={eintraege} />}
         </div>
-        {(ganztagsHeute.length > 0 || zieleHeute.length > 0) && (
-          <div className="ganztags-leiste" aria-label={tx.kalender.ganztaegig}>
-            {ganztagsHeute.map((g) => (
-              <GanztagsChip key={g.id} eintrag={g} kategorien={kategorien} mitZeitraum />
-            ))}
-            {zieleHeute.map((z) => (
-              <ZielChip key={z.id} ziel={z} />
-            ))}
-          </div>
-        )}
+        {ganztagsChips}
         <Zeitraster tage={tage} eintraege={eintraege} heute={heute} />
       </div>
       <div className="tag__seite">
         {istHeute && <TagesRinge eintraege={eintraege} heute={heute} />}
-        <EintragsListe
-          titel={tx.liste.tagesliste}
-          eintraege={eintraege}
-          todos={todos}
-          leerText={tx.liste.leerTag}
-        />
+        {liste}
       </div>
     </div>
   );

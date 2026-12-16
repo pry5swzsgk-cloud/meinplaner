@@ -41,15 +41,23 @@ export interface PlanerSlice {
   kategorieLoeschen: (id: string) => boolean;
   setSortierung: (s: Sortierung) => void;
   widgetLayout: WidgetLayout;
-  /** Planer-Übersicht im Anpassen-Modus (Zahnrad in der Seitenleiste). Wird nicht gespeichert. */
+  /** Planer-Übersicht im Anpassen-Modus (Zahnrad, Einstellungen oder Widget gedrückt halten). Wird nicht gespeichert. */
   anpassen: boolean;
+  /** Das Anpassen begann durch Gedrückthalten: Die Seite bleibt dann beim Widget, statt nach oben zu springen. */
+  anpassenAnOrt: boolean;
   /** Öffnet den Planer direkt zum Anpassen seiner Widgets. */
-  widgetsAnpassen: (a: Ansicht) => void;
+  widgetsAnpassen: (a: Ansicht, anOrt?: boolean) => void;
   anpassenBeenden: () => void;
   widgetVerschieben: (a: Ansicht, id: WidgetId, nach: number) => void;
   widgetEntfernen: (a: Ansicht, id: WidgetId) => void;
   widgetHinzufuegen: (a: Ansicht, id: WidgetId) => void;
   widgetsZuruecksetzen: (a: Ansicht) => void;
+  /**
+   * Welche Kalender (Raster, Wochenleiste, Monate) eingeklappt sind. Gilt nur in der App-Ansicht (hooks/medien.ts):
+   * Dort sieht man zuerst nur, was ansteht. Wird nicht gespeichert, jeder Start beginnt eingeklappt.
+   */
+  kalenderZu: Record<Ansicht, boolean>;
+  kalenderUmschalten: (a: Ansicht) => void;
 }
 
 export const planerSlice: SliceCreator<PlanerSlice> = (set, get) => ({
@@ -62,14 +70,17 @@ export const planerSlice: SliceCreator<PlanerSlice> = (set, get) => ({
   listenSortierung: 'zeit',
   widgetLayout: standardLayout(),
   anpassen: false,
+  anpassenAnOrt: false,
+  kalenderZu: { tag: true, woche: true, jahr: true },
+  kalenderUmschalten: (a) => set((s) => ({ kalenderZu: { ...s.kalenderZu, [a]: !s.kalenderZu[a] } })),
 
-  // Ein normaler Klick auf einen Planer zeigt ihn an; anpassen geht nur über das Zahnrad.
+  // Ein normaler Klick auf einen Planer zeigt ihn an; anpassen geht über Zahnrad, Einstellungen oder langes Drücken.
   setAnsicht: (ansicht) => set({ ansicht, bereich: 'planer', anpassen: false }),
   zeigeNotizen: () => set({ bereich: 'notizen', anpassen: false }),
   setDatum: (datum) => set({ datum }),
   oeffne: (ansicht, datum) => set({ ansicht, datum, bereich: 'planer', anpassen: false }),
 
-  widgetsAnpassen: (ansicht) => set({ ansicht, bereich: 'planer', anpassen: true }),
+  widgetsAnpassen: (ansicht, anOrt = false) => set({ ansicht, bereich: 'planer', anpassen: true, anpassenAnOrt: anOrt }),
   anpassenBeenden: () => set({ anpassen: false }),
   widgetVerschieben: (a, id, nach) =>
     set((s) => {

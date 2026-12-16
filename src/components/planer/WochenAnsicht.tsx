@@ -8,7 +8,8 @@ import { GanztagsChip, ZielChip } from './Chips';
 import { EintragsListe } from './EintragsListe';
 import { Zeitraster } from './Zeitraster';
 
-export function WochenAnsicht({ heute }: { heute: Datum }) {
+/** `zu`: nur die Liste der Woche, Ganztägiges und Ziele als Chips darüber. */
+export function WochenAnsicht({ heute, zu }: { heute: Datum; zu: boolean }) {
   const tx = useT();
   const datum = usePlaner((s) => s.datum);
   const alleEintraege = usePlaner((s) => s.eintraege);
@@ -26,6 +27,26 @@ export function WochenAnsicht({ heute }: { heute: Datum }) {
   const balken = useMemo(() => wochenBalken(ganztags, tage), [ganztags, tage]);
   const zeilen = balken.reduce((m, b) => Math.max(m, b.zeile + 1), 0);
   const wochenZiele = ziele.filter((z) => z.frist && imBereich(z.frist, von, bis));
+
+  const liste = <EintragsListe titel={tx.liste.wochenliste} eintraege={eintraege} todos={todos} mitDatum leerText={zu ? tx.liste.leerZu : tx.liste.leerWoche} />;
+
+  if (zu) {
+    return (
+      <div className="nur-liste">
+        {(balken.length > 0 || wochenZiele.length > 0) && (
+          <div className="ganztags-leiste ganztags-leiste--frei" aria-label={tx.kalender.ganztaegig}>
+            {balken.map((b) => (
+              <GanztagsChip key={b.eintrag.id} eintrag={b.eintrag} kategorien={kategorien} mitZeitraum />
+            ))}
+            {wochenZiele.map((z) => (
+              <ZielChip key={z.id} ziel={z} />
+            ))}
+          </div>
+        )}
+        {liste}
+      </div>
+    );
+  }
 
   return (
     <div className="woche">
@@ -73,13 +94,7 @@ export function WochenAnsicht({ heute }: { heute: Datum }) {
         )}
         <Zeitraster tage={tage} eintraege={eintraege} heute={heute} />
       </div>
-      <EintragsListe
-        titel={tx.liste.wochenliste}
-        eintraege={eintraege}
-        todos={todos}
-        mitDatum
-        leerText={tx.liste.leerWoche}
-      />
+      {liste}
     </div>
   );
 }

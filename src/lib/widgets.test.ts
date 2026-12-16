@@ -64,6 +64,20 @@ describe('Widgets im Speicher', () => {
     expect(usePlaner.getState().widgetLayout.woche).toEqual(ALLE_WIDGETS);
   });
 
+  it('merkt sich, ob das Anpassen am gehaltenen Widget begann', () => {
+    usePlaner.getState().widgetsAnpassen('woche', true);
+    expect(usePlaner.getState()).toMatchObject({ ansicht: 'woche', anpassen: true, anpassenAnOrt: true });
+    usePlaner.getState().widgetsAnpassen('tag');
+    expect(usePlaner.getState().anpassenAnOrt).toBe(false);
+  });
+
+  it('klappt den Kalender je Planer auf und zu, am Anfang sind alle zu', () => {
+    expect(usePlaner.getState().kalenderZu).toEqual({ tag: true, woche: true, jahr: true });
+    usePlaner.getState().kalenderUmschalten('woche');
+    expect(usePlaner.getState().kalenderZu).toEqual({ tag: true, woche: false, jahr: true });
+    usePlaner.getState().kalenderUmschalten('woche');
+  });
+
   it('das Zahnrad öffnet den Planer zum Anpassen, ein normaler Klick beendet es', () => {
     const s = usePlaner.getState();
     s.zeigeNotizen();

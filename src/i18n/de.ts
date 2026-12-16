@@ -84,15 +84,16 @@ export const de = {
     kategorien: 'Kategorien',
     backup: 'Backup',
     kalenderImport: 'Kalender übernehmen',
-    kalenderKurz: 'Kalender',
     benachrichtigungen: 'Benachrichtigungen',
-    benachrichtigungenHinweis: 'Erinnerungen auch als Browser-Benachrichtigung zeigen',
     sprache: 'Sprache',
+    einstellungen: 'Einstellungen',
   },
 
   kalender: {
     kalender: 'Kalender',
     deinTag: 'Dein Tag',
+    einblenden: 'Einblenden',
+    ausblenden: 'Ausblenden',
     jahr: (j: number) => `Jahr ${j}`,
     jahrHinweis: 'Ein Klick auf einen Tag öffnet ihn, ein Klick auf die KW öffnet die Woche.',
     vorherigerTag: 'Vorheriger Tag',
@@ -146,6 +147,7 @@ export const de = {
     leerTag: 'Für diesen Tag ist noch nichts geplant. Klick im Raster auf eine Uhrzeit oder oben auf „Eintrag“.',
     leerWoche: 'In dieser Woche ist noch nichts geplant. Klick ins Raster, um einen Eintrag anzulegen.',
     leerJahr: 'In diesem Jahr ist noch nichts geplant. Klick auf einen Tag, um ihn zu öffnen.',
+    leerZu: 'Hier ist noch nichts geplant. Oben über „Eintrag“ legst du etwas an.',
     zeit: 'Zeit',
     prioritaet: 'Priorität',
     sortierung: (titel: string) => `Sortierung ${titel}`,
@@ -400,9 +402,26 @@ export const de = {
     statistik: (gesamt: number, woche: number) => `${gesamt} ${gesamt === 1 ? 'Workout' : 'Workouts'} · ${woche} diese Woche`,
   },
 
+  einstellungen: {
+    titel: 'Allgemeine Einstellungen',
+    look: 'Look',
+    symbol: 'App-Symbol',
+    symbolNamen: { himbeer: 'Himbeer', abend: 'Abend', gruen: 'Dunkelgrün' },
+    symbolBrowser:
+      'Wähl die Farbe, bevor du meinplaner in Safari über Teilen → „Zum Home-Bildschirm“ ablegst. Ein schon abgelegtes Symbol ändert sich nicht von selbst.',
+    symbolApp:
+      'iOS legt das Symbol fest, wenn du die App auf dem Home-Bildschirm ablegst. Für die neue Farbe sicherst du zuerst unter „Backup“ deine Daten. Dann öffnest du meinplaner in Safari, wählst dort dieselbe Farbe und legst die App über Teilen → „Zum Home-Bildschirm“ neu ab. In der neuen App liest du das Backup ein und löschst danach das alte Symbol.',
+    planer: 'Planer und Daten',
+    kategorienText: 'Namen und Farben für Urlaub, Feiertage und mehr',
+    backupText: 'Alle Daten als Datei sichern oder einlesen',
+    kalenderText: 'Termine aus dem iPhone-Kalender oder einer .ics-Datei',
+    widgetsText: 'Verschieben, entfernen, hinzufügen. Schneller geht’s, wenn du ein Widget 3 Sekunden gedrückt hältst.',
+    benachrichtigungenText: 'Erinnerungen auch als Mitteilung zeigen',
+  },
+
   anpassen: {
     titel: 'Widgets anpassen',
-    hinweis: 'Zieh ein Widget an einen anderen Platz oder nutz die Pfeile. Entfernte Widgets behalten ihre Daten.',
+    hinweis: 'Zieh ein Widget am Griff an einen anderen Platz oder nutz die Pfeile. Entfernte Widgets behalten ihre Daten.',
     standard: 'Standard',
     planerWahl: 'Planer anpassen',
     alle: (planer: string) => `Alle Widgets stehen schon im ${planer}.`,

@@ -17,7 +17,8 @@ interface TagInfo {
   ziele: string[];
 }
 
-export function JahresAnsicht({ heute }: { heute: Datum }) {
+/** `zu`: nur die Liste des Jahres, ohne die zwölf Monate. */
+export function JahresAnsicht({ heute, zu }: { heute: Datum; zu: boolean }) {
   const tx = useT();
   const k = tx.kalender;
   const datum = usePlaner((s) => s.datum);
@@ -63,6 +64,11 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
   const genutzteKategorien = kategorien.filter((k) =>
     ganztags.some((g) => g.kategorieId === k.id && jahrVon(g.von) <= jahr && jahrVon(g.bis) >= jahr),
   );
+
+  const liste = (
+    <EintragsListe titel={tx.liste.jahresliste(jahr)} eintraege={eintraege} todos={todos} mitDatum nachMonat leerText={zu ? tx.liste.leerZu : tx.liste.leerJahr} />
+  );
+  if (zu) return <div className="nur-liste">{liste}</div>;
 
   return (
     <div className="jahr">
@@ -143,14 +149,7 @@ export function JahresAnsicht({ heute }: { heute: Datum }) {
           </span>
         </div>
       </div>
-      <EintragsListe
-        titel={tx.liste.jahresliste(jahr)}
-        eintraege={eintraege}
-        todos={todos}
-        mitDatum
-        nachMonat
-        leerText={tx.liste.leerJahr}
-      />
+      {liste}
     </div>
   );
 }
