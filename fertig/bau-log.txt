@@ -1,4 +1,4 @@
-Lauf: 49883188470 · Commit: f79d20783f8379f3b4ca181e97ccc61c0b41064c · Ergebnis: success
+Lauf: 49884116655 · Commit: 6c2080494c986d15dae3f4784c7cd97c7c7c4d5a · Ergebnis: success
 
 
 > meinplaner@0.1.0 test
@@ -7,10 +7,9 @@ Lauf: 49883188470 · Commit: f79d20783f8379f3b4ca181e97ccc61c0b41064c · Ergebni
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/meinplaner/meinplaner[39m
 
- [32m✓[39m src/lib/logik.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 49[2mms[22m[39m
- [32m✓[39m src/lib/kalender/kalender.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 35[2mms[22m[39m
- [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 187[2mms[22m[39m
- [32m✓[39m src/lib/planny/sprachen.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 233[2mms[22m[39m
+ [32m✓[39m src/lib/logik.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/lib/planny/planny.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m src/lib/kalender/kalender.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 30[2mms[22m[39m
 [90mstderr[2m | src/lib/widgets.test.ts[2m > [22m[2mWidgets im Speicher[2m > [22m[2mjeder Planer hat seine eigene Anordnung
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
@@ -31,8 +30,9 @@ Lauf: 49883188470 · Commit: f79d20783f8379f3b4ca181e97ccc61c0b41064c · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/widgets.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
- [32m✓[39m src/lib/symbol.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/lib/widgets.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/lib/planny/sprachen.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 117[2mms[22m[39m
+ [32m✓[39m src/lib/symbol.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
 [90mstderr[2m | src/lib/notizen.test.ts[2m > [22m[2mNotizen[2m > [22m[2mlegt eine Notiz erst an, wenn eine Überschrift dasteht
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
@@ -47,8 +47,8 @@ Lauf: 49883188470 · Commit: f79d20783f8379f3b4ca181e97ccc61c0b41064c · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 24[2mms[22m[39m
- [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/lib/notizen.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/lib/tag.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
 [90mstderr[2m | src/lib/fristen.test.ts[2m > [22m[2mFristen im Speicher[2m > [22m[2mstuft beim Prüfen hoch und meldet das To-do
 [22m[39m[zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
@@ -58,13 +58,13 @@ Lauf: 49883188470 · Commit: f79d20783f8379f3b4ca181e97ccc61c0b41064c · Ergebni
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 [zustand persist middleware] Unable to update item 'meinplaner', the given storage is currently unavailable.
 
- [32m✓[39m src/lib/fristen.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
- [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/lib/fristen.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/backup.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
 [2m      Tests [22m [1m[32m123 passed[39m[22m[90m (123)[39m
-[2m   Start at [22m 19:21:08
-[2m   Duration [22m 11.63s[2m (import 94%, transform 4%, tests 2%)[22m
+[2m   Start at [22m 19:25:24
+[2m   Duration [22m 7.52s[2m (import 95%, transform 4%, tests 1%)[22m
 
 
 > meinplaner@0.1.0 build:datei
@@ -75,6 +75,6 @@ transforming...
 ✓ 4539 modules transformed.
 rendering chunks...
 computing gzip size...
-fertig/meinplaner.html  2,184.40 kB │ gzip: 851.34 kB
+fertig/meinplaner.html  2,184.61 kB │ gzip: 851.36 kB
 
-[32m✓ built in 864ms[39m
+[32m✓ built in 645ms[39m
